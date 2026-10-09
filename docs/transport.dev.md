@@ -2,7 +2,9 @@
 
 This guide provides a comprehensive overview of the `ai-tool` transport layer, a powerful system designed to facilitate communication between server-side functions and client-side applications. It enables seamless Remote Procedure Calls (RPC) by abstracting the underlying network protocol.
 
-**Prerequisite:** This document assumes you have a basic understanding of the `ToolFunc` framework. If not, please review the [`toolFunc-readme.md`](./toolFunc-readme.md) first.
+**Prerequisite:** This document assumes you have a basic understanding of the `ToolFunc` framework. If not, please review the [`toolFunc.md`](./toolFunc.md) first.
+
+> The classes below are split into standalone packages — `@isdk/tool-func` (`ToolFunc`), `@isdk/tool-rpc` (`ServerTools`/`ClientTools` and the built-in HTTP/mailbox transports) and `@isdk/tool-event` (events) — all re-exported by the `@isdk/ai-tool` umbrella. The Fastify transport lives in `@isdk/ai-tool-fastify` and the Electron transports in `@isdk/tool-electron`.
 
 ## Core Architecture
 
@@ -73,11 +75,11 @@ This is the highest-level abstraction, providing a RESTful-like interface over t
 
 ## 2. Transport Abstractions & Implementations
 
-- **`IServerToolTransport`**: The contract for server-side transports. Its key methods are `mount()` (to set up API endpoints for the tools), `start()` (to begin listening for connections) and `stop()` (to stop listening).
+- **`IServerToolTransport`**: The contract for server-side transports. Its key methods are `addDiscoveryHandler(apiUrl, handler)` (publishes the tool list returned by `ServerTools.toJSON()`), `addRpcHandler(apiUrl, options?)` (routes tool calls), `start()` (to begin listening for connections) and `stop()` (to stop listening). Note that the first argument of both is the **API URL**, not the tools class. Client transports do have a `mount()`, but it merely copies `apiUrl` onto a tools class — it does not fetch definitions.
 - **`IClientToolTransport`**: The contract for client-side transports. Its key methods are `loadApis()` (to fetch tool definitions from the server) and `fetch()` (to execute a remote tool).
-- **`FastifyServerToolTransport`**: A concrete server implementation using the [Fastify](https://www.fastify.io/) framework. It automatically creates two types of endpoints when mounted:
-    1. **Discovery Endpoint**: A `GET` route on the `apiRoot` (e.g., `GET /api`) which returns a JSON list of all registered `ServerTools`.
-    2. **RPC Endpoint**: A general-purpose `ALL` route (e.g., `ALL /api/:toolId/:id?`) that catches all tool calls, finds the appropriate tool by name (`:toolId`), and executes it with the request parameters.
+- **`FastifyServerToolTransport`** (from `@isdk/ai-tool-fastify`): A concrete server implementation using the [Fastify](https://www.fastify.io/) framework. You register two types of endpoints explicitly:
+    1. **Discovery Endpoint**: `addDiscoveryHandler('/api/', () => ServerTools.toJSON())` — a `GET` route returning a JSON list of all registered `ServerTools`. Because the client normalizes its request to `<apiUrl>/`, the prefix must end with a slash.
+    2. **RPC Endpoint**: `addRpcHandler('/api')` — a general-purpose `ALL` route (`ALL /api/:toolId/:id?`) that catches all tool calls, finds the appropriate tool by name (`:toolId`), and executes it with the request parameters. Calls are resolved through the transport's `registry`, falling back to the dispatcher's default (`ServerTools`, which also sees registered subclasses). `mount(ResServerTools, '/api')` is a shorthand that pins that registry and registers both routes at once.
 - **`HttpClientToolTransport`**: A concrete client implementation using the standard `fetch` API. It's compatible with browsers and Node.js.
 
 ---
@@ -92,7 +94,8 @@ Create a class that extends `ResServerTools`. Implement the standard methods (`g
 
 ```typescript
 // In your server-side code (e.g., /tools/TestResTool.ts)
-import { ResServerTools, ResServerFuncParams, NotFoundError } from '@isdk/ai-tool';
+import { ResServerTools, ResServerFuncParams } from '@isdk/ai-tool';
+import { NotFoundError } from '@isdk/common-error';
 
 class TestResTool extends ResServerTools {
   // In-memory data for demonstration
@@ -133,7 +136,8 @@ In your main server file, instantiate your tools, register them, and then mount 
 
 ```typescript
 // In your server entry file (e.g., server.ts)
-import { ResServerTools, FastifyServerToolTransport } from '@isdk/ai-tool';
+import { ResServerTools } from '@isdk/ai-tool';
+import { FastifyServerToolTransport } from '@isdk/ai-tool-fastify';
 import { TestResTool } from './tools/TestResTool'; // Assuming you created the class above
 
 async function main() {
@@ -144,10 +148,10 @@ async function main() {
   // 2. Initialize the server transport.
   const serverTransport = new FastifyServerToolTransport();
 
-  // 3. Mount the tool's base class. The transport will find all registered
-  //    instances of ResServerTools (and its children).
-  //    This creates endpoints under the '/api' prefix.
-  serverTransport.mount(ResServerTools, '/api');
+  // 3. Expose the registered tools under the '/api' prefix: the discovery
+  //    route publishes the tool list, the RPC route executes the calls.
+  serverTransport.addDiscoveryHandler('/api/', () => ResServerTools.toJSON());
+  serverTransport.addRpcHandler('/api');
 
   // 4. Start the server.
   const port = 3003;
@@ -167,16 +171,16 @@ On the client-side, you initialize the transport and use it to automatically con
 import { ResClientTools, HttpClientToolTransport } from '@isdk/ai-tool';
 
 async function main() {
-  const apiRoot = 'http://localhost:3003/api';
+  const apiUrl = 'http://localhost:3003/api';
 
   // 1. Initialize the client transport with the server's URL.
-  const clientTransport = new HttpClientToolTransport(apiRoot);
+  const clientTransport = new HttpClientToolTransport(apiUrl);
 
-  // 2. Mount the client tools. This is a helper that does two things:
-  //    a. Calls ResClientTools.setTransport(clientTransport)
-  //    b. Calls ResClientTools.loadFrom() to fetch definitions from the server
-  //       and create the client-side proxy tools.
-  await clientTransport.mount(ResClientTools);
+  // 2. Register the transport for this API root, then fetch the definitions
+  //    from the server and create the client-side proxy tools. These are two
+  //    separate steps: mounting only copies apiUrl onto the class.
+  ResClientTools.setTransport(clientTransport);
+  await ResClientTools.loadFrom();
 
   // 3. Get the dynamically created proxy for your remote tool.
   const resTool = ResClientTools.get('resTest') as ResClientTools & { customMethod: Function };

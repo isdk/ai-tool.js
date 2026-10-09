@@ -11,7 +11,7 @@ This deliberate design —*combining the manager and the managed in one class*�
 - **Rich Metadata**: Define functions with names, descriptions, titles, tags, and detailed parameter information.
 - **Static Registry**: A global registry allows any part of an application to access and execute functions by name without needing a direct instance.
 - **Dependency Management**: Declare dependencies on other `ToolFunc` instances, which are automatically registered when the parent function is registered.
-- **Lifecycle Hooks**: A `setup` hook provides a way to run initialization logic when a `ToolFunc` instance is created.
+- **Lifecycle Hooks**: `setup` / `dispose` / `cleanup` hooks run initialization and teardown logic; they are driven by the `makeToolFuncLifecycle` ability (see [Lifecycle Hook (`setup`)](#lifecycle-hook-setup)).
 - **Flexible Parameter Handling**: Supports both named-parameter objects and positional arguments for function execution.
   - Note: All `ToolFunc` parameters are object-based, not positional.
 - **Aliasing and Tagging**: Assign aliases for alternative naming and tags for grouping and querying related functions.
@@ -35,8 +35,10 @@ This separation provides the best of both worlds: the power of object-oriented e
 
 You create a function by instantiating the `ToolFunc` class with a configuration object (`FuncItem`). The only required properties are a `name` and a `func` implementation.
 
+`ToolFunc` lives in the standalone `@isdk/tool-func` package; the `@isdk/ai-tool` umbrella re-exports it, so either import works.
+
 ```typescript
-import { ToolFunc } from './src/tool-func';
+import { ToolFunc } from '@isdk/tool-func';
 
 const sayHello = new ToolFunc({
   name: 'sayHello',
@@ -102,36 +104,48 @@ const mainFunc = new ToolFunc({
     h: helperFunc,
   },
   func: function() { // `this` is the ToolFunc instance
-    const message = this.runSync('h');
+    const message = this.runAsSync('h'); // the dependency's key, not its name
     return `Hello, ${message}`;
   }
 });
 
 mainFunc.register(); // Both mainFunc and helperFunc are now registered.
 
-ToolFunc.runSync('main'); // Returns "Hello, world"
+ToolFunc.runSync('main');   // Returns "Hello, world"
+ToolFunc.get('helper');     // dependencies are registered under their own names too
 ```
+
+> Call dependencies with `this.runAsSync(key)` / `this.runAs(key)`. Calling `this.runSync(name)` from inside a `func` re-enters the current tool instead of running the dependency.
 
 ### Lifecycle Hook (`setup`)
 
-The `setup` method is called during the constructor's execution, allowing you to perform initialization logic on the instance.
+The `setup` hook is tied to registration, not to the constructor: it runs when the instance is `register()`ed. `dispose` is its exact inverse (run when the instance leaves the registry), and `cleanup` is the call-scoped twin of `dispose`.
+
+The hooks are only invoked once the `makeToolFuncLifecycle` ability is installed on the registry class you use — a plain `ToolFunc` stores `setup`/`dispose`/`cleanup` but never calls them.
 
 ```typescript
-const myFunc = new ToolFunc({
+import { ToolFunc, makeToolFuncLifecycle } from '@isdk/tool-func';
+
+const Tools = makeToolFuncLifecycle(ToolFunc);
+
+const myFunc = new Tools({
   name: 'myFunc',
-  customState: 'initial',
   setup() {
     // `this` refers to the ToolFunc instance
     this.customState = 'configured';
-    console.log('Instance has been set up!');
   },
   func: function() {
     return this.customState;
   }
 });
 
-console.log(myFunc.runSync()); // Outputs: 'configured'
+myFunc.register();  // <- setup runs here
+console.log(Tools.runSync('myFunc')); // 'configured'
 ```
+
+An async `setup` makes the instance *pending*: `run()` awaits it, while `runSync()` refuses to run it. Use `registerAsync()` when registration itself should wait.
+
+> Assign state inside `setup`: extra properties placed directly on the definition object (e.g. `customState: 'initial'`) are **not** copied onto the instance, so reading them before `setup` has run yields `undefined`.
 
 ### Streaming Output (`stream` and `isStream`)
 
