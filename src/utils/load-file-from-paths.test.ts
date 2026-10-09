@@ -1,5 +1,6 @@
-import {type Mock, vi} from 'vitest'
+import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 import path from 'path';
+import os from 'os';
 import * as fs from 'fs';
 
 import {getFileMetaInfo, hashFile, loadFileFromPaths, loadTextFromPaths} from './load-file-from-paths'
@@ -129,19 +130,69 @@ describe('hashFile', () => {
 })
 
 describe('getFileMetaInfo', () => {
-  it('returns metainfo for a given file', async () => {
-    const filePath = path.join(getPackageDir(__dirname), 'test','test-file.md');
+  const filePath = path.join(getPackageDir(__dirname), 'test', 'test-file.md');
 
+  // Filesystem timestamps are NOT stable: `git clone` writes files at checkout
+  // time, so mtime/ctime differ per machine and per checkout. Only content-derived
+  // fields are asserted with absolute values here.
+  it('returns content-derived metainfo for a given file', async () => {
     const result = await getFileMetaInfo(filePath);
+
     expect(result).toMatchObject({
       name: 'test-file.md',
-      mtime: new Date('2024-10-13T11:47:00.584Z'),
-      ctime: new Date('2024-10-13T11:47:00.584Z'),
       size: 945,
       hash: 'xxhash32:嘙蚥Ɵ',
       mimeType: 'text/markdown',
       id: 'file://' + path.resolve(filePath),
-    })
+    });
+  });
 
-  })
+  it('reads mtime and ctime from stat instead of hardcoding them', async () => {
+    const result = await getFileMetaInfo(filePath);
+    const stat = await fs.promises.stat(filePath);
+
+    expect(result.mtime).toBeInstanceOf(Date);
+    expect(result.ctime).toBeInstanceOf(Date);
+    expect(result.mtime.getTime()).toBe(stat.mtime.getTime());
+    expect(result.ctime.getTime()).toBe(stat.ctime.getTime());
+  });
+
+  it('maps stat fields to the returned meta info', async () => {
+    const mtime = new Date('2024-10-13T11:47:00.584Z');
+    const ctime = new Date('2020-01-02T03:04:05.678Z');
+    const statSpy = vi.spyOn(fs.promises, 'stat').mockResolvedValue({ mtime, ctime, size: 945 } as any);
+
+    try {
+      const result = await getFileMetaInfo(filePath);
+      expect(result.mtime).toEqual(mtime);
+      expect(result.ctime).toEqual(ctime);
+      expect(result.size).toBe(945);
+      // the hash algorithm is chosen from the stat size, not the real file length
+      expect(result.hash).toMatch(/^xxhash32:/);
+      expect(statSpy).toHaveBeenCalledWith(path.resolve(filePath));
+    } finally {
+      statSpy.mockRestore();
+    }
+  });
+
+  it('works for a freshly created file (checkout-time timestamps)', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-tool-meta-'));
+    const tmpFile = path.join(tmpDir, 'fresh.md');
+    try {
+      fs.writeFileSync(tmpFile, '# fresh\n');
+      const before = Date.now();
+      const result = await getFileMetaInfo(tmpFile);
+
+      expect(result.name).toBe('fresh.md');
+      expect(result.size).toBe(8);
+      expect(result.mimeType).toBe('text/markdown');
+      expect(result.hash).toMatch(/^xxhash32:/);
+      // A brand new file must not be expected to carry any fixed historical date
+      expect(result.mtime.getTime()).toBeGreaterThanOrEqual(before - 5000);
+      expect(result.ctime.getTime()).toBeGreaterThanOrEqual(before - 5000);
+      expect(result.mtime.getTime()).toBeLessThanOrEqual(Date.now() + 5000);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 })

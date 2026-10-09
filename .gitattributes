@@ -1,0 +1,34 @@
+# Normalize line endings: LF in the index and in every working tree.
+# Without this, Git for Windows (core.autocrlf=true) checks out CRLF, which
+# changes file sizes and content hashes and breaks byte-exact assertions
+# (e.g. src/utils/load-file-from-paths.test.ts).
+# The index is already 100% LF, so this rule causes no renormalization churn.
+* text=auto eol=lf
+
+# Never touch the bytes of binary assets.
+*.wasm binary
+*.onnx binary
+*.safetensors binary
+*.gguf binary
+*.bin binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+*.gz binary
+*.tgz binary
+
+# Windows scripts genuinely require CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Test fixture must stay byte-exact: its size and xxhash32 digest are asserted
+# in tests. Keep this AFTER the global rule (later matches win).
+test/test-file.md -text
