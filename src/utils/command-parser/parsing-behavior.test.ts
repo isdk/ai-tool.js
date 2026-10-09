@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseObjectArguments, parseCommand } from './index';
+import { parseObjectArguments } from './index';
 import { CMD_ARG_PROCESSOR_RESULT } from './types';
 
 describe('New Logic Implementation', () => {

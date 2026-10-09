@@ -46,7 +46,7 @@ export function getConfigFileNames(directoryPath: string, filter?: ConfigFilesFi
     const extname = path.extname(filePath)
     const stat = statSync(filePath);
     if (extensions.includes(extname)) {
-      if (after?.hasOwnProperty(filePath)) {
+      if (after && Object.hasOwn(after, filePath)) {
         if (stat.mtimeMs <= after[filePath]) { return }
       }
       configFiles.push(filePath)

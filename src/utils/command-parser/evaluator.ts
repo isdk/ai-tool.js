@@ -83,7 +83,7 @@ export async function evaluateExpression(code: string, scope: any, options: CmdA
   // 3. Attempt to execute JS logic via newFunction
   try {
     const fn = newFunction('async expression', [], `return ${trimmed};`, filterValidFnScope(scope || {}));
-    const result = await fn.call(null);
+    const result = await fn();
     // Special case: If it's a function definition, return the original function source
     if (typeof result === 'function') {
       return trimmed;

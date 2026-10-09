@@ -177,6 +177,7 @@ export async function truncateByToken(content: string, options?: ITruncateToToke
   if (size > 0) {
     let currentSize = await countLLMTokens(content, modelId)
     if (currentSize > size) {
+      // TODO: NOT FINISHED
     }
   }
 }

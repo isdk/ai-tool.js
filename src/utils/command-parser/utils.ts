@@ -50,6 +50,7 @@ export function wrapFlagValue(value: any, prefix: string) {
   let wrapped = value;
   const type = typeof value;
 
+  /* eslint-disable no-new-wrappers -- 刻意使用包装对象，才能挂上非枚举的 flag 属性 */
   if (type === 'boolean') {
     wrapped = new Boolean(value);
   } else if (type === 'string') {
@@ -57,6 +58,7 @@ export function wrapFlagValue(value: any, prefix: string) {
   } else if (type === 'number') {
     wrapped = new Number(value);
   }
+  /* eslint-enable no-new-wrappers */
 
   if (wrapped && (typeof wrapped === 'object' || typeof wrapped === 'function')) {
     Object.defineProperty(wrapped, CMD_ARG_FLAG_SYMBOL, {

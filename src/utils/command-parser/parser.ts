@@ -80,7 +80,7 @@ export class CmdArgParser {
         }
       }
 
-      let value: any = undefined;
+      let value: any;
       if (valueTokens.length > 0) {
           const startToken = valueTokens[0];
           const endToken = valueTokens[valueTokens.length - 1];

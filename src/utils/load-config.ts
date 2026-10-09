@@ -5,7 +5,7 @@ import { ConfigFile, expandObjEnv} from ".";
 export const DEFAULT_CONFIG_NAME = '.ai'
 
 // in @oclif/core
-type Config = any // eslint-disable-line @typescript-eslint/no-explicit-any
+type Config = any
 export function loadConfigFile(filename: string, searchPaths: string[] = ['.']) {
   if (path.isAbsolute(filename)) {return ConfigFile.loadSync(filename)}
 

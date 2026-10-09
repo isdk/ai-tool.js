@@ -1,5 +1,5 @@
 import {EventSource} from 'eventsource'
-global.EventSource = EventSource
+globalThis.EventSource = EventSource
 
 // can not use the `--no-file-parallelism` to test
 // ERR_DLOPEN_FAILED

@@ -50,9 +50,10 @@ async function isEngineValid() {
 	let finallyCalled = false
 	let catchCalled = false
 	try {
-		// eslint-disable-next-line @typescript-eslint/no-unused-vars
+		// eslint-disable-next-line no-unreachable-loop -- 引擎探测：故意只迭代一次
 		for await (const _x of (function* () {
 			try {
+				// eslint-disable-next-line prefer-promise-reject-errors -- 引擎探测：故意 reject 空值
 				yield Promise.reject()
 			} finally {
 				// istanbul ignore next

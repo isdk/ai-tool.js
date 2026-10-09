@@ -131,7 +131,7 @@ function getMergeWay(targetArr: any[]) {
       if (match.groups?.arg) mergedWayStr = match.groups?.arg
       targetArr = targetArr.slice(1)
     }
-  } else if (firstLine && typeof firstLine === 'object' && firstLine.hasOwnProperty('@inheritMerge')) {
+  } else if (firstLine && typeof firstLine === 'object' && Object.hasOwn(firstLine, '@inheritMerge')) {
     mergedWayStr = firstLine['@inheritMerge'] || mergedWayStr
     targetArr = targetArr.slice(1)
   }

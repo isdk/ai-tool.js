@@ -66,7 +66,6 @@ export async function* readTextFileChunks(filePath: string, options?: IReadTextF
     const reader = stream.getReader();
     let content = '';
 
-    // eslint-disable-next-line no-constant-condition
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
@@ -138,7 +137,6 @@ export async function* readTextFileChunksEx(filePath: string, options?: IReadTex
     const noCorrected = !completeSentence && !corrected
     let sentences: string[];
 
-    // eslint-disable-next-line no-constant-condition
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;

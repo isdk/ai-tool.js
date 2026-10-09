@@ -43,6 +43,7 @@ export interface CmdArgFlagMetadata {
  * A flag value is a wrapped primitive (Boolean, String, Number) or object
  * that carries its prefix metadata via CMD_ARG_FLAG_SYMBOL.
  */
+/* eslint-disable-next-line ts/no-wrapper-object-types -- 刻意使用包装对象类型，见 wrapFlagValue */
 export type CmdArgFlagValue = (Boolean | String | Number | any) & CmdArgFlagMetadata;
 
 /**

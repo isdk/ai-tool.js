@@ -50,9 +50,10 @@ export function isModelNameMatched(modelName: string, rule?: AIModelNameRules) {
         if (match) {return match}
       }
       break
-    case 'function':
+    case 'function': {
       const result = rule.call(this, modelName)
       if (result) {return result}
       break
+    }
   }
 }

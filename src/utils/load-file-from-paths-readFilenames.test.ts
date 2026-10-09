@@ -1,4 +1,3 @@
-import {vi} from 'vitest'
 import path from 'path';
 import * as fs from 'fs';
 import { tmpdir } from 'os';

@@ -1,5 +1,3 @@
-import {vi} from 'vitest'
-
 import { isValidFilename, isValidFilepath, sanitizeFilename, sanitizeFilepath } from '../src/utils/filename.ts';
 
 describe('Filename validation and sanitization', () => {

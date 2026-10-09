@@ -2,3 +2,13 @@ node_modules
 dist
 web
 docs
+.cache
+
+# 由 commit-and-tag-version 生成
+CHANGELOG.md
+
+# 测试用 fixture，格式化会改变其内容
+test/test-file.md
+
+# 本地编辑器配置
+.vscode

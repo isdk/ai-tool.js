@@ -3,6 +3,7 @@ import { BinarySemaphoreAcquireOptions, Semaphore, SemaphoreOptions, SemaphoreTa
 
 
 // TODO: not ready
+/* eslint-disable ts/no-unsafe-declaration-merging -- 刻意用 interface + class 合并类型 */
 interface SemaphoreWeightAbility extends Semaphore{};
 class SemaphoreWeightAbility {
 	declare maxConcurrency: number;
