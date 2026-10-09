@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { CmdArgLexer } from './lexer';
-import { CmdArgTokenType } from './types';
+import { CmdArgToken, CmdArgTokenType } from './types';
 
 describe('Lexer', () => {
   it('should tokenize basic symbols and text', () => {
     const lexer = new CmdArgLexer('a, b=1, [2]');
-    const tokens = [];
-    let t;
+    const tokens: CmdArgToken[] = [];
+    let t: CmdArgToken;
     while ((t = lexer.nextToken()).type !== CmdArgTokenType.EOF) {
       tokens.push(t);
     }
@@ -37,8 +37,8 @@ describe('Lexer', () => {
 
   it('should support custom delimiter and assigner', () => {
     const lexer = new CmdArgLexer('a; b:1', { delimiter: ';', assigner: ':' });
-    const tokens = [];
-    let t;
+    const tokens: CmdArgToken[] = [];
+    let t: CmdArgToken;
     while ((t = lexer.nextToken()).type !== CmdArgTokenType.EOF) {
       tokens.push(t);
     }
