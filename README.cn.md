@@ -51,11 +51,16 @@ npm install @isdk/ai-tool
 
 ### 服务器端示例
 
-使用 `ServerTools` 定义后端函数，并使用 `FastifyServerToolTransport` 通过 HTTP 将其暴露。
+使用 `ServerTools` 定义后端函数，并使用 `FastifyServerToolTransport` 通过 HTTP 将其暴露。Fastify 传输位于独立的包 `@isdk/ai-tool-fastify`；`@isdk/ai-tool` 本身只包含工具类以及内置的 HTTP/mailbox 传输。
+
+```bash
+npm install @isdk/ai-tool-fastify
+```
 
 ```typescript
 // server.ts
-import { ServerTools, FastifyServerToolTransport } from '@isdk/ai-tool';
+import { ServerTools } from '@isdk/ai-tool';
+import { FastifyServerToolTransport } from '@isdk/ai-tool-fastify';
 
 // 定义一个可以远程调用的工具
 ServerTools.register({
@@ -66,17 +71,21 @@ ServerTools.register({
   },
 });
 
-// 创建一个传输实例并在 '/api' 前缀下挂载工具
+// 创建一个传输实例，在 '/api' 前缀下暴露工具
 const serverTransport = new FastifyServerToolTransport();
-serverTransport.mount(ServerTools, '/api');
+// 发现端点：客户端请求的是带斜杠的 '<apiUrl>/'，
+// 因此发现路由的前缀必须以 '/' 结尾
+serverTransport.addDiscoveryHandler('/api/', () => ServerTools.toJSON());
+// RPC 端点：处理 /api/<toolName>[/<id>]
+serverTransport.addRpcHandler('/api');
 
 // 启动服务器
-serverTransport.start({ port: 3000 });
+await serverTransport.start({ port: 3000 });
 ```
 
 ### 客户端示例
 
-`mount` 方法一步即可完成设置传输和从服务器加载工具定义。
+注册传输只是建好了 API 地址；工具定义需要另外调用 `ClientTools.loadFrom()` 从服务器拉取。
 
 ```typescript
 // client.ts
@@ -85,11 +94,14 @@ import { ClientTools, HttpClientToolTransport } from '@isdk/ai-tool';
 async function main() {
   const apiRoot = 'http://localhost:3000/api';
 
-  // 1. 设置客户端传输并挂载工具
+  // 1. 为该 API 地址注册客户端传输
   const clientTransport = new HttpClientToolTransport(apiRoot);
-  await clientTransport.mount(ClientTools);
+  ClientTools.setTransport(clientTransport);
 
-  // 2. 获取远程工具并运行它
+  // 2. 从服务器加载工具定义（在本地生成代理工具）
+  await ClientTools.loadFrom();
+
+  // 3. 获取远程工具并运行它
   const getUserProfile = ClientTools.get('getUserProfile');
   const profile = await getUserProfile.run({ id: '123' });
 
@@ -97,6 +109,8 @@ async function main() {
 }
 main();
 ```
+
+> `transport.mount(ClientTools)` 只是把 `apiUrl` 拷到类上，不会拉取任何数据，不能代替 `loadFrom()`。
 
 > 若想深入了解传输层的工作原理，请参阅 [传输层指南](./docs/transport.md)。
 
@@ -126,12 +140,12 @@ setInterval(() => {
 // client.ts (新增部分)
 import { EventClient, SseClientPubSubTransport, eventClient, backendEventable } from '@isdk/ai-tool';
 
-// 为 EventClient 设置 PubSub 传输
+// 先设置 API 根路径：setPubSubTransport() 会把 EventClient.apiUrl 写入传输实例
+EventClient.apiUrl = 'http://localhost:3000/api'; // 您的 API 根路径
 EventClient.setPubSubTransport(new SseClientPubSubTransport());
 
 // 使客户端具备事件处理能力并注册
 backendEventable(EventClient);
-eventClient.setApiRoot('http://localhost:3000/api'); // 您的 API 根路径
 eventClient.register();
 
 // 订阅并监听服务器事件

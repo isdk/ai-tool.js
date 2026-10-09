@@ -51,11 +51,16 @@ The framework shines in a client-server setup, allowing you to call backend func
 
 ### Server-Side Example
 
-Use `ServerTools` to define a backend function and `FastifyServerToolTransport` to expose it over HTTP.
+Use `ServerTools` to define a backend function and `FastifyServerToolTransport` to expose it over HTTP. The Fastify transport is a separate package, `@isdk/ai-tool-fastify`; `@isdk/ai-tool` itself only ships the tool classes plus the built-in HTTP/mailbox transports.
+
+```bash
+npm install @isdk/ai-tool-fastify
+```
 
 ```typescript
 // server.ts
-import { ServerTools, FastifyServerToolTransport } from '@isdk/ai-tool';
+import { ServerTools } from '@isdk/ai-tool';
+import { FastifyServerToolTransport } from '@isdk/ai-tool-fastify';
 
 // Define a tool that can be called remotely
 ServerTools.register({
@@ -66,17 +71,21 @@ ServerTools.register({
   },
 });
 
-// Create a transport and mount the tools under the '/api' prefix
+// Create a transport and expose the tools under the '/api' prefix
 const serverTransport = new FastifyServerToolTransport();
-serverTransport.mount(ServerTools, '/api');
+// discovery endpoint: clients request '<apiUrl>/' with a trailing slash,
+// so the discovery prefix must end with '/'
+serverTransport.addDiscoveryHandler('/api/', () => ServerTools.toJSON());
+// RPC endpoint: handles /api/<toolName>[/<id>]
+serverTransport.addRpcHandler('/api');
 
 // Start the server
-serverTransport.start({ port: 3000 });
+await serverTransport.start({ port: 3000 });
 ```
 
 ### Client-Side Example
 
-The `mount` method handles both setting the transport and loading tool definitions from the server in one step.
+Registering a transport only wires up the API root; the tool definitions themselves are fetched separately with `ClientTools.loadFrom()`.
 
 ```typescript
 // client.ts
@@ -85,11 +94,14 @@ import { ClientTools, HttpClientToolTransport } from '@isdk/ai-tool';
 async function main() {
   const apiRoot = 'http://localhost:3000/api';
 
-  // 1. Setup the client transport and mount the tools
+  // 1. Register the client transport for this API root
   const clientTransport = new HttpClientToolTransport(apiRoot);
-  await clientTransport.mount(ClientTools);
+  ClientTools.setTransport(clientTransport);
 
-  // 2. Get the remote tool and run it
+  // 2. Load the tool definitions published by the server (creates local proxies)
+  await ClientTools.loadFrom();
+
+  // 3. Get the remote tool and run it
   const getUserProfile = ClientTools.get('getUserProfile');
   const profile = await getUserProfile.run({ id: '123' });
 
@@ -97,6 +109,8 @@ async function main() {
 }
 main();
 ```
+
+> `transport.mount(ClientTools)` only copies `apiUrl` onto the class — it does not fetch anything, so it is not a substitute for `loadFrom()`.
 
 > For a deeper dive into how transports work, see the [Transport Layer Guide](./docs/transport.md).
 
@@ -126,12 +140,12 @@ setInterval(() => {
 // client.ts (additions)
 import { EventClient, SseClientPubSubTransport, eventClient, backendEventable } from '@isdk/ai-tool';
 
-// Set the PubSub transport for the EventClient
+// Set the API root first: setPubSubTransport() copies EventClient.apiUrl onto the transport
+EventClient.apiUrl = 'http://localhost:3000/api'; // Your API root
 EventClient.setPubSubTransport(new SseClientPubSubTransport());
 
 // Make the client event-aware and register it
 backendEventable(EventClient);
-eventClient.setApiRoot('http://localhost:3000/api'); // Your API root
 eventClient.register();
 
 // Subscribe to and listen for server events
