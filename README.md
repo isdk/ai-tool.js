@@ -59,28 +59,28 @@ npm install @isdk/ai-tool-fastify
 
 ```typescript
 // server.ts
-import { ServerTools } from '@isdk/ai-tool';
-import { FastifyServerToolTransport } from '@isdk/ai-tool-fastify';
+import { ServerTools } from '@isdk/ai-tool'
+import { FastifyServerToolTransport } from '@isdk/ai-tool-fastify'
 
 // Define a tool that can be called remotely
 ServerTools.register({
   name: 'getUserProfile',
   params: { id: { type: 'string' } },
   func: async ({ id }: { id: string }) => {
-    return { id, name: 'Jane Doe', email: 'jane.doe@example.com' };
+    return { id, name: 'Jane Doe', email: 'jane.doe@example.com' }
   },
-});
+})
 
 // Create a transport and expose the tools under the '/api' prefix
-const serverTransport = new FastifyServerToolTransport();
+const serverTransport = new FastifyServerToolTransport()
 // discovery endpoint: clients request '<apiUrl>/' with a trailing slash,
 // so the discovery prefix must end with '/'
-serverTransport.addDiscoveryHandler('/api/', () => ServerTools.toJSON());
+serverTransport.addDiscoveryHandler('/api/', () => ServerTools.toJSON())
 // RPC endpoint: handles /api/<toolName>[/<id>]
-serverTransport.addRpcHandler('/api');
+serverTransport.addRpcHandler('/api')
 
 // Start the server
-await serverTransport.start({ port: 3000 });
+await serverTransport.start({ port: 3000 })
 ```
 
 ### Client-Side Example
@@ -89,25 +89,25 @@ Registering a transport only wires up the API root; the tool definitions themsel
 
 ```typescript
 // client.ts
-import { ClientTools, HttpClientToolTransport } from '@isdk/ai-tool';
+import { ClientTools, HttpClientToolTransport } from '@isdk/ai-tool'
 
 async function main() {
-  const apiRoot = 'http://localhost:3000/api';
+  const apiRoot = 'http://localhost:3000/api'
 
   // 1. Register the client transport for this API root
-  const clientTransport = new HttpClientToolTransport(apiRoot);
-  ClientTools.setTransport(clientTransport);
+  const clientTransport = new HttpClientToolTransport(apiRoot)
+  ClientTools.setTransport(clientTransport)
 
   // 2. Load the tool definitions published by the server (creates local proxies)
-  await ClientTools.loadFrom();
+  await ClientTools.loadFrom()
 
   // 3. Get the remote tool and run it
-  const getUserProfile = ClientTools.get('getUserProfile');
-  const profile = await getUserProfile.run({ id: '123' });
+  const getUserProfile = ClientTools.get('getUserProfile')
+  const profile = await getUserProfile.run({ id: '123' })
 
-  console.log(profile);
+  console.log(profile)
 }
-main();
+main()
 ```
 
 > `transport.mount(ClientTools)` only copies `apiUrl` onto the class — it does not fetch anything, so it is not a substitute for `loadFrom()`.
@@ -121,38 +121,49 @@ main();
 ### Quick Example: SSE (Server-Sent Events)
 
 **Server-Side:**
+
 ```typescript
 // server.ts (additions)
-import { EventServer, SseServerPubSubTransport, eventServer } from '@isdk/ai-tool';
+import {
+  EventServer,
+  SseServerPubSubTransport,
+  eventServer,
+} from '@isdk/ai-tool'
 
 // Set the PubSub transport for the EventServer
-EventServer.setPubSubTransport(new SseServerPubSubTransport());
-eventServer.register(); // Register the default event tool
+EventServer.setPubSubTransport(new SseServerPubSubTransport())
+eventServer.register() // Register the default event tool
 
 // Now you can publish events from anywhere in your backend
 setInterval(() => {
-  EventServer.publish('server-time', { time: new Date().toISOString() });
-}, 2000);
+  EventServer.publish('server-time', { time: new Date().toISOString() })
+}, 2000)
 ```
 
 **Client-Side:**
+
 ```typescript
 // client.ts (additions)
-import { EventClient, SseClientPubSubTransport, eventClient, backendEventable } from '@isdk/ai-tool';
+import {
+  EventClient,
+  SseClientPubSubTransport,
+  eventClient,
+  backendEventable,
+} from '@isdk/ai-tool'
 
 // Set the API root first: setPubSubTransport() copies EventClient.apiUrl onto the transport
-EventClient.apiUrl = 'http://localhost:3000/api'; // Your API root
-EventClient.setPubSubTransport(new SseClientPubSubTransport());
+EventClient.apiUrl = 'http://localhost:3000/api' // Your API root
+EventClient.setPubSubTransport(new SseClientPubSubTransport())
 
 // Make the client event-aware and register it
-backendEventable(EventClient);
-eventClient.register();
+backendEventable(EventClient)
+eventClient.register()
 
 // Subscribe to and listen for server events
-await eventClient.subscribe('server-time');
+await eventClient.subscribe('server-time')
 eventClient.on('server-time', (data) => {
-  console.log('Live time from server:', data.time);
-});
+  console.log('Live time from server:', data.time)
+})
 ```
 
 > For more detailed examples, including the Electron IPC transport, see the [**Real-time Events (PubSub) Guide**](./docs/pubsub.md).
@@ -182,7 +193,7 @@ The project is licensed under the MIT License. See the [LICENSE-MIT](./LICENSE-M
 
 This project is inspired by and uses code from several excellent open-source projects:
 
-* [@huggingface/jinja](https://github.com/huggingface/huggingface.js)
-* [eventsource-parser](https://github.com/rexxars/eventsource-parser)
-* [async-sema](https://github.com/vercel/async-sema)
-* [modelfusion](https://github.com/vercel/modelfusion)
+- [@huggingface/jinja](https://github.com/huggingface/huggingface.js)
+- [eventsource-parser](https://github.com/rexxars/eventsource-parser)
+- [async-sema](https://github.com/vercel/async-sema)
+- [modelfusion](https://github.com/vercel/modelfusion)

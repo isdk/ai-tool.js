@@ -59,28 +59,28 @@ npm install @isdk/ai-tool-fastify
 
 ```typescript
 // server.ts
-import { ServerTools } from '@isdk/ai-tool';
-import { FastifyServerToolTransport } from '@isdk/ai-tool-fastify';
+import { ServerTools } from '@isdk/ai-tool'
+import { FastifyServerToolTransport } from '@isdk/ai-tool-fastify'
 
 // 定义一个可以远程调用的工具
 ServerTools.register({
   name: 'getUserProfile',
   params: { id: { type: 'string' } },
   func: async ({ id }: { id: string }) => {
-    return { id, name: 'Jane Doe', email: 'jane.doe@example.com' };
+    return { id, name: 'Jane Doe', email: 'jane.doe@example.com' }
   },
-});
+})
 
 // 创建一个传输实例，在 '/api' 前缀下暴露工具
-const serverTransport = new FastifyServerToolTransport();
+const serverTransport = new FastifyServerToolTransport()
 // 发现端点：客户端请求的是带斜杠的 '<apiUrl>/'，
 // 因此发现路由的前缀必须以 '/' 结尾
-serverTransport.addDiscoveryHandler('/api/', () => ServerTools.toJSON());
+serverTransport.addDiscoveryHandler('/api/', () => ServerTools.toJSON())
 // RPC 端点：处理 /api/<toolName>[/<id>]
-serverTransport.addRpcHandler('/api');
+serverTransport.addRpcHandler('/api')
 
 // 启动服务器
-await serverTransport.start({ port: 3000 });
+await serverTransport.start({ port: 3000 })
 ```
 
 ### 客户端示例
@@ -89,25 +89,25 @@ await serverTransport.start({ port: 3000 });
 
 ```typescript
 // client.ts
-import { ClientTools, HttpClientToolTransport } from '@isdk/ai-tool';
+import { ClientTools, HttpClientToolTransport } from '@isdk/ai-tool'
 
 async function main() {
-  const apiRoot = 'http://localhost:3000/api';
+  const apiRoot = 'http://localhost:3000/api'
 
   // 1. 为该 API 地址注册客户端传输
-  const clientTransport = new HttpClientToolTransport(apiRoot);
-  ClientTools.setTransport(clientTransport);
+  const clientTransport = new HttpClientToolTransport(apiRoot)
+  ClientTools.setTransport(clientTransport)
 
   // 2. 从服务器加载工具定义（在本地生成代理工具）
-  await ClientTools.loadFrom();
+  await ClientTools.loadFrom()
 
   // 3. 获取远程工具并运行它
-  const getUserProfile = ClientTools.get('getUserProfile');
-  const profile = await getUserProfile.run({ id: '123' });
+  const getUserProfile = ClientTools.get('getUserProfile')
+  const profile = await getUserProfile.run({ id: '123' })
 
-  console.log(profile);
+  console.log(profile)
 }
-main();
+main()
 ```
 
 > `transport.mount(ClientTools)` 只是把 `apiUrl` 拷到类上，不会拉取任何数据，不能代替 `loadFrom()`。
@@ -121,38 +121,49 @@ main();
 ### 快速示例: SSE (Server-Sent Events)
 
 **服务器端:**
+
 ```typescript
 // server.ts (新增部分)
-import { EventServer, SseServerPubSubTransport, eventServer } from '@isdk/ai-tool';
+import {
+  EventServer,
+  SseServerPubSubTransport,
+  eventServer,
+} from '@isdk/ai-tool'
 
 // 为 EventServer 设置 PubSub 传输
-EventServer.setPubSubTransport(new SseServerPubSubTransport());
-eventServer.register(); // 注册默认的事件工具
+EventServer.setPubSubTransport(new SseServerPubSubTransport())
+eventServer.register() // 注册默认的事件工具
 
 // 现在您可以从后端的任何地方发布事件
 setInterval(() => {
-  EventServer.publish('server-time', { time: new Date().toISOString() });
-}, 2000);
+  EventServer.publish('server-time', { time: new Date().toISOString() })
+}, 2000)
 ```
 
 **客户端:**
+
 ```typescript
 // client.ts (新增部分)
-import { EventClient, SseClientPubSubTransport, eventClient, backendEventable } from '@isdk/ai-tool';
+import {
+  EventClient,
+  SseClientPubSubTransport,
+  eventClient,
+  backendEventable,
+} from '@isdk/ai-tool'
 
 // 先设置 API 根路径：setPubSubTransport() 会把 EventClient.apiUrl 写入传输实例
-EventClient.apiUrl = 'http://localhost:3000/api'; // 您的 API 根路径
-EventClient.setPubSubTransport(new SseClientPubSubTransport());
+EventClient.apiUrl = 'http://localhost:3000/api' // 您的 API 根路径
+EventClient.setPubSubTransport(new SseClientPubSubTransport())
 
 // 使客户端具备事件处理能力并注册
-backendEventable(EventClient);
-eventClient.register();
+backendEventable(EventClient)
+eventClient.register()
 
 // 订阅并监听服务器事件
-await eventClient.subscribe('server-time');
+await eventClient.subscribe('server-time')
 eventClient.on('server-time', (data) => {
-  console.log('来自服务器的实时时间:', data.time);
-});
+  console.log('来自服务器的实时时间:', data.time)
+})
 ```
 
 > 更多详细示例，包括 Electron IPC 传输，请参阅 [**实时事件 (PubSub) 指南**](./docs/pubsub.md)。
@@ -179,7 +190,7 @@ eventClient.on('server-time', (data) => {
 
 本项目的灵感来自于多个优秀的开源项目，并使用了它们的代码：
 
-* [@huggingface/jinja](https://github.com/huggingface/huggingface.js)
-* [eventsource-parser](https://github.com/rexxars/eventsource-parser)
-* [async-sema](https://github.com/vercel/async-sema)
-* [modelfusion](https://github.com/vercel/modelfusion)
+- [@huggingface/jinja](https://github.com/huggingface/huggingface.js)
+- [eventsource-parser](https://github.com/rexxars/eventsource-parser)
+- [async-sema](https://github.com/vercel/async-sema)
+- [modelfusion](https://github.com/vercel/modelfusion)

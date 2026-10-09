@@ -22,13 +22,8 @@
     "noImplicitAny": false,
     "resolveJsonModule": true,
     "strictNullChecks": true,
-    "allowSyntheticDefaultImports": true,
+    "allowSyntheticDefaultImports": true
   },
   "include": ["src/**/*"],
-  "exclude": [
-    "node_modules",
-    "**/*.spec.ts",
-    "**/*.test.ts",
-    "**/*.test.js",
-  ]
+  "exclude": ["node_modules", "**/*.spec.ts", "**/*.test.ts", "**/*.test.js"]
 }
