@@ -216,7 +216,17 @@ export interface CmdArgParserOptions {
    * @example parse("John") -> {John: "John"} (instead of {0: "John", John: "John"})
    */
   excludeAutoNamedFromPositional?: boolean;
-  /** If true, return the variable name as a string when it's not found in scope instead of undefined */
+  /**
+   * If true, an unresolved identifier or path (e.g. `noSuchValue`, `user.name`) is
+   * returned as its raw name string instead of `undefined`.
+   *
+   * Note: invalid identifiers and broken expressions already fall back to their raw
+   * text by default, so this option only affects valid identifiers/paths. It has no
+   * effect on a scope variable that exists but holds `undefined`, and it is
+   * overridden by `raiseReferenceError` / `raiseError`.
+   *
+   * @example parse("noSuchValue", {}, { preserveUnresolvedName: true }) -> "noSuchValue"
+   */
   preserveUnresolvedName?: boolean;
   /**
    * If true, explicitly named arguments (e.g., `k=v`) do not occupy a slot
@@ -234,9 +244,13 @@ export interface CmdArgParserOptions {
   skipExpression?: boolean;
   /** Control the simplification of the final result. Set to `false` to disable (returns a merged object). */
   simplify?: boolean | CmdArgSimplifyOptions;
-  /** If true, any parsing or evaluation error will be thrown */
+  /** If true, any parsing or evaluation error (SyntaxError, TypeError, ReferenceError) will be thrown instead of falling back to raw text */
   raiseError?: boolean;
-  /** If true, ReferenceErrors (missing variables) will be thrown. Defaults to `raiseError`. */
+  /**
+   * If true, ReferenceErrors (missing variables) will be thrown. Defaults to `raiseError`.
+   * Takes precedence over `preserveUnresolvedName`; set it to `false` together with
+   * `raiseError: true` to swallow only ReferenceErrors.
+   */
   raiseReferenceError?: boolean;
   /** An object containing variables accessible to expressions in the input string */
   scope?: Record<string, any>;

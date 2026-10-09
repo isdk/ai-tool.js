@@ -22,8 +22,8 @@ import { CmdArgParserOptions, CmdArgParseResult, CmdArgSimplifyOptions, Simplifi
  * // 3. Named arguments
  * await parseObjectArguments("name='John', age=25") // returns {name: 'John', age: 25}
  *
- * // 4. Mixed (idAsName enabled by default)
- * await parseObjectArguments("John, age=25") // returns {0: 'John', John: 'John', age: 25}
+ * // 4. Mixed (idAsName is enabled by default, but only identifiers that resolve in scope are auto-named)
+ * await parseObjectArguments("John, age=25", { John: 'Doe' }) // returns {0: 'Doe', John: 'Doe', age: 25}
  * ```
  */
 export async function parseObjectArguments(argsStr: string, scope?: Record<string, any>, options?: CmdArgParserOptions): Promise<SimplifiedResultType | CmdArgMapResult | undefined> {
@@ -261,7 +261,8 @@ export function ObjectArgsToArgsInfo(args: any): CmdArgArgsInfo {
  * @example
  * ```ts
  * await parseCommand("sum(1, 2)") // returns {command: "sum", args: [1, 2]}
- * await parseCommand("search(query='abc', !caseSensitive)") // returns {command: "search", args: {query: 'abc'}, flags: {caseSensitive: true}}
+ * // flagPrefix must be set; without it `!caseSensitive` stays a positional argument
+ * await parseCommand("search(query='abc', !caseSensitive)", {}, { flagPrefix: '!' }) // returns {command: "search", args: {query: 'abc'}, flags: {caseSensitive: true}}
  * ```
  */
 export async function parseCommand(commandStr: string, scope?: Record<string, any>, options?: CmdArgParserOptions): Promise<CmdArgParsedCommand | undefined> {

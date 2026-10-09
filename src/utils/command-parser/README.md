@@ -46,8 +46,10 @@ Pass a `scope` object to let the CmdArgParser recognize variables.
 ```typescript
 const scope = { user: { id: 1, name: 'Bob' }, flag: true };
 const res5 = await parseObjectArguments('user.id, enabled=flag', scope);
-// { 0: 1, enabled: true }
+// { 0: 1, "user.id": 1, enabled: true }
 ```
+
+> Because `idAsName` defaults to `true`, a resolved positional path is also registered under its own name, hence both `0` and `"user.id"`. Pass `{ idAsName: false }` to get `{ 0: 1, enabled: true }`.
 
 ### 4. Full Command Parsing (Level 4)
 
@@ -138,8 +140,16 @@ const info2 = ObjectArgsToArgsInfo({ name: 'John' });
 
 ### 2. Variable Protection & Error Control
 
-* **`preserveUnresolvedName`**: If a variable is undefined in `scope` and is not a valid identifier, the CmdArgParser returns the original string (e.g., `!notAFlag`).
-* **`raiseReferenceError`**: Specifically controls whether to throw an error when a variable is undefined, defaults to `raiseError`.
+When an unquoted value cannot be evaluated, the default fallback depends on its form:
+
+* **Invalid identifiers & broken expressions** keep their **raw text** (e.g. `John Smith` -> `"John Smith"`, `!notAFlag`, `12abc`, `1 +` -> `"1 +"`).
+* **Valid identifiers & paths** resolve to **`undefined`** (e.g. `noSuchValue`, `user.name`).
+
+Options:
+
+* **`preserveUnresolvedName`**: Also return valid identifiers/paths as their raw name when they are not found in `scope` (e.g. `noSuchValue` -> `"noSuchValue"` instead of `undefined`). It does not apply to a scope variable that exists but holds `undefined`, and it is overridden by `raiseReferenceError`/`raiseError`.
+* **`raiseError`**: Throw on any evaluation failure (`SyntaxError`, `TypeError`, `ReferenceError`) instead of falling back.
+* **`raiseReferenceError`**: Specifically controls whether an undefined variable throws; defaults to `raiseError`. Combine it with `raiseError: true` and `raiseReferenceError: false` to swallow only ReferenceErrors.
 
 ---
 
@@ -147,8 +157,21 @@ const info2 = ObjectArgsToArgsInfo({ name: 'John' });
 
 ### Built-in `AIArgProcessor`
 
-* **Templates**: `msg="Hello {{name}}"`
-* **Pipes**: `|apple|pear:2` -> `{ items: ['apple', 'pear'], maxPick: 2 }`
+Processors are **not enabled by default** — pass one with the `argProcessor` option.
+
+```typescript
+import { parseObjectArguments, AIArgProcessor } from '@isdk/ai-tool';
+
+// Template interpolation (scope, or options.templateData, supplies the variables)
+await parseObjectArguments('msg="Hello {{name}}"', { name: 'Bob' }, { argProcessor: AIArgProcessor });
+// { msg: "Hello Bob" }
+
+// Pipe selector: registered under the name `choice`, excluded from positional slots
+await parseObjectArguments('|apple|pear:2', undefined, { argProcessor: AIArgProcessor });
+// { choice: { items: ['apple', 'pear'], maxPick: 2 } }
+```
+
+Without `argProcessor` both syntaxes are just plain text and come back verbatim (`"|apple|pear:2"`, `{ msg: "Hello {{name}}" }`).
 
 ---
 
@@ -156,16 +179,25 @@ const info2 = ObjectArgsToArgsInfo({ name: 'John' });
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `simplify` | `boolean \| CmdArgSimplifyOptions` | `true` | Enable result simplification. If `false`, returns a merged object with indices and names. |
+| `simplify` | `boolean \| CmdArgSimplifyOptions` | `true` | Enable result simplification. If `false`, returns a merged object with indices and names. A partial `CmdArgSimplifyOptions` is merged over the defaults, so you only set what you want to change. |
 | `idAsName` | `boolean` | `true` | Auto-map positional identifier to named argument. |
 | `excludeAutoNamedFromPositional` | `boolean` | `false` | **Auto-mapping Exclusion**: If `true`, exclude numeric indices from auto-mapped arguments. |
 | `namedExcludePositional` | `boolean` | `true` | **Explicit Name Exclusion**: If `true`, explicit `k=v` args don't occupy slots in `args` array. |
 | `delimiter` | `string` | `','` | Argument separator. e.g., set to `;` for `arg1; arg2`. |
+| `assigner` | `string` | `'='` | Separator between a name and its value, e.g. `k=v`. |
+| `flagPrefix` | `string \| string[]` | *unset* | Prefixes that mark flag arguments, e.g. `'!'`. Without it, `!name` is parsed as a normal argument. |
+| `argProcessor` | `ArgProcessor` | *unset* | Hook that can intercept each raw argument, e.g. `AIArgProcessor`. |
+| `templateFormat` | `string` | *unset* | Template syntax used by `TemplateArgProcessor` / `PromptTemplate`. |
+| `templateData` | `Record<string, any>` | *unset* | Extra variables for template interpolation, merged with `scope`. |
+| `preserveUnresolvedName` | `boolean` | `false` | Return unresolved identifiers as their raw name instead of `undefined`. |
+| `skipExpression` | `boolean` | `false` | Skip JS evaluation and keep the raw argument text (e.g. `1+2` -> `"1+2"`). |
+| `raiseError` | `boolean` | `false` | Throw on any evaluation failure instead of falling back. |
+| `raiseReferenceError` | `boolean` | `raiseError` | Throw only on undefined variables. |
 | `assigner` | `string` | `'='` | Assignment operator. e.g., set to `:` for `key:value`. |
 | `flagPrefix` | `string \| string[]` | - | Special parameter prefixes (e.g., `!`, `#`). |
 | `scope` | `Record` | `{}` | Evaluation scope for resolving variables. |
 | `argProcessor` | `Function` | - | Custom logic to process each argument (supports async). |
-| `preserveUnresolvedName` | `boolean` | `false` | Return variable name as string if not found in scope. |
+| `preserveUnresolvedName` | `boolean` | `false` | Return an unresolved identifier/path as its raw name instead of `undefined`. |
 | `skipExpression` | `boolean` | `false` | Disable JS expression evaluation (e.g., math, functions). |
-| `raiseError` | `boolean` | `false` | Throw on syntax or evaluation errors. |
-| `raiseReferenceError` | `boolean` | - | Throw on undefined variables, defaults to `raiseError`. |
+| `raiseError` | `boolean` | `false` | Throw on syntax or evaluation errors instead of falling back to raw text. |
+| `raiseReferenceError` | `boolean` | - | Throw on undefined variables; defaults to `raiseError` and takes precedence over `preserveUnresolvedName`. |
