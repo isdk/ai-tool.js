@@ -13,6 +13,17 @@ git config --global core.autocrlf false   # Windows
 
 Please do not commit files with CRLF line endings — some tests assert exact file sizes and content hashes, so a converted fixture breaks the suite on other machines. If you add a binary asset (images, fonts, models, `*.wasm`, archives), make sure its extension is listed as `binary` in `.gitattributes` so Git never rewrites its bytes; Windows scripts (`*.bat`, `*.cmd`) are the one exception and are kept as CRLF.
 
+## Code Style
+
+```shell
+pnpm run style       # prettier --check + eslint
+pnpm run style:fix   # prettier --write + eslint --fix
+```
+
+Linting uses ESLint 9's flat config in [`eslint.config.mjs`](./eslint.config.mjs), built on [`@antfu/eslint-config`](https://github.com/antfu/eslint-config) with the stylistic and opinionated layers switched off: ESLint only guards correctness, and TypeScript formatting is deliberately not enforced. Prettier covers Markdown, JSON and YAML only: `pnpm run format` checks them, `pnpm run format:fix` rewrites them. Never run bare `prettier "<glob>"` — without `--check`/`--write` it prints every matched file and skips `.prettierignore`, which pulls in the whole `.cache` model directory.
+
+The codebase carries years of unlinted code, so keep the rule set narrow: when a new rule floods the log, disable that layer in `eslint.config.mjs` (with a comment) instead of mass-editing sources. Mark intentional violations with an inline `eslint-disable` and a `--` reason rather than changing the code.
+
 ## Testing
 
 ```shell
