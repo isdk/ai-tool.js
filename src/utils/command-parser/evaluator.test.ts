@@ -72,6 +72,22 @@ describe('Evaluator', () => {
     expect(result[CMD_ARG_UNRESOLVED_SYMBOL]).toBe('unresolved');
   });
 
+  it('should mark unresolved path identifiers with the unresolved symbol', async () => {
+    const result = await cmdArgEvaluate(createCtx('user.name.deep', {}, { preserveUnresolvedName: true }));
+    expect(result[CMD_ARG_UNRESOLVED_SYMBOL]).toBe('user.name.deep');
+  });
+
+  it('should return undefined without the marker when the option is off', async () => {
+    expect(await cmdArgEvaluate(createCtx('unresolved', {}))).toBeUndefined();
+    // A declared-but-undefined scope variable raises no ReferenceError, so the option never applies
+    expect(await cmdArgEvaluate(createCtx('x', { x: undefined }, { preserveUnresolvedName: true }))).toBeUndefined();
+  });
+
+  it('should throw instead of preserving the name when raiseReferenceError is set', async () => {
+    await expect(cmdArgEvaluate(createCtx('unresolved', {}, { preserveUnresolvedName: true, raiseReferenceError: true })))
+      .rejects.toThrow(ReferenceError);
+  });
+
   it('should handle quoted string unquoting fallback when first evaluation fails', async () => {
     // Case 1: First evaluation fails due to scope error, but unquoting succeeds
     const scope = {};
