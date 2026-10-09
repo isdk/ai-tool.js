@@ -99,4 +99,13 @@ export class EventSourceParserStream extends TransformStream<string, EventSource
   }
 }
 
+/**
+ * Pass-through re-export of the SSE parsing types provided by `eventsource-parser`.
+ *
+ * @deprecated Import directly from `eventsource-parser` instead:
+ * ```ts
+ * import { ParseError, type EventSourceMessage } from 'eventsource-parser'
+ * ```
+ * This re-export only exists for backward compatibility and may be removed in a future release.
+ */
 export {type ErrorType, ParseError, type EventSourceMessage} from 'eventsource-parser'

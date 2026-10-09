@@ -1,4 +1,4 @@
-import { CommonError, ErrorCode } from "./base-error"
+import { CommonError, ErrorCode } from "@isdk/common-error"
 
 export function createEndWithRepetitionDetector(repetitionThreshold: number) {
   if (repetitionThreshold < 2) {

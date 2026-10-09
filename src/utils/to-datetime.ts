@@ -1,7 +1,26 @@
 import { format as formatDateTime, parse as parseDateFormat, parseISO } from 'date-fns'
 
+/**
+ * Pass-through re-export of date helpers provided by `date-fns`.
+ *
+ * @deprecated Import directly from `date-fns` instead:
+ * ```ts
+ * import { add, formatISO, parseISO, toDate } from 'date-fns'
+ * ```
+ * This re-export only exists for backward compatibility and may be removed in a future release.
+ */
 export {add as addDate, formatISO, parseISO, toDate} from 'date-fns'
 
+/**
+ * Pass-through re-export of `parse` from `date-fns`, renamed to avoid clashing with the
+ * package's own parsing helpers.
+ *
+ * @deprecated Import directly from `date-fns` instead:
+ * ```ts
+ * import { parse } from 'date-fns'
+ * ```
+ * This re-export only exists for backward compatibility and may be removed in a future release.
+ */
 export { parseDateFormat }
 
 /**

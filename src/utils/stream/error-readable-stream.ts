@@ -1,4 +1,4 @@
-import { BaseError } from "../base-error"
+import { BaseError } from "@isdk/common-error"
 
 export const RStreamErrCode = 600
 export const ResponseRStreamErrCode = 601

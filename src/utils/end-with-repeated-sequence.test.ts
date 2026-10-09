@@ -1,4 +1,4 @@
-import { CommonError } from './base-error';
+import { CommonError } from '@isdk/common-error';
 import { createEndWithRepetitionDetector } from './end-with-repeated-sequence'
 
 describe('createEndWithRepetitionDetector', () => {

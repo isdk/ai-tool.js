@@ -1,4 +1,5 @@
-import { CommonError, NotImplementationError, countLLMTokens as _countLLMTokens, isSectionString, splitSentence } from "./"
+import { CommonError, NotImplementationError } from "@isdk/common-error"
+import { countLLMTokens as _countLLMTokens, isSectionString, splitSentence } from "./"
 
 export interface ITruncateToTokenLimitOptions {
   bySentence?: boolean // Whether to truncate by sentence or token, defaults to true

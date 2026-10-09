@@ -9,6 +9,18 @@ import {
   // HFTemplate,
 } from '@isdk/template-engines'
 
+/**
+ * Pass-through re-export (with renamed aliases) of the template engine API provided by
+ * `@isdk/template-engines`. `PromptTemplate` is `StringTemplate`, `EnvPromptTemplate` is
+ * `EnvStringTemplate`, and `FStringPromptTemplate`/`GolangPromptTemplate` are
+ * `FStringTemplate`/`GolangStringTemplate`.
+ *
+ * @deprecated Import directly from `@isdk/template-engines` instead:
+ * ```ts
+ * import { StringTemplate, EnvStringTemplate, expandEnv } from '@isdk/template-engines'
+ * ```
+ * This re-export only exists for backward compatibility and may be removed in a future release.
+ */
 export {
   PromptTemplate,
   EnvPromptTemplate, FStringPromptTemplate, GolangPromptTemplate,
@@ -18,6 +30,14 @@ export {
   isStringTemplateFormatable,
   pickStringTemplateData,
 }
+/**
+ * Pass-through re-export of `StringTemplateOptions` provided by `@isdk/template-engines`.
+ *
+ * @deprecated Import the type directly from `@isdk/template-engines` instead:
+ * ```ts
+ * import type { StringTemplateOptions } from '@isdk/template-engines'
+ * ```
+ */
 export type {StringTemplateOptions as PromptTemplateOptions} from '@isdk/template-engines'
 
 /*

@@ -1,4 +1,4 @@
-import { CommonError } from './base-error';
+import { CommonError } from '@isdk/common-error';
 import { paramsSizeToScaleStr, scaleStrToParamsSize } from './convert-params-size';
 
 describe('paramsSizeToScaleStr', () => {

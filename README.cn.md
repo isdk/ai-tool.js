@@ -157,6 +157,16 @@ eventClient.on('server-time', (data) => {
 
 > 更多详细示例，包括 Electron IPC 传输，请参阅 [**实时事件 (PubSub) 指南**](./docs/pubsub.md)。
 
+## 透传转发（Pass-through Re-exports）
+
+`@isdk/ai-tool` 导出的部分工具只是从真正实现它们的包转发过来的（`@isdk/util`、`@isdk/common-error`、
+`@isdk/hash`、`@isdk/template-engines`、`date-fns`、`secondary-cache` 等）。它们已标记 `@deprecated`，
+未来版本可能移除——请直接从原库导入。完整清单与迁移说明见 [透传转发 API](./docs/re-exports.md)。
+
+工具类（`ToolFunc`、`ServerTools`、`ClientTools`、`EventServer`、各类 RPC transport 等）是对
+`@isdk/tool-func`、`@isdk/tool-rpc`、`@isdk/tool-event` 的**软废弃**转发：保留且仍可用，但新代码建议
+直接从这些包导入。本文中的示例为简洁起见仍使用 `@isdk/ai-tool` 的统一导入写法。
+
 ## 贡献
 
 如果您想为项目做出贡献，请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md) 文件以获取有关如何开始的指南。

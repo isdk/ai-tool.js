@@ -3,7 +3,25 @@ import path from 'path'
 import { ConfigFile, registerYamlTag, traverseFolderSync } from '@isdk/util'
 import { regexp } from 'yaml-types'
 
+/**
+ * Pass-through re-export of `mimeType` provided by `mime-type/with-db`.
+ *
+ * @deprecated Import directly from `mime-type/with-db` instead:
+ * ```ts
+ * import { mimeType } from 'mime-type/with-db'
+ * ```
+ * This re-export only exists for backward compatibility and may be removed in a future release.
+ */
 export {mimeType} from 'mime-type/with-db'
+/**
+ * Pass-through re-export of the config/YAML helpers provided by `@isdk/util`.
+ *
+ * @deprecated Import directly from `@isdk/util` instead:
+ * ```ts
+ * import { ConfigFile, parseYaml, stringifyYaml } from '@isdk/util'
+ * ```
+ * This re-export only exists for backward compatibility and may be removed in a future release.
+ */
 export { ConfigFile, registerYamlTag, parseYaml, stringifyYaml} from '@isdk/util'
 
 registerYamlTag(regexp);

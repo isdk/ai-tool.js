@@ -157,6 +157,19 @@ eventClient.on('server-time', (data) => {
 
 > For more detailed examples, including the Electron IPC transport, see the [**Real-time Events (PubSub) Guide**](./docs/pubsub.md).
 
+## Pass-through Re-exports
+
+A number of utilities exported by `@isdk/ai-tool` are only forwarded from the packages that actually
+implement them (`@isdk/util`, `@isdk/common-error`, `@isdk/hash`, `@isdk/template-engines`, `date-fns`,
+`secondary-cache`, …). They are marked `@deprecated` and may be removed in a future release — import
+them from the source package instead. See [Pass-through Re-exports](./docs/re-exports.md) for the full
+list and the migration notes.
+
+The tool classes (`ToolFunc`, `ServerTools`, `ClientTools`, `EventServer`, the RPC transports, …) are
+**soft-deprecated** re-exports of `@isdk/tool-func`, `@isdk/tool-rpc` and `@isdk/tool-event`: they are
+kept and keep working, but new code should import them from those packages instead. The examples in this
+README still use the umbrella `@isdk/ai-tool` imports for brevity.
+
 ## Contribution
 
 If you would like to contribute to the project, please read the [CONTRIBUTING.md](./CONTRIBUTING.md) file for guidelines on how to get started.

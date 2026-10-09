@@ -1,4 +1,22 @@
+/**
+ * Pass-through re-export of `createAbilityInjector` provided by `custom-ability`.
+ *
+ * @deprecated Import directly from `custom-ability` instead:
+ * ```ts
+ * import { createAbilityInjector } from 'custom-ability'
+ * ```
+ * This re-export only exists for backward compatibility and may be removed in a future release.
+ */
 export {createAbilityInjector} from 'custom-ability'
+/**
+ * Pass-through re-export of `toRegExp` provided by `util-ex`.
+ *
+ * @deprecated Import directly from `util-ex` instead:
+ * ```ts
+ * import { toRegExp } from 'util-ex'
+ * ```
+ * This re-export only exists for backward compatibility and may be removed in a future release.
+ */
 export {toRegExp} from 'util-ex'
 export * from './consts'
 export * from './base-error'
@@ -47,5 +65,23 @@ export * from './merge-with-concat'
 export * from './split-words'
 export * from './prependNewlineIfMultiline'
 export * from './textify'
+/**
+ * Pass-through re-export of `canonicalize` provided by `json-canonicalize`.
+ *
+ * @deprecated Import directly from `json-canonicalize` instead:
+ * ```ts
+ * import { canonicalize } from 'json-canonicalize'
+ * ```
+ * This re-export only exists for backward compatibility and may be removed in a future release.
+ */
 export { canonicalize } from 'json-canonicalize'
+/**
+ * Pass-through re-export of `extractCodeBlock` provided by `@isdk/util`.
+ *
+ * @deprecated Import directly from `@isdk/util` instead:
+ * ```ts
+ * import { extractCodeBlock } from '@isdk/util'
+ * ```
+ * This re-export only exists for backward compatibility and may be removed in a future release.
+ */
 export { extractCodeBlock } from '@isdk/util'

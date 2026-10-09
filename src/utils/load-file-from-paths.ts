@@ -3,9 +3,9 @@ import * as fs from 'fs'
 import _mimeType from 'mime-type/with-db'
 import jschardet from 'jschardet'
 
-import { extNameLevel, getMultiLevelExtname } from './filename'
-import { NotFoundError } from './base-error'
-import { HashAlgoParams, HashAlgorithm, hashStream } from './hash'
+import { extNameLevel, getMultiLevelExtname } from '@isdk/util'
+import { NotFoundError } from '@isdk/common-error'
+import { HashAlgoParams, HashAlgorithm, hashStream } from '@isdk/hash'
 
 
 /**

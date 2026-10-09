@@ -4,7 +4,7 @@ import os from 'os';
 import * as fs from 'fs';
 
 import {getFileMetaInfo, hashFile, loadFileFromPaths, loadTextFromPaths} from './load-file-from-paths'
-import { NotFoundError } from './base-error';
+import { NotFoundError } from '@isdk/common-error';
 import { getPackageDir } from './get-package-dir';
 
 vi.mock('fs', async (importOriginal) => {

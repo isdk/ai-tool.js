@@ -1,4 +1,4 @@
-import { xxhash } from "./hash"
+import { xxhash } from "@isdk/hash"
 
 /**
  * Compares two strings to check if they are the same.
