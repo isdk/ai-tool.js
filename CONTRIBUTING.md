@@ -24,6 +24,10 @@ Linting uses ESLint 9's flat config in [`eslint.config.mjs`](./eslint.config.mjs
 
 The codebase carries years of unlinted code, so keep the rule set narrow: when a new rule floods the log, disable that layer in `eslint.config.mjs` (with a comment) instead of mass-editing sources. Mark intentional violations with an inline `eslint-disable` and a `--` reason rather than changing the code.
 
+## Documentation
+
+References to code point at files and symbols, never at line numbers: write "`CmdArgParser.parse()` in `src/utils/command-parser/parser.ts`", never that same path with a line number appended. A line number drifts the moment anything above it moves, and a stale one is worse than none — it sends the reader to the wrong code with an air of authority. `tool-rpc`'s hand-written docs accumulated 141 such references, sampled 5–94 lines off, and they were deleted wholesale; a test there (`test/docs-line-refs.test.ts`) now fails the suite on any new one. A claim that really is about one specific line belongs in a test, not in prose.
+
 ## Testing
 
 ```shell
