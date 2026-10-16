@@ -4,6 +4,12 @@ import { ConfigFile, expandObjEnv} from ".";
 
 export const DEFAULT_CONFIG_NAME = '.ai'
 
+// the project level config file (looked up in the current working directory), `.ai.config` + `.yaml|.yml|.json`
+// it's `.ai.config` rather than `.ai` so it can't be mistaken for an AI script file
+// (AIScriptExtNames are `.ai.yaml`/`.ai.yml`, while this one's multi level extname is `.config.yaml`)
+export const PROJECT_CONFIG_NAME = '.ai.config'
+export const ProjectConfigExtnames = ['.yaml', '.yml', '.json']
+
 // in @oclif/core
 type Config = any
 export function loadConfigFile(filename: string, searchPaths: string[] = ['.']) {
@@ -13,6 +19,20 @@ export function loadConfigFile(filename: string, searchPaths: string[] = ['.']) 
     return ConfigFile.loadSync(path.resolve(p, filename))
   }).filter(Boolean);
   return defaultsDeep({}, ...configs.reverse())
+}
+
+/**
+ * Loads the project level config file (`.ai.config.yaml`/`.ai.config.yml`/`.ai.config.json`) from `dir`,
+ * which defaults to the current working directory.
+ *
+ * Note: `ConfigFile.loadSync` can't append the extension to `.ai.config` (path.extname of that name
+ * is `.config`), so the extensions are tried one by one here.
+ */
+export function loadProjectConfig(dir: string = process.cwd(), basename?: string) {
+  for (const extname of ProjectConfigExtnames) {
+    const config = ConfigFile.loadSync(path.resolve(dir, (basename || PROJECT_CONFIG_NAME) + extname))
+    if (config) { return config }
+  }
 }
 
 export function expandConfig(config: any, defaultConfig?: any) {
@@ -49,7 +69,13 @@ export function loadConfig(filename: string, config: Config) {
   if (defaultConfig.AI_CONFIG_BASENAME) {
     filename = defaultConfig.AI_CONFIG_BASENAME
   }
-  const result = expandConfig(loadConfigFile(filename, searchPaths), defaultConfig)
+  let result = expandConfig(loadConfigFile(filename, searchPaths), defaultConfig)
+  // the project config of the current directory overrides the global config files
+  const projectConfig = loadProjectConfig(process.cwd(), defaultConfig.AI_PROJECT_CONFIG_BASENAME)
+  if (projectConfig) {
+    expandConfig(projectConfig, defaultConfig)
+    result = defaultsDeep(projectConfig, result)
+  }
   defaultsDeep(result, omit(defaultConfig, Object.keys(XDGConfigs)))
   expandPathInObject(result)
   return result
