@@ -15,6 +15,13 @@ export type TextifyInlineStyleMode = 'auto' | 'always' | 'never';
 export type TextifyStringQuoting = 'auto' | 'always' | 'never';
 
 /**
+ * 嵌套数组样式模式（数组的数组）
+ * - 'stair': 阶梯式，内层数组另起一行 (默认，保持既有行为)
+ * - 'inline': 内层数组的首个元素紧跟父级数组前缀，形如 `- - item`
+ */
+export type TextifyNestedArrayStyle = 'stair' | 'inline';
+
+/**
  * 行内化详细配置
  */
 export interface TextifyInlineOptions {
@@ -26,6 +33,14 @@ export interface TextifyInlineOptions {
   spaceAfterSeparator?: boolean;
   /** 括号/大括号内侧是否保留空格 (默认：false) */
   spaceInBraces?: boolean;
+}
+
+/**
+ * 预格式化文本：textify 对该值原样输出（不加引号、不做行内化），
+ * 用于由调用方自行决定书写形状的片段（例如某种分隔符连接的列表）。
+ */
+export class TextifyRawText {
+  constructor(public readonly text: string) {}
 }
 
 /**
@@ -78,6 +93,14 @@ export interface TextifyOptions {
    * - 'never': 除非结构必须，否则不加引号
    */
   stringQuoting?: TextifyStringQuoting;
+  /**
+   * 嵌套数组 (数组的数组) 的书写形状
+   * - 'stair' (默认，保持既有行为): 阶梯式，内层数组另起一行
+   *   `[[1,2]]` -> `-\n  - 1\n  - 2`
+   * - 'inline': 内层数组的首个元素紧跟父级前缀 (NObj core 的形状)
+   *   `[[1,2]]` -> `- - 1\n  - 2`
+   */
+  nestedArrayStyle?: TextifyNestedArrayStyle;
 }
 
 interface ResolvedOptions {
@@ -88,6 +111,7 @@ interface ResolvedOptions {
   ensureNewLineForMultiline: boolean;
   inline: Required<TextifyInlineOptions>;
   stringQuoting: TextifyStringQuoting;
+  nestedArrayStyle: TextifyNestedArrayStyle;
 }
 
 enum DataType {
@@ -123,6 +147,7 @@ class Serializer {
       maxDepth: options.maxDepth ?? 10,
       ensureNewLineForMultiline: options.ensureNewLineForMultiline ?? false,
       stringQuoting: options.stringQuoting ?? 'auto',
+      nestedArrayStyle: options.nestedArrayStyle ?? 'stair',
       inline: {
         mode: inlineOpt.mode ?? 'auto',
         threshold: inlineOpt.threshold ?? 40,
@@ -133,6 +158,7 @@ class Serializer {
   }
 
   private getDataType(value: any): DataType {
+    if (value instanceof TextifyRawText) return DataType.STRING;
     if (value === null) return DataType.NULL;
     if (value === undefined) return DataType.UNDEFINED;
     if (Array.isArray(value)) return DataType.ARRAY;
@@ -199,6 +225,7 @@ class Serializer {
   }
 
   private serializePrimitive(value: any): string {
+    if (value instanceof TextifyRawText) return value.text;
     const type = this.getDataType(value);
 
     switch (type) {
@@ -301,7 +328,7 @@ class Serializer {
 
       const p = this.options.arrayPrefix;
       // 对于非空的嵌套数组，且非行内化时，采用阶梯式 (Block Style) 显示
-      if (type === DataType.ARRAY && !isEmpty && !isSpecial && !isInlined) {
+      if (type === DataType.ARRAY && !isEmpty && !isSpecial && !isInlined && this.options.nestedArrayStyle !== 'inline') {
         // 只有前缀非空时才换行，否则直接返回缩进后的内容
         return p.length
           ? `${p}\n${this.indentText(itemStr, this.options.indent)}`

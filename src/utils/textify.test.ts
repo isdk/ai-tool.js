@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { textify } from './textify';
+import { TextifyRawText, textify } from './textify';
 
 describe('textify', () => {
   describe('Primitive Types - serializePrimitive', () => {
@@ -574,6 +574,31 @@ describe('textify', () => {
 
     it('should not simplify if array has multiple items', () => {
       expect(textify([1, 2])).toBe('[1, 2]');
+    });
+  });
+
+  describe('Nested Array Style - nestedArrayStyle', () => {
+    it('defaults to the stair (block) form', () => {
+      expect(textify({ M: [[1, 2]] }, { objectPrefix: '', inlineStyle: 'never' })).toBe('M:\n  -\n    - 1\n    - 2');
+    });
+
+    it("keeps the first inner element next to the parent prefix with 'inline'", () => {
+      expect(textify({ M: [['a1', 'a2'], ['b1']] }, { objectPrefix: '', arrayPrefix: '-', indent: 2, inlineStyle: 'never', nestedArrayStyle: 'inline' }))
+        .toBe('M:\n  - - a1\n    - a2\n  - - b1');
+    });
+
+    it("'inline' also applies to a bare nested array", () => {
+      expect(textify([[1, 2]], { arrayPrefix: '-', inlineStyle: 'never', nestedArrayStyle: 'inline' })).toBe('- - 1\n  - 2');
+    });
+  });
+
+  describe('Preformatted values - TextifyRawText', () => {
+    it("is emitted verbatim, without quoting", () => {
+      expect(textify({ Tags: new TextifyRawText('a,b') }, { objectPrefix: '' })).toBe('Tags: a,b');
+    });
+
+    it('keeps block structure around it', () => {
+      expect(textify({ Tags: new TextifyRawText('a'), N: { X: 1 } }, { objectPrefix: '', inlineStyle: 'never' })).toBe('Tags: a\nN:\n  X: 1');
     });
   });
 });
