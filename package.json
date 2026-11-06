@@ -106,7 +106,7 @@
     "build-fast": "tsup",
     "build": "pnpm run build-fast --dts-resolve --dts && pnpm run doc:md",
     "clean": "rm -fr docs/api web dist",
-    "doc": "typedoc --plugin none --out web",
+    "doc": "typedoc --out web",
     "doc:md": "typedoc --plugin typedoc-plugin-markdown --out docs/api",
     "style": "pnpm run format && pnpm run lint",
     "style:fix": "pnpm run format:fix && npm run lint:fix",
