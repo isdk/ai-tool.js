@@ -198,27 +198,27 @@ await parseObjectArguments('|apple|pear:2', undefined, {
 
 ## 配置参考 (CmdArgParserOptions)
 
-| 选项                             | 类型                               | 默认值       | 说明                                                                                                                                           |
-| :------------------------------- | :--------------------------------- | :----------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-| `simplify`                       | `boolean \| CmdArgSimplifyOptions` | `true`       | 是否开启结果简化。设为 `false` 则返回包含数字索引和命名参数的合并对象。传入部分 `CmdArgSimplifyOptions` 时会与默认值合并，只需写想改的那几项。 |
-| `idAsName`                       | `boolean`                          | `true`       | 位置参数若是合法标识符，是否自动映射为同名命名参数。                                                                                           |
-| `excludeAutoNamedFromPositional` | `boolean`                          | `false`      | **自动映射排除**：若为 `true`，由 `idAsName` 产生的重复位置索引将从最终合并对象中剔除。                                                        |
-| `namedExcludePositional`         | `boolean`                          | `true`       | **显式命名排除**：显式 `k=v` 参数是否不占用位置索引 `args` 数组。                                                                              |
-| `delimiter`                      | `string`                           | `','`        | 参数分隔符。例如设为 `;` 则支持 `arg1; arg2`。                                                                                                 |
-| `assigner`                       | `string`                           | `'='`        | 名称与取值的分隔符，例如 `k=v`。                                                                                                               |
-| `flagPrefix`                     | `string \| string[]`               | _未设置_     | 标记开关参数的符号，例如 `'!'`。不设置时 `!name` 会被当作普通参数。                                                                            |
-| `argProcessor`                   | `ArgProcessor`                     | _未设置_     | 拦截每个原始参数的钩子，例如 `AIArgProcessor`。                                                                                                |
-| `templateFormat`                 | `string`                           | _未设置_     | `TemplateArgProcessor` / `PromptTemplate` 使用的模板语法。                                                                                     |
-| `templateData`                   | `Record<string, any>`              | _未设置_     | 模板插值的额外变量，与 `scope` 合并。                                                                                                          |
-| `preserveUnresolvedName`         | `boolean`                          | `false`      | 无法解析的标识符返回其原始名称，而不是 `undefined`。                                                                                           |
-| `skipExpression`                 | `boolean`                          | `false`      | 跳过 JS 求值，保留原始参数文本（例如 `1+2` -> `"1+2"`）。                                                                                      |
-| `raiseError`                     | `boolean`                          | `false`      | 任何求值失败都抛出异常，而不是回退。                                                                                                           |
-| `raiseReferenceError`            | `boolean`                          | `raiseError` | 仅对未定义变量抛出异常。                                                                                                                       |
-| `assigner`                       | `string`                           | `'='`        | 命名参数赋值符。例如设为 `:` 则支持 `key:value`。                                                                                              |
-| `flagPrefix`                     | `string \| string[]`               | -            | 特殊参数（Flags）前缀。例如 `!` 支持 `!debug`。                                                                                                |
-| `scope`                          | `Record`                           | `{}`         | 变量评估的作用域，用于解析不带引号的文本。                                                                                                     |
-| `argProcessor`                   | `Function`                         | -            | 自定义参数处理器，支持异步转换和协议扩展。                                                                                                     |
-| `preserveUnresolvedName`         | `boolean`                          | `false`      | 标识符/路径在 `scope` 中找不到时，是否原样返回其名称（而非 `undefined`）。                                                                     |
-| `skipExpression`                 | `boolean`                          | `false`      | 是否禁用 JS 表达式（如算术运算、函数调用）的评估。                                                                                             |
-| `raiseError`                     | `boolean`                          | `false`      | 遇到语法或评估错误时是否抛出异常（而非回退为原始文本）。                                                                                       |
-| `raiseReferenceError`            | `boolean`                          | -            | 变量未定义时是否抛出异常，默认遵循 `raiseError`，优先级高于 `preserveUnresolvedName`。                                                         |
+| 选项 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `simplify` | `boolean \| CmdArgSimplifyOptions` | `true` | 是否开启结果简化。设为 `false` 则返回包含数字索引和命名参数的合并对象。传入部分 `CmdArgSimplifyOptions` 时会与默认值合并，只需写想改的那几项。 |
+| `idAsName` | `boolean` | `true` | 位置参数若是合法标识符，是否自动映射为同名命名参数。 |
+| `excludeAutoNamedFromPositional` | `boolean` | `false` | **自动映射排除**：若为 `true`，由 `idAsName` 产生的重复位置索引将从最终合并对象中剔除。 |
+| `namedExcludePositional` | `boolean` | `true` | **显式命名排除**：显式 `k=v` 参数是否不占用位置索引 `args` 数组。 |
+| `delimiter` | `string` | `','` | 参数分隔符。例如设为 `;` 则支持 `arg1; arg2`。 |
+| `assigner` | `string` | `'='` | 名称与取值的分隔符，例如 `k=v`。 |
+| `flagPrefix` | `string \| string[]` | _未设置_ | 标记开关参数的符号，例如 `'!'`。不设置时 `!name` 会被当作普通参数。 |
+| `argProcessor` | `ArgProcessor` | _未设置_ | 拦截每个原始参数的钩子，例如 `AIArgProcessor`。 |
+| `templateFormat` | `string` | _未设置_ | `TemplateArgProcessor` / `PromptTemplate` 使用的模板语法。 |
+| `templateData` | `Record<string, any>` | _未设置_ | 模板插值的额外变量，与 `scope` 合并。 |
+| `preserveUnresolvedName` | `boolean` | `false` | 无法解析的标识符返回其原始名称，而不是 `undefined`。 |
+| `skipExpression` | `boolean` | `false` | 跳过 JS 求值，保留原始参数文本（例如 `1+2` -> `"1+2"`）。 |
+| `raiseError` | `boolean` | `false` | 任何求值失败都抛出异常，而不是回退。 |
+| `raiseReferenceError` | `boolean` | `raiseError` | 仅对未定义变量抛出异常。 |
+| `assigner` | `string` | `'='` | 命名参数赋值符。例如设为 `:` 则支持 `key:value`。 |
+| `flagPrefix` | `string \| string[]` | - | 特殊参数（Flags）前缀。例如 `!` 支持 `!debug`。 |
+| `scope` | `Record` | `{}` | 变量评估的作用域，用于解析不带引号的文本。 |
+| `argProcessor` | `Function` | - | 自定义参数处理器，支持异步转换和协议扩展。 |
+| `preserveUnresolvedName` | `boolean` | `false` | 标识符/路径在 `scope` 中找不到时，是否原样返回其名称（而非 `undefined`）。 |
+| `skipExpression` | `boolean` | `false` | 是否禁用 JS 表达式（如算术运算、函数调用）的评估。 |
+| `raiseError` | `boolean` | `false` | 遇到语法或评估错误时是否抛出异常（而非回退为原始文本）。 |
+| `raiseReferenceError` | `boolean` | - | 变量未定义时是否抛出异常，默认遵循 `raiseError`，优先级高于 `preserveUnresolvedName`。 |

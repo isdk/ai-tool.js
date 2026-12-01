@@ -47,14 +47,14 @@
 
 ## 配置项详解
 
-| 配置项                      | 类型               | 默认值   | 说明                                                                                                        |
-| :-------------------------- | :----------------- | :------- | :---------------------------------------------------------------------------------------------------------- |
-| `inlineStyle`               | `string \| object` | `'auto'` | 行内化模式。可设置 `threshold` (阈值)、`spaceAfterSeparator` (逗号冒号后空格)、`spaceInBraces` (括号内空格) |
-| `stringQuoting`             | `string`           | `'auto'` | 引用策略：`auto`, `always`, `never`                                                                         |
-| `indent`                    | `string \| number` | `'  '`   | 缩进单位                                                                                                    |
-| `arrayPrefix`               | `string`           | `'-'`    | 数组项前缀                                                                                                  |
-| `objectPrefix`              | `string`           | `'*'`    | 对象键值对前缀                                                                                              |
-| `ensureNewLineForMultiline` | `boolean`          | `false`  | 若结果有多行，确保以换行符开头                                                                              |
+| 配置项 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `inlineStyle` | `string \| object` | `'auto'` | 行内化模式。可设置 `threshold` (阈值)、`spaceAfterSeparator` (逗号冒号后空格)、`spaceInBraces` (括号内空格) |
+| `stringQuoting` | `string` | `'auto'` | 引用策略：`auto`, `always`, `never` |
+| `indent` | `string \| number` | `'  '` | 缩进单位 |
+| `arrayPrefix` | `string` | `'-'` | 数组项前缀 |
+| `objectPrefix` | `string` | `'*'` | 对象键值对前缀 |
+| `ensureNewLineForMultiline` | `boolean` | `false` | 若结果有多行，确保以换行符开头 |
 
 ## 路线图 (Roadmap)
 

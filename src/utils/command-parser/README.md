@@ -189,27 +189,27 @@ Without `argProcessor` both syntaxes are just plain text and come back verbatim 
 
 ## Configuration (CmdArgParserOptions)
 
-| Option                           | Type                               | Default      | Description                                                                                                                                                                                       |
-| :------------------------------- | :--------------------------------- | :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `simplify`                       | `boolean \| CmdArgSimplifyOptions` | `true`       | Enable result simplification. If `false`, returns a merged object with indices and names. A partial `CmdArgSimplifyOptions` is merged over the defaults, so you only set what you want to change. |
-| `idAsName`                       | `boolean`                          | `true`       | Auto-map positional identifier to named argument.                                                                                                                                                 |
-| `excludeAutoNamedFromPositional` | `boolean`                          | `false`      | **Auto-mapping Exclusion**: If `true`, exclude numeric indices from auto-mapped arguments.                                                                                                        |
-| `namedExcludePositional`         | `boolean`                          | `true`       | **Explicit Name Exclusion**: If `true`, explicit `k=v` args don't occupy slots in `args` array.                                                                                                   |
-| `delimiter`                      | `string`                           | `','`        | Argument separator. e.g., set to `;` for `arg1; arg2`.                                                                                                                                            |
-| `assigner`                       | `string`                           | `'='`        | Separator between a name and its value, e.g. `k=v`.                                                                                                                                               |
-| `flagPrefix`                     | `string \| string[]`               | _unset_      | Prefixes that mark flag arguments, e.g. `'!'`. Without it, `!name` is parsed as a normal argument.                                                                                                |
-| `argProcessor`                   | `ArgProcessor`                     | _unset_      | Hook that can intercept each raw argument, e.g. `AIArgProcessor`.                                                                                                                                 |
-| `templateFormat`                 | `string`                           | _unset_      | Template syntax used by `TemplateArgProcessor` / `PromptTemplate`.                                                                                                                                |
-| `templateData`                   | `Record<string, any>`              | _unset_      | Extra variables for template interpolation, merged with `scope`.                                                                                                                                  |
-| `preserveUnresolvedName`         | `boolean`                          | `false`      | Return unresolved identifiers as their raw name instead of `undefined`.                                                                                                                           |
-| `skipExpression`                 | `boolean`                          | `false`      | Skip JS evaluation and keep the raw argument text (e.g. `1+2` -> `"1+2"`).                                                                                                                        |
-| `raiseError`                     | `boolean`                          | `false`      | Throw on any evaluation failure instead of falling back.                                                                                                                                          |
-| `raiseReferenceError`            | `boolean`                          | `raiseError` | Throw only on undefined variables.                                                                                                                                                                |
-| `assigner`                       | `string`                           | `'='`        | Assignment operator. e.g., set to `:` for `key:value`.                                                                                                                                            |
-| `flagPrefix`                     | `string \| string[]`               | -            | Special parameter prefixes (e.g., `!`, `#`).                                                                                                                                                      |
-| `scope`                          | `Record`                           | `{}`         | Evaluation scope for resolving variables.                                                                                                                                                         |
-| `argProcessor`                   | `Function`                         | -            | Custom logic to process each argument (supports async).                                                                                                                                           |
-| `preserveUnresolvedName`         | `boolean`                          | `false`      | Return an unresolved identifier/path as its raw name instead of `undefined`.                                                                                                                      |
-| `skipExpression`                 | `boolean`                          | `false`      | Disable JS expression evaluation (e.g., math, functions).                                                                                                                                         |
-| `raiseError`                     | `boolean`                          | `false`      | Throw on syntax or evaluation errors instead of falling back to raw text.                                                                                                                         |
-| `raiseReferenceError`            | `boolean`                          | -            | Throw on undefined variables; defaults to `raiseError` and takes precedence over `preserveUnresolvedName`.                                                                                        |
+| Option | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `simplify` | `boolean \| CmdArgSimplifyOptions` | `true` | Enable result simplification. If `false`, returns a merged object with indices and names. A partial `CmdArgSimplifyOptions` is merged over the defaults, so you only set what you want to change. |
+| `idAsName` | `boolean` | `true` | Auto-map positional identifier to named argument. |
+| `excludeAutoNamedFromPositional` | `boolean` | `false` | **Auto-mapping Exclusion**: If `true`, exclude numeric indices from auto-mapped arguments. |
+| `namedExcludePositional` | `boolean` | `true` | **Explicit Name Exclusion**: If `true`, explicit `k=v` args don't occupy slots in `args` array. |
+| `delimiter` | `string` | `','` | Argument separator. e.g., set to `;` for `arg1; arg2`. |
+| `assigner` | `string` | `'='` | Separator between a name and its value, e.g. `k=v`. |
+| `flagPrefix` | `string \| string[]` | _unset_ | Prefixes that mark flag arguments, e.g. `'!'`. Without it, `!name` is parsed as a normal argument. |
+| `argProcessor` | `ArgProcessor` | _unset_ | Hook that can intercept each raw argument, e.g. `AIArgProcessor`. |
+| `templateFormat` | `string` | _unset_ | Template syntax used by `TemplateArgProcessor` / `PromptTemplate`. |
+| `templateData` | `Record<string, any>` | _unset_ | Extra variables for template interpolation, merged with `scope`. |
+| `preserveUnresolvedName` | `boolean` | `false` | Return unresolved identifiers as their raw name instead of `undefined`. |
+| `skipExpression` | `boolean` | `false` | Skip JS evaluation and keep the raw argument text (e.g. `1+2` -> `"1+2"`). |
+| `raiseError` | `boolean` | `false` | Throw on any evaluation failure instead of falling back. |
+| `raiseReferenceError` | `boolean` | `raiseError` | Throw only on undefined variables. |
+| `assigner` | `string` | `'='` | Assignment operator. e.g., set to `:` for `key:value`. |
+| `flagPrefix` | `string \| string[]` | - | Special parameter prefixes (e.g., `!`, `#`). |
+| `scope` | `Record` | `{}` | Evaluation scope for resolving variables. |
+| `argProcessor` | `Function` | - | Custom logic to process each argument (supports async). |
+| `preserveUnresolvedName` | `boolean` | `false` | Return an unresolved identifier/path as its raw name instead of `undefined`. |
+| `skipExpression` | `boolean` | `false` | Disable JS expression evaluation (e.g., math, functions). |
+| `raiseError` | `boolean` | `false` | Throw on syntax or evaluation errors instead of falling back to raw text. |
+| `raiseReferenceError` | `boolean` | - | Throw on undefined variables; defaults to `raiseError` and takes precedence over `preserveUnresolvedName`. |
