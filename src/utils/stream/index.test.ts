@@ -13,6 +13,8 @@ const PUBLIC_STREAM_API = [
   'AIStream',
   'createEmptyReadableStream',
   'createEventStreamTransformer',
+  'ERROR_BODY_IDLE_WAIT_MS',
+  'ERROR_BODY_TAIL_WAIT_MS',
   'getResponseErrorReadableStream',
   'isWebStream',
   'MAX_ERROR_BODY_BYTES',

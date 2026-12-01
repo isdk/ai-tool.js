@@ -31,10 +31,19 @@ function delayedBody(
           if (part.delayMs) {
             await new Promise(resolve => setTimeout(resolve, part.delayMs))
           }
-          controller.enqueue(part.bytes)
+          try {
+            // the consumer may have cancelled (and released) us already
+            controller.enqueue(part.bytes)
+          } catch {
+            return
+          }
         }
         if (closeAfterLast) {
-          controller.close()
+          try {
+            controller.close()
+          } catch {
+            // already closed or cancelled
+          }
         }
       })()
     },
@@ -190,6 +199,60 @@ describe('getResponseErrorReadableStream', () => {
 
     expect(error.message).toBe('Response error: bad gateway')
     expect(elapsed).toBeLessThan(150)
+  })
+
+  test('idleWaitMs lets a slow second chunk make it into the message', async () => {
+    const encoder = new TextEncoder()
+    const slowBody = () => delayedBody([
+      { bytes: encoder.encode('upstream said:'), delayMs: 0 },
+      { bytes: encoder.encode(' rate limited'), delayMs: 60 },
+    ])
+
+    const impatient = (await errorOf(getResponseErrorReadableStream(slowBody()))) as ReadableStreamError
+    const patient = (await errorOf(
+      getResponseErrorReadableStream(slowBody(), { idleWaitMs: 500 }),
+    )) as ReadableStreamError
+
+    // the default 25ms window gives up on the chunk that is still in flight ...
+    expect(impatient.message).toBe('Response error: upstream said:')
+    // ... a patient caller gets the whole thing
+    expect(patient.message).toBe('Response error: upstream said: rate limited')
+  })
+
+  test('tailWaitMs bounds how long a half-received character is chased', async () => {
+    const bytes = new TextEncoder().encode('参数非')
+    const cut = byteIndexOf(bytes, new TextEncoder().encode('非')) + 2 // mid `非`
+    const body = delayedBody([{ bytes: bytes.slice(0, cut), delayMs: 0 }], false)
+
+    const startedAt = Date.now()
+    const error = (await errorOf(
+      getResponseErrorReadableStream(body, { tailWaitMs: 50 }),
+    )) as ReadableStreamError
+    const elapsed = Date.now() - startedAt
+
+    expect(error.message).toContain('\ufffd')
+    expect(elapsed).toBeLessThan(150)
+  })
+
+  test('maxBytes bounds the buffered error body independently of the default', async () => {
+    const body = bodyOf('y'.repeat(500))
+
+    const error = (await errorOf(
+      getResponseErrorReadableStream(body, { maxBytes: 64 }),
+    )) as ReadableStreamError
+
+    expect(error.message).toBe(`Response error: ${'y'.repeat(64)}…`)
+  })
+
+  test('ignores a nonsensical maxBytes instead of blowing up', async () => {
+    const body = bodyOf('bad gateway')
+
+    const error = (await errorOf(
+      getResponseErrorReadableStream(body, { maxBytes: 0, idleWaitMs: -1, tailWaitMs: Number.NaN }),
+    )) as ReadableStreamError
+
+    expect(error).toBeInstanceOf(ReadableStreamError)
+    expect(error.message).toBe('Response error: bad gateway')
   })
 
   test('cancels and unlocks the underlying body so the connection is released', async () => {

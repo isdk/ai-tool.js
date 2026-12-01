@@ -15,15 +15,41 @@ export const MAX_ERROR_BODY_BYTES = 2048
  * end with an unfinished UTF-8 sequence — the server is mid-character, so the
  * next bytes matter and a short wait buys a readable message. If it does not
  * arrive, the cut-off character is simply left as U+FFFD.
+ *
+ * Overridable per call via {@link ResponseErrorStreamOptions.tailWaitMs}.
  */
-const ERROR_BODY_TAIL_WAIT_MS = 250
+export const ERROR_BODY_TAIL_WAIT_MS = 250
 
 /**
  * How long to wait for another chunk when the text collected so far is already
  * complete. Nothing is missing, so a stalled connection should not delay the
- * error: give the source a moment to flush and then move on.
+ * error: give the source a moment to flush and then move on. Callers that expect
+ * slow, chunked error bodies (or want the full text at all costs) can raise it
+ * via {@link ResponseErrorStreamOptions.idleWaitMs}.
  */
-const ERROR_BODY_IDLE_WAIT_MS = 25
+export const ERROR_BODY_IDLE_WAIT_MS = 25
+
+/**
+ * Tuning knobs for {@link getResponseErrorReadableStream}.
+ */
+export interface ResponseErrorStreamOptions {
+  /**
+   * How much of the body may be buffered for the message.
+   * @defaultValue {@link MAX_ERROR_BODY_BYTES}
+   */
+  maxBytes?: number
+  /**
+   * Grace period for finishing a half-received character. `0` never waits.
+   * @defaultValue {@link ERROR_BODY_TAIL_WAIT_MS}
+   */
+  tailWaitMs?: number
+  /**
+   * How long to wait for another chunk when the text so far is complete.
+   * `0` stops as soon as the source is not already delivering the next chunk.
+   * @defaultValue {@link ERROR_BODY_IDLE_WAIT_MS}
+   */
+  idleWaitMs?: number
+}
 
 /**
  * Error used to signal a failed stream, either from the stream itself or from a
@@ -79,19 +105,34 @@ function readWithTimeout(reader: ReadableStreamDefaultReader<Uint8Array>, waitMs
 }
 
 /**
- * Reads at most {@link MAX_ERROR_BODY_BYTES} of the body and reports whether the
- * text had to be cut short. Waiting is driven by what is missing: a half-received
- * final character is worth a short wait, an idle connection is not.
+ * A `0` wait means "do not wait", but a nonsensical value (negative, NaN, …) is
+ * more likely a bug in the caller than an intent, so it falls back to the default.
  */
-async function readErrorText(reader: ReadableStreamDefaultReader<Uint8Array>) {
-  const buf = new Uint8Array(MAX_ERROR_BODY_BYTES)
+function toWaitMs(value: number | undefined, fallback: number): number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? Math.floor(value) : fallback
+}
+
+function toMaxBytes(value: number | undefined, fallback: number): number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0 ? Math.floor(value) : fallback
+}
+
+/**
+ * Reads at most `maxBytes` of the body and reports whether the text had to be cut
+ * short. Waiting is driven by what is missing: a half-received final character is
+ * worth a short wait, an idle connection is not.
+ */
+async function readErrorText(
+  reader: ReadableStreamDefaultReader<Uint8Array>,
+  { maxBytes, tailWaitMs, idleWaitMs }: Required<ResponseErrorStreamOptions>,
+) {
+  const buf = new Uint8Array(maxBytes)
   let size = 0
   let truncated = false
 
   for (;;) {
     const { done, value } = await readWithTimeout(
       reader,
-      hasIncompleteTail(buf, size) ? ERROR_BODY_TAIL_WAIT_MS : ERROR_BODY_IDLE_WAIT_MS,
+      hasIncompleteTail(buf, size) ? tailWaitMs : idleWaitMs,
     )
     if (done) {
       break
@@ -100,7 +141,7 @@ async function readErrorText(reader: ReadableStreamDefaultReader<Uint8Array>) {
       continue
     }
 
-    const room = MAX_ERROR_BODY_BYTES - size
+    const room = maxBytes - size
     if (value.byteLength > room) {
       if (room > 0) {
         buf.set(value.subarray(0, room), size)
@@ -128,11 +169,19 @@ async function readErrorText(reader: ReadableStreamDefaultReader<Uint8Array>) {
  * body errors too instead of leaving the returned stream forever pending.
  *
  * @param body - The (usually error-text) response body, if any.
+ * @param options - How much body to keep and how long to wait for the last bytes.
  * @returns A `ReadableStream` whose first read rejects.
  */
 export function getResponseErrorReadableStream(
   body?: ReadableStream<Uint8Array> | null,
+  options?: ResponseErrorStreamOptions,
 ): ReadableStream<any> {
+  const settings = {
+    maxBytes: toMaxBytes(options?.maxBytes, MAX_ERROR_BODY_BYTES),
+    tailWaitMs: toWaitMs(options?.tailWaitMs, ERROR_BODY_TAIL_WAIT_MS),
+    idleWaitMs: toWaitMs(options?.idleWaitMs, ERROR_BODY_IDLE_WAIT_MS),
+  }
+
   if (!body) {
     return new ReadableStream({
       start(controller) {
@@ -147,7 +196,7 @@ export function getResponseErrorReadableStream(
     async start(controller) {
       const reader = body.getReader()
       try {
-        const { text, truncated } = await readErrorText(reader)
+        const { text, truncated } = await readErrorText(reader, settings)
         controller.error(
           new ReadableStreamError(
             `Response error: ${(text.trim() || 'Empty response body')}${truncated ? '…' : ''}`,
