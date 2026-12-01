@@ -19,6 +19,37 @@ function bodyOf(...chunks: string[]): ReadableStream<Uint8Array> {
   })
 }
 
+/** A body that dribbles bytes out, optionally staying open. */
+function delayedBody(
+  parts: { bytes: Uint8Array, delayMs: number }[],
+  closeAfterLast = true,
+): ReadableStream<Uint8Array> {
+  return new ReadableStream<Uint8Array>({
+    start(controller) {
+      void (async () => {
+        for (const part of parts) {
+          if (part.delayMs) {
+            await new Promise(resolve => setTimeout(resolve, part.delayMs))
+          }
+          controller.enqueue(part.bytes)
+        }
+        if (closeAfterLast) {
+          controller.close()
+        }
+      })()
+    },
+  })
+}
+
+function byteIndexOf(haystack: Uint8Array, needle: Uint8Array): number {
+  for (let i = 0; i + needle.length <= haystack.length; i++) {
+    if (haystack.subarray(i, i + needle.length).every((byte, k) => byte === needle[k])) {
+      return i
+    }
+  }
+  return -1
+}
+
 async function errorOf(stream: ReadableStream<unknown>): Promise<unknown> {
   return stream.pipeTo(new WritableStream()).then(
     () => undefined,
@@ -71,15 +102,7 @@ describe('getResponseErrorReadableStream', () => {
 
   test('does not corrupt a multi-byte character split across chunks', async () => {
     const bytes = new TextEncoder().encode('参数非法')
-    const payload = new TextEncoder().encode('参')
-    let index = -1
-    for (let i = 0; i + payload.length <= bytes.length; i++) {
-      if (bytes.subarray(i, i + payload.length).every((byte, k) => byte === payload[k])) {
-        index = i
-        break
-      }
-    }
-    const cut = index + 1 // cut inside the 3-byte sequence of `参`
+    const cut = byteIndexOf(bytes, new TextEncoder().encode('参')) + 1 // inside `参`
     const body = new ReadableStream<Uint8Array>({
       start(controller) {
         controller.enqueue(bytes.slice(0, cut))
@@ -127,6 +150,46 @@ describe('getResponseErrorReadableStream', () => {
 
     expect(error).toBeInstanceOf(Error)
     expect(error.message).toBe('connection reset')
+  })
+
+  test('waits for the rest of a character that arrives shortly after', async () => {
+    const bytes = new TextEncoder().encode('参数非法')
+    const cut = byteIndexOf(bytes, new TextEncoder().encode('参')) + 1 // inside `参`
+    const body = delayedBody([
+      { bytes: bytes.slice(0, cut), delayMs: 0 },
+      { bytes: bytes.slice(cut), delayMs: 50 },
+    ])
+
+    const error = (await errorOf(getResponseErrorReadableStream(body))) as ReadableStreamError
+
+    expect(error.message).toBe('Response error: 参数非法')
+  })
+
+  test('accepts a cut-off character that never completes', async () => {
+    const bytes = new TextEncoder().encode('参数非')
+    const cut = byteIndexOf(bytes, new TextEncoder().encode('非')) + 2 // mid `非`
+    const body = delayedBody([{ bytes: bytes.slice(0, cut), delayMs: 0 }], false)
+
+    const startedAt = Date.now()
+    const error = (await errorOf(getResponseErrorReadableStream(body))) as ReadableStreamError
+    const elapsed = Date.now() - startedAt
+
+    expect(error.message).toContain('参数')
+    expect(error.message).toContain('\ufffd') // the half-received character
+    // it did wait for the tail (250ms window), but not for much longer
+    expect(elapsed).toBeGreaterThanOrEqual(200)
+    expect(elapsed).toBeLessThan(1500)
+  })
+
+  test('does not wait on an idle connection when the text is already complete', async () => {
+    const body = delayedBody([{ bytes: new TextEncoder().encode('bad gateway'), delayMs: 0 }], false)
+
+    const startedAt = Date.now()
+    const error = (await errorOf(getResponseErrorReadableStream(body))) as ReadableStreamError
+    const elapsed = Date.now() - startedAt
+
+    expect(error.message).toBe('Response error: bad gateway')
+    expect(elapsed).toBeLessThan(150)
   })
 
   test('cancels and unlocks the underlying body so the connection is released', async () => {

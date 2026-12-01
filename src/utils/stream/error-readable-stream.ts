@@ -11,11 +11,19 @@ export const ResponseRStreamErrCode = 601
 export const MAX_ERROR_BODY_BYTES = 2048
 
 /**
- * How long to keep waiting for the *next* error-body chunk. A real HTTP error
- * body is finite, but a wedged connection must not delay (or swallow) the error:
- * once the grace window expires, whatever was received so far becomes the message.
+ * How long to wait for the *rest* of the current chunk when the collected bytes
+ * end with an unfinished UTF-8 sequence — the server is mid-character, so the
+ * next bytes matter and a short wait buys a readable message. If it does not
+ * arrive, the cut-off character is simply left as U+FFFD.
  */
-const ERROR_BODY_GRACE_MS = 250
+const ERROR_BODY_TAIL_WAIT_MS = 250
+
+/**
+ * How long to wait for another chunk when the text collected so far is already
+ * complete. Nothing is missing, so a stalled connection should not delay the
+ * error: give the source a moment to flush and then move on.
+ */
+const ERROR_BODY_IDLE_WAIT_MS = 25
 
 /**
  * Error used to signal a failed stream, either from the stream itself or from a
@@ -33,13 +41,30 @@ export class ReadableStreamError extends BaseError {
 }
 
 /**
- * `reader.read()`, but treated as finished once {@link ERROR_BODY_GRACE_MS}
- * passes without a new chunk. The still-pending read is settled (as done) by the
- * `cancel()` the caller performs afterwards, so it cannot leak a rejection.
+ * True when the first `size` bytes of `buf` end inside a multi-byte UTF-8
+ * sequence, i.e. the last character is only half received.
  */
-function readWithGrace(reader: ReadableStreamDefaultReader<Uint8Array>) {
+function hasIncompleteTail(buf: Uint8Array, size: number): boolean {
+  for (let i = 1; i <= 3 && i <= size; i++) {
+    const byte = buf[size - i]
+    if ((byte & 0xc0) === 0x80) {
+      continue // continuation byte, keep looking back for the lead byte
+    }
+    const needed = byte < 0x80 ? 1 : byte < 0xe0 ? 2 : byte < 0xf0 ? 3 : 4
+    return i < needed
+  }
+  // three continuation bytes in a row: the lead byte is missing
+  return true
+}
+
+/**
+ * `reader.read()`, but treated as finished once `waitMs` passes without a new
+ * chunk. The still-pending read is settled (as done) by the `cancel()` the
+ * caller performs afterwards, so it cannot leak a rejection.
+ */
+function readWithTimeout(reader: ReadableStreamDefaultReader<Uint8Array>, waitMs: number) {
   return new Promise<{ done: boolean, value?: Uint8Array }>((resolve, reject) => {
-    const timer = setTimeout(() => resolve({ done: true }), ERROR_BODY_GRACE_MS)
+    const timer = setTimeout(() => resolve({ done: true }), waitMs)
     reader.read().then(
       (result) => {
         clearTimeout(timer)
@@ -54,39 +79,44 @@ function readWithGrace(reader: ReadableStreamDefaultReader<Uint8Array>) {
 }
 
 /**
- * Reads at most {@link MAX_ERROR_BODY_BYTES} of the body, decoding incrementally
- * so that a multi-byte character split across chunks survives, and reports
- * whether the text had to be cut short.
+ * Reads at most {@link MAX_ERROR_BODY_BYTES} of the body and reports whether the
+ * text had to be cut short. Waiting is driven by what is missing: a half-received
+ * final character is worth a short wait, an idle connection is not.
  */
 async function readErrorText(reader: ReadableStreamDefaultReader<Uint8Array>) {
-  const decoder = new TextDecoder()
-  const parts: string[] = []
-  let bytes = 0
+  const buf = new Uint8Array(MAX_ERROR_BODY_BYTES)
+  let size = 0
   let truncated = false
 
   for (;;) {
-    const { done, value } = await readWithGrace(reader)
+    const { done, value } = await readWithTimeout(
+      reader,
+      hasIncompleteTail(buf, size) ? ERROR_BODY_TAIL_WAIT_MS : ERROR_BODY_IDLE_WAIT_MS,
+    )
     if (done) {
       break
     }
-    if (!value) {
+    if (!value?.byteLength) {
       continue
     }
 
-    const remaining = MAX_ERROR_BODY_BYTES - bytes
-    if (value.byteLength > remaining) {
-      parts.push(decoder.decode(value.subarray(0, Math.max(remaining, 0)), { stream: true }))
+    const room = MAX_ERROR_BODY_BYTES - size
+    if (value.byteLength > room) {
+      if (room > 0) {
+        buf.set(value.subarray(0, room), size)
+        size += room
+      }
       truncated = true
       break
     }
 
-    bytes += value.byteLength
-    parts.push(decoder.decode(value, { stream: true }))
+    buf.set(value, size)
+    size += value.byteLength
   }
 
-  // flush any trailing incomplete sequence
-  parts.push(decoder.decode())
-  return { text: parts.join(''), truncated }
+  // a half-received final character decodes to U+FFFD: accepted, that is the
+  // best the wire gave us
+  return { text: new TextDecoder().decode(buf.subarray(0, size)), truncated }
 }
 
 /**
