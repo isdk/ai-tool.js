@@ -71,6 +71,7 @@ original name in the source package.
 | `util-ex` | `src/utils/index.ts` | `toRegExp` |
 | `custom-ability` | `src/utils/index.ts` | `createAbilityInjector` |
 | `eventsource-parser` | `src/utils/stream/EventSourceParserStream.ts` | `ParseError`, *`ErrorType`*, *`EventSourceMessage`* |
+| `eventsource-parser/stream` | `src/utils/stream/EventSourceParserStream.ts` | `EventSourceParserStream`, *`StreamOptions`* |
 
 ## Soft-deprecated: the three tool packages
 
@@ -138,3 +139,7 @@ binding; that trade-off has deliberately not been taken.
   are pass-through re-exports that are **not reachable from the package entry point** today — neither file
   is included in `src/utils/index.ts`, so they have no page in the generated API reference. They are listed
   above for completeness.
+- `EventSourceParserStream` used to be a copy of the upstream class, kept "to avoid issues with the commonjs
+  build". `eventsource-parser` v3 ships `eventsource-parser/stream` with both `import` and `require`
+  conditions, so the file is now a plain re-export of the dependency: there is a single class identity and
+  upstream fixes are picked up automatically. Prefer importing from `eventsource-parser/stream` directly.

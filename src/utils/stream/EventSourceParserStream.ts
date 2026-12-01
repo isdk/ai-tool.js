@@ -1,103 +1,28 @@
-import {
-  type EventSourceParser,
-  type EventSourceMessage,
-  createParser,
-} from "eventsource-parser";
-
 /**
- * A TransformStream that ingests a stream of strings and produces a stream of ParsedEvents.
+ * Pass-through re-export of the SSE `TransformStream` provided by
+ * `eventsource-parser/stream`.
+ *
+ * It used to be a copy of the upstream class "to avoid issues with the commonjs
+ * build". That reason is gone: `eventsource-parser` ships
+ * `eventsource-parser/stream` with both `import` and `require` conditions.
+ * Keeping a vendored copy only created a second, drifting class identity
+ * (`instanceof` checks and fixes no longer line up with the dependency).
+ *
+ * @deprecated Import directly from `eventsource-parser/stream` instead:
+ * ```ts
+ * import { EventSourceParserStream } from 'eventsource-parser/stream'
+ * ```
+ * This re-export only exists for backward compatibility and may be removed in a
+ * future release. It is not reachable from the package entry point.
  *
  * @example
- * ```
- * const eventStream =
- *   response.body
- *     .pipeThrough(new TextDecoderStream())
- *     .pipeThrough(new EventSourceParserStream())
- * ```
- */
-// Copied from https://github.com/rexxars/eventsource-parser/blob/main/src/stream.ts to avoid issues with the commonjs build.
-/**
- * Options for the EventSourceParserStream.
- *
- * @public
- */
-export interface StreamOptions {
-  /**
-   * Behavior when a parsing error occurs.
-   *
-   * - A custom function can be provided to handle the error.
-   * - `'terminate'` will error the stream and stop parsing.
-   * - Any other value will ignore the error and continue parsing.
-   *
-   * @defaultValue `undefined`
-   */
-  onError?: 'terminate' | ((error: Error) => void)
-
-  /**
-   * Callback for when a reconnection interval is sent from the server.
-   *
-   * @param retry - The number of milliseconds to wait before reconnecting.
-   */
-  onRetry?: (retry: number) => void
-
-  /**
-   * Callback for when a comment is encountered in the stream.
-   *
-   * @param comment - The comment encountered in the stream.
-   */
-  onComment?: (comment: string) => void
-}
-
-/**
- * A TransformStream that ingests a stream of strings and produces a stream of `EventSourceMessage`.
- *
- * @example Basic usage
- * ```
- * const eventStream =
- *   response.body
- *     .pipeThrough(new TextDecoderStream())
- *     .pipeThrough(new EventSourceParserStream())
- * ```
- *
- * @example Terminate stream on parsing errors
- * ```
- * const eventStream =
- *  response.body
+ * ```ts
+ * const eventStream = response.body
  *   .pipeThrough(new TextDecoderStream())
- *   .pipeThrough(new EventSourceParserStream({terminateOnError: true}))
+ *   .pipeThrough(new EventSourceParserStream({ onError: 'terminate' }))
  * ```
- *
- * @public
  */
-export class EventSourceParserStream extends TransformStream<string, EventSourceMessage> {
-  constructor({onError, onRetry, onComment}: StreamOptions = {}) {
-    let parser!: EventSourceParser
-
-    super({
-      start(controller) {
-        parser = createParser({
-          onEvent: (event) => {
-            controller.enqueue(event)
-          },
-          onError(error) {
-            if (onError === 'terminate') {
-              controller.error(error)
-            } else if (typeof onError === 'function') {
-              onError(error)
-            }
-
-            // Ignore by default
-          },
-          onRetry,
-          onComment,
-        })
-      },
-      transform(chunk) {
-        parser.feed(chunk)
-      },
-    })
-  }
-}
+export { type StreamOptions, EventSourceParserStream } from 'eventsource-parser/stream'
 
 /**
  * Pass-through re-export of the SSE parsing types provided by `eventsource-parser`.
@@ -108,4 +33,4 @@ export class EventSourceParserStream extends TransformStream<string, EventSource
  * ```
  * This re-export only exists for backward compatibility and may be removed in a future release.
  */
-export {type ErrorType, ParseError, type EventSourceMessage} from 'eventsource-parser'
+export { type ErrorType, ParseError, type EventSourceMessage } from 'eventsource-parser'
