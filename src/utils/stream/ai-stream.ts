@@ -4,6 +4,7 @@ import {
   type EventSourceMessage,
 } from 'eventsource-parser';
 import { getResponseErrorReadableStream } from './error-readable-stream'
+import { createEmptyReadableStream } from './create-empty-stream'
 import { AIResult } from '../chat';
 
 /**
@@ -67,7 +68,9 @@ export function createEventStreamTransformer<TValue = any, TOptions = any>(
     },
 
     transform(chunk) {
-      eventSourceParser.feed(textDecoder.decode(chunk));
+      // `{ stream: true }` keeps incomplete multi-byte sequences buffered between
+      // chunks; without it a CJK character straddling a chunk boundary decodes to U+FFFD.
+      eventSourceParser.feed(textDecoder.decode(chunk, { stream: true }));
     },
   });
 }
@@ -126,13 +129,15 @@ export function AIStream<T=any, TOptions=any>(
   }
 
   // if (response.stream)
-  let responseBodyStream = response.body || createEmptyReadableStream();
-  if (!(responseBodyStream instanceof ReadableStream)) {
-    // for NODEJS >= 20
-    responseBodyStream = (ReadableStream as any).from(responseBodyStream)
-  }
+  // `response.body` is a web `ReadableStream` in fetch implementations, but some
+  // runtimes hand out a Node.js core stream (an async iterable) instead.
+  const responseBodyStream: ReadableStream<Uint8Array> | AsyncIterable<Uint8Array>
+    = response.body || createEmptyReadableStream()
+  const byteStream = responseBodyStream instanceof ReadableStream
+    ? responseBodyStream
+    : readableFromAsyncIterable(responseBodyStream)
 
-  return responseBodyStream
+  return byteStream
     .pipeThrough(createEventStreamTransformer<T, TOptions>(customParser))
 }
 
@@ -143,26 +148,14 @@ export function AIStream<T=any, TOptions=any>(
 // z: added data from Data
 
 /**
- * Creates an empty ReadableStream that immediately closes upon creation.
- * This function is used as a fallback for creating a ReadableStream when the response body is null or undefined,
- * ensuring that the subsequent pipeline processing doesn't fail due to a lack of a stream.
+ * Implements `ReadableStream.from(asyncIterable)`, for engines that don't have it.
+ * Cancelling the returned stream returns the underlying iterator, so an early
+ * exit does not leave the producer running.
  *
- * @returns {ReadableStream} An empty and closed ReadableStream instance.
+ * @see https://github.com/whatwg/streams/commit/8d7a0bf26eb2cc23e884ddbaac7c1da4b91cf2bc
  */
-function createEmptyReadableStream(): ReadableStream {
-  return new ReadableStream({
-    start(controller) {
-      controller.close();
-    },
-  });
-}
-
-/**
- * Implements ReadableStream.from(asyncIterable), which isn't documented in MDN and isn't implemented in node.
- * https://github.com/whatwg/streams/commit/8d7a0bf26eb2cc23e884ddbaac7c1da4b91cf2bc
- */
-export function readableFromAsyncIterable<T>(iterable: AsyncIterable<T>) {
-  let it = iterable[Symbol.asyncIterator]();
+export function readableFromAsyncIterable<T>(iterable: AsyncIterable<T>): ReadableStream<T> {
+  const it = iterable[Symbol.asyncIterator]();
   return new ReadableStream<T>({
     async pull(controller) {
       const { done, value } = await it.next();
