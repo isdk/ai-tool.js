@@ -11,3 +11,4 @@ docs/api/
 web/
 bun.lock*
 scratch/
+.vscode/
