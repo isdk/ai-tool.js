@@ -68,6 +68,17 @@ export interface AIChatMessageParamBase {
    * interaction view. Never derived from the content, and never used as a sort key.
    */
   mid?: string;
+  /**
+   * The record is folded away from the LLM projection. The archive keeps the row, so a folded record
+   * stays readable back. Folded records are a prefix of the interaction view: see
+   * `ai-tool-agent` `projectMessages`.
+   */
+  _omitted?: boolean;
+  /**
+   * Marks a digest row: the row the folded records were summarized into. A digest row carries its own
+   * `_digest` id and never carries `_omitted`, unless it has been folded into a newer digest.
+   */
+  _digest?: string;
   toRole?: string|string[]|Record<string,  Partial<AIChatMessageParam>>
   replies?: Record<string, Partial<AIChatMessageParam>>
   private?: boolean
