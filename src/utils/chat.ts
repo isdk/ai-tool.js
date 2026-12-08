@@ -13,6 +13,22 @@ export const AITextGenerationFinishReasons = [
 ] as const
 export type AITextGenerationFinishReason = typeof AITextGenerationFinishReasons[number]
 
+/**
+ * What a provider says one call cost.
+ *
+ * `promptTokens` is the size of the prompt that call sent, `completionTokens` the size of what the
+ * model made. Both are counted by the tokenizer of the model that answered, which is why they are the
+ * only token counts in this data worth measuring the next prompt from: a count made with another
+ * tokenizer is an estimate, and an estimate has to say so.
+ */
+export interface UsageInfo {
+  promptTokens?: number;
+  completionTokens?: number;
+  totalTokens?: number;
+  /** metrics a provider names itself, e.g. the engine's own cumulative counters */
+  [key: string]: any;
+}
+
 export interface AIResult<TValue = any, TOptions = any> {
   /**
    * The generated value.
@@ -23,6 +39,11 @@ export interface AIResult<TValue = any, TOptions = any> {
    * The reason why the generation stopped.
    */
   finishReason?: AITextGenerationFinishReason;
+  /**
+   * What the call cost, in the tokens of the model that answered it. A provider that can measure a call
+   * answers it here — never by writing it back into the options that asked for the call.
+   */
+  usage?: UsageInfo;
   options?: TOptions
   /**
    * for stream mode
@@ -79,6 +100,13 @@ export interface AIChatMessageParamBase {
    * `_digest` id and never carries `_omitted`, unless it has been folded into a newer digest.
    */
   _digest?: string;
+  /**
+   * What the call that answered with this record cost, in the tokens of the model that made it:
+   * `promptTokens` is the prompt that ended here, `completionTokens` what the model made of it. Stamped
+   * by the runtime on the assistant record it pushes, so the size of a prompt stays auditable from the
+   * history archive, and the next prompt is measured from here instead of counted again.
+   */
+  usage?: UsageInfo;
   toRole?: string|string[]|Record<string,  Partial<AIChatMessageParam>>
   replies?: Record<string, Partial<AIChatMessageParam>>
   private?: boolean
