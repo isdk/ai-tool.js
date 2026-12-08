@@ -63,6 +63,11 @@ export type AIChatMessageParam =
 
 export interface AIChatMessageParamBase {
   role: AIChatRole
+  /**
+   * The identity of an interaction record, stamped by the runtime when the message enters the
+   * interaction view. Never derived from the content, and never used as a sort key.
+   */
+  mid?: string;
   toRole?: string|string[]|Record<string,  Partial<AIChatMessageParam>>
   replies?: Record<string, Partial<AIChatMessageParam>>
   private?: boolean
