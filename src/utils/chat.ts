@@ -86,7 +86,8 @@ export interface AIChatMessageParamBase {
   role: AIChatRole
   /**
    * The identity of an interaction record, stamped by the runtime when the message enters the
-   * interaction view. Never derived from the content, and never used as a sort key.
+   * interaction view: `<scriptId>-<nonce>-<seq>`, so a record says which script made it. Never derived
+   * from the content, never ordered by time, and never used as a sort key.
    */
   mid?: string;
   /**
