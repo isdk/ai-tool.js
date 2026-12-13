@@ -49,6 +49,11 @@ export interface ResponseErrorStreamOptions {
    * @defaultValue {@link ERROR_BODY_IDLE_WAIT_MS}
    */
   idleWaitMs?: number
+  /**
+   * Builds the error that should fail the stream from the collected body text.
+   * Returning nothing keeps the usual {@link ReadableStreamError}.
+   */
+  buildError?: (text: string) => Error | undefined
 }
 
 /**
@@ -123,7 +128,7 @@ function toMaxBytes(value: number | undefined, fallback: number): number {
  */
 async function readErrorText(
   reader: ReadableStreamDefaultReader<Uint8Array>,
-  { maxBytes, tailWaitMs, idleWaitMs }: Required<ResponseErrorStreamOptions>,
+  { maxBytes, tailWaitMs, idleWaitMs }: Required<Omit<ResponseErrorStreamOptions, 'buildError'>>,
 ) {
   const buf = new Uint8Array(maxBytes)
   let size = 0
@@ -197,6 +202,11 @@ export function getResponseErrorReadableStream(
       const reader = body.getReader()
       try {
         const { text, truncated } = await readErrorText(reader, settings)
+        const custom = options?.buildError?.(text.trim())
+        if (custom) {
+          controller.error(custom)
+          return
+        }
         controller.error(
           new ReadableStreamError(
             `Response error: ${(text.trim() || 'Empty response body')}${truncated ? '…' : ''}`,

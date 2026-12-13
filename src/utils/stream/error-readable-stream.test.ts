@@ -278,3 +278,44 @@ describe('getResponseErrorReadableStream', () => {
     expect(body.locked).toBe(false)
   })
 })
+
+describe('buildError', () => {
+  test('lets the caller name the error a body answers with', async () => {
+    const body = bodyOf('request (4390 tokens) exceeds the available context size (4096 tokens)')
+
+    const error = (await errorOf(getResponseErrorReadableStream(body, {
+      buildError: (text) => {
+        if (/exceeds the available context size/i.test(text)) {
+          return new Error(`overflow: ${text}`)
+        }
+      },
+    }))) as Error
+
+    expect(error.message).toBe('overflow: request (4390 tokens) exceeds the available context size (4096 tokens)')
+  })
+
+  test('keeps the usual ReadableStreamError when buildError answers nothing', async () => {
+    const body = bodyOf('{"error":"bad request"}')
+
+    const error = (await errorOf(getResponseErrorReadableStream(body, {
+      buildError: () => undefined,
+    }))) as ReadableStreamError
+
+    expect(error).toBeInstanceOf(ReadableStreamError)
+    expect(error.message).toBe('Response error: {"error":"bad request"}')
+  })
+
+  test('sees the same capped text the default error would carry', async () => {
+    const huge = `request (1 tokens) exceeds the available context size ${'x'.repeat(5000)}`
+    let seen = ''
+
+    await errorOf(getResponseErrorReadableStream(bodyOf(huge), {
+      maxBytes: 128,
+      buildError: (text) => {
+        seen = text
+      },
+    }))
+
+    expect(seen.length).toBeLessThanOrEqual(128)
+  })
+})
