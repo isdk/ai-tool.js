@@ -97,10 +97,19 @@ export interface AIChatMessageParamBase {
    */
   _omitted?: boolean;
   /**
-   * Marks a digest row: the row the folded records were summarized into. A digest row carries its own
-   * `_digest` id and never carries `_omitted`, unless it has been folded into a newer digest.
+   * Marks a summary row: the row the folded records were summarized into. A summary row carries its
+   * own id here and never carries `_omitted`, unless it has been folded into a newer summary; a
+   * folded record carries the id of the summary that covers it.
    */
-  _digest?: string;
+  _summary?: string;
+  /**
+   * The time range a summary row covers — the records it folded, not the moment it was made (a
+   * summary's `createdAt` is its birth, same clock as its `mid`). The journal can derive this from
+   * its `omittedMids[]`, but `appendLog` is an optional capability: the archive row stays
+   * self-describing on its own.
+   */
+  _summaryFrom?: string;
+  _summaryTo?: string;
   /**
    * What the call that answered with this record cost, in the tokens of the model that made it:
    * `promptTokens` is the prompt that ended here, `completionTokens` what the model made of it. Stamped
