@@ -6,9 +6,9 @@
 
 # Function: splitSentence()
 
-> **splitSentence**(`text`, `best`): `string`[]
+> **splitSentence**(`text`, `best?`): `string`[]
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/split-sentence.ts:44](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/split-sentence.ts#L44)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/split-sentence.ts:44](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/split-sentence.ts#L44)
 
 Splits a text into sentences.
 This function is used to split a text into separate sentences, based on punctuation marks such as '.', '?', or '!' and other rules.
@@ -21,7 +21,7 @@ This function is used to split a text into separate sentences, based on punctuat
 
 The input string that needs to be split into sentences.
 
-### best
+### best?
 
 [`SplitSentenceOptions`](../interfaces/SplitSentenceOptions.md) = `{}`
 

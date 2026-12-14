@@ -6,7 +6,7 @@
 
 # Interface: AIChatToolDefinition
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:47](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L47)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:75](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L75)
 
 ## Properties
 
@@ -14,11 +14,11 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:47](https://githu
 
 > **function**: `object`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:50](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L50)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:78](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L78)
 
 #### description?
 
-> `optional` **description**: `string`
+> `optional` **description?**: `string`
 
 #### name
 
@@ -26,15 +26,15 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:50](https://githu
 
 #### parameters?
 
-> `optional` **parameters**: `any`
+> `optional` **parameters?**: `any`
 
 ***
 
 ### name?
 
-> `optional` **name**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:48](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L48)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:76](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L76)
 
 ***
 
@@ -42,4 +42,4 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:48](https://githu
 
 > **type**: `"function"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:49](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L49)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:77](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L77)

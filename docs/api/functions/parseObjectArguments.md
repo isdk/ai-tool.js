@@ -8,7 +8,7 @@
 
 > **parseObjectArguments**(`argsStr`, `scope?`, `options?`): `Promise`\<`any`\>
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/api.ts:29](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/api.ts#L29)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/api.ts:29](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/api.ts#L29)
 
 Parses an object-style argument string into a structured result.
 Supports positional args, named args, JS expressions, and custom processors.
@@ -51,6 +51,6 @@ await parseObjectArguments("1, 2, 3") // returns [1, 2, 3]
 // 3. Named arguments
 await parseObjectArguments("name='John', age=25") // returns {name: 'John', age: 25}
 
-// 4. Mixed (idAsName enabled by default)
-await parseObjectArguments("John, age=25") // returns {0: 'John', John: 'John', age: 25}
+// 4. Mixed (idAsName is enabled by default, but only identifiers that resolve in scope are auto-named)
+await parseObjectArguments("John, age=25", { John: 'Doe' }) // returns {0: 'Doe', John: 'Doe', age: 25}
 ```

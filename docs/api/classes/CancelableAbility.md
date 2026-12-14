@@ -6,11 +6,11 @@
 
 # Class: CancelableAbility
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1028
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1501
 
 ## Indexable
 
-\[`name`: `string`\]: `any`
+> \[`name`: `string`\]: `any`
 
 ## Constructors
 
@@ -28,7 +28,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1028
 
 > **\_\_task\_aborter**: [`TaskAbortControllers`](../interfaces/TaskAbortControllers.md) \| [`TaskAbortController`](TaskAbortController.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1037
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1510
 
 ***
 
@@ -36,23 +36,23 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1037
 
 > **\_\_task\_semaphore**: [`Semaphore`](Semaphore.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1038
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1511
 
 ***
 
 ### \_asyncFeatures?
 
-> `optional` **\_asyncFeatures**: `number`
+> `optional` **\_asyncFeatures?**: `number`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1029
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1502
 
 ***
 
 ### \_isReadyFn?
 
-> `optional` **\_isReadyFn**: [`SemaphoreIsReadyFuncType`](../type-aliases/SemaphoreIsReadyFuncType.md)
+> `optional` **\_isReadyFn?**: [`SemaphoreIsReadyFuncType`](../type-aliases/SemaphoreIsReadyFuncType.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1031
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1504
 
 ***
 
@@ -60,15 +60,15 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1031
 
 > **\_maxTaskConcurrency**: `number` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1030
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1503
 
 ***
 
-### cleanMultiTaskAborter()
+### cleanMultiTaskAborter
 
 > **cleanMultiTaskAborter**: (`id`, `aborters`) => `void`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1036
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1509
 
 #### Parameters
 
@@ -86,11 +86,11 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1036
 
 ***
 
-### generateAsyncTaskId()
+### generateAsyncTaskId
 
 > **generateAsyncTaskId**: (`taskId?`, `aborters?`) => [`AsyncTaskId`](../type-aliases/AsyncTaskId.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1035
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1508
 
 #### Parameters
 
@@ -114,7 +114,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1035
 
 > **get** **maxTaskConcurrency**(): `number` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1039
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1512
 
 ##### Returns
 
@@ -128,7 +128,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1039
 
 > **get** **semaphore**(): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1040
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1513
 
 ##### Returns
 
@@ -140,7 +140,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1040
 
 > **\_cleanMultiTaskAborter**(`id`, `aborters`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1052
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1525
 
 #### Parameters
 
@@ -162,7 +162,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1052
 
 > **\_generateAsyncTaskId**(`taskId?`, `aborters?`): [`AsyncTaskId`](../type-aliases/AsyncTaskId.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1047
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1520
 
 #### Parameters
 
@@ -180,11 +180,80 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1047
 
 ***
 
+### \_resolveTaskId()
+
+> **\_resolveTaskId**(`taskId?`): [`AsyncTaskId`](../type-aliases/AsyncTaskId.md) \| `undefined`
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1533
+
+为本次调用解析每任务 taskId（multitask 模式下预生成并返回）。
+
+并发任务可能共享同一个 ctx（如同一个 `with()` runner 上的并发 `run()`）与同一个 aborter，
+因此 taskId 必须在调用方作为局部变量持有、通过闭包传递，
+而不能存到共享对象上（`ctx.taskId` / `aborter.id` 都会被覆盖）。
+
+#### Parameters
+
+##### taskId?
+
+[`AsyncTaskId`](../type-aliases/AsyncTaskId.md)
+
+#### Returns
+
+[`AsyncTaskId`](../type-aliases/AsyncTaskId.md) \| `undefined`
+
+***
+
+### \_runCancelableTask()
+
+> **\_runCancelableTask**\<`Output`\>(`runTask`, `params`, `aborter`, `taskId?`): `Promise`\<`Output`\>
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1548
+
+执行任务并绑定清理逻辑（任务池注销 / 流管道 / timeout 清理 / 外部信号监听清理）。
+
+- 通过 Promise.resolve().then 延迟调用 runTask，使同步 throw 也走 reject 路径，
+  保证 .catch/.finally 清理逻辑必然执行，避免 aborter 泄漏。
+- 引用计数：嵌套任务复用同一个 aborter 时，只有最后一个任务结束时才清理 timeout
+  定时器，保证 timeout 覆盖整个任务链。计数以“已启动”的任务为准（排队中尚未
+  运行的任务不计入），故并发共享 aborter + 信号量排队时，最后一个启动的任务
+  结束即清理定时器，组级 deadline 以启动阶段为界。
+
+#### Type Parameters
+
+##### Output
+
+`Output` = `any`
+
+#### Parameters
+
+##### runTask
+
+(`params`, `aborter`) => `Promise`\<`Output`\>
+
+##### params
+
+`Record`\<`string`, `any`\>
+
+##### aborter
+
+[`TaskAbortController`](TaskAbortController.md)
+
+##### taskId?
+
+[`AsyncTaskId`](../type-aliases/AsyncTaskId.md)
+
+#### Returns
+
+`Promise`\<`Output`\>
+
+***
+
 ### $\_prepareContext()
 
 > **$\_prepareContext**(`params?`, `ctx?`): [`ToolFuncContext`](../interfaces/ToolFuncContext.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1070
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1562
 
 Method overloading for ToolFunc._prepareContext
 
@@ -208,7 +277,7 @@ Method overloading for ToolFunc._prepareContext
 
 > **$\_shouldIsolate**(`params?`, `ctx?`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1066
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1558
 
 Method overloading for ToolFunc._shouldIsolate
 
@@ -232,7 +301,7 @@ Method overloading for ToolFunc._shouldIsolate
 
 > **$cleanMultiTaskAborter**(`id`, `aborters`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1050
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1523
 
 #### Parameters
 
@@ -254,7 +323,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1050
 
 > **$generateAsyncTaskId**(`taskId?`, `aborters?`): [`AsyncTaskId`](../type-aliases/AsyncTaskId.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1048
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1521
 
 #### Parameters
 
@@ -276,7 +345,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1048
 
 > **abort**(`reason?`, `data?`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1062
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1554
 
 #### Parameters
 
@@ -296,15 +365,19 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1062
 
 ### cleanTaskAborter()
 
-> **cleanTaskAborter**(`aborter`): `void`
+> **cleanTaskAborter**(`aborter`, `taskId?`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1051
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1524
 
 #### Parameters
 
 ##### aborter
 
 [`TaskAbortController`](TaskAbortController.md)
+
+##### taskId?
+
+[`AsyncTaskId`](../type-aliases/AsyncTaskId.md)
 
 #### Returns
 
@@ -316,7 +389,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1051
 
 > **createAborter**(`params?`, `taskId?`, `raiseError?`, `ctx?`): [`TaskAbortController`](TaskAbortController.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1049
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1522
 
 #### Parameters
 
@@ -346,7 +419,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1049
 
 > **createTaskPromise**\<`Output`\>(`runTask`, `params`, `options?`): [`TaskPromise`](../interfaces/TaskPromise.md)\<`Output`\>
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1053
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1534
 
 #### Type Parameters
 
@@ -384,7 +457,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1053
 
 > **getRunningTask**(`taskId?`): [`TaskAbortController`](TaskAbortController.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1045
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1518
 
 #### Parameters
 
@@ -402,7 +475,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1045
 
 > **getRunningTaskCount**(): `number`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1046
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1519
 
 #### Returns
 
@@ -414,7 +487,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1046
 
 > **getSemaphore**(`isReadyFn?`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1041
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1514
 
 #### Parameters
 
@@ -432,7 +505,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1041
 
 > **hasAsyncFeature**(`feature`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1043
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1516
 
 #### Parameters
 
@@ -450,7 +523,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1043
 
 > **isAborted**(`taskId?`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1044
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1517
 
 #### Parameters
 
@@ -468,7 +541,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1044
 
 > **runAsyncCancelableTask**\<`Output`\>(`params`, `runTask`, `options?`): [`TaskPromise`](../interfaces/TaskPromise.md)\<`Output`\>
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1057
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1549
 
 #### Type Parameters
 
@@ -480,7 +553,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1057
 
 ##### params
 
-`Record`\<`string`, `any`\> | `undefined`
+`Record`\<`string`, `any`\> \| `undefined`
 
 ##### runTask
 
@@ -510,7 +583,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1057
 
 > `static` **hasAsyncFeature**(`feature`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1042
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1515
 
 #### Parameters
 

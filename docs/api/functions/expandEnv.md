@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / expandEnv
 
-# Function: expandEnv()
+# ~~Function: expandEnv()~~
 
 > **expandEnv**(`options`): `DotenvExpandOptions`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:782
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:1034
 
 Expand environment variables in the parsed object
 

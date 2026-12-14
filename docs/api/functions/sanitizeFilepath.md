@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / sanitizeFilepath
 
-# Function: sanitizeFilepath()
+# ~~Function: sanitizeFilepath()~~
 
 > **sanitizeFilepath**(`filepath`, `options?`): `string`
 
-Defined in: @isdk/util/dist/index.d.ts:428
+Defined in: @isdk/util/dist/index.d.ts:529
 
 Sanitizes each part of a file path and reassembles it, ensuring the path is valid according to provided options.
 

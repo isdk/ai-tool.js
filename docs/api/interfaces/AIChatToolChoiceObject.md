@@ -6,7 +6,7 @@
 
 # Interface: AIChatToolChoiceObject
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:161](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L161)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:222](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L222)
 
 ## Extended by
 
@@ -14,7 +14,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:161](https://gith
 
 ## Indexable
 
-\[`key`: `string`\]: `any`
+> \[`key`: `string`\]: `any`
 
 ## Properties
 
@@ -22,4 +22,4 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:161](https://gith
 
 > **type**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:162](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L162)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:223](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L223)

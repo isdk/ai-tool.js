@@ -8,7 +8,7 @@
 
 > **ChoiceArgProcessor**(`ctx`): `Promise`\<\{ `[CMD_ARG_PROCESSOR_RESULT]`: (`string` \| [`CmdArgAIChoiceConfig`](../interfaces/CmdArgAIChoiceConfig.md) \| \{ `excludePositional`: `boolean`; \})[]; \} \| `undefined`\>
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/processors.ts:19](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/processors.ts#L19)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/processors.ts:19](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/processors.ts#L19)
 
 Choice argument processor (ChoiceArgProcessor).
 

@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / stringifyYaml
 
-# Function: stringifyYaml()
+# ~~Function: stringifyYaml()~~
 
 > **stringifyYaml**(`content`, `options?`): `string`
 
-Defined in: @isdk/util/dist/index.d.ts:318
+Defined in: @isdk/util/dist/index.d.ts:410
 
 Converts a JavaScript object into a YAML string with optional custom tags.
 

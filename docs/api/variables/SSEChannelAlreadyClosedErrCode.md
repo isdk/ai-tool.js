@@ -8,4 +8,4 @@
 
 > `const` **SSEChannelAlreadyClosedErrCode**: `498` = `498`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:49
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:28

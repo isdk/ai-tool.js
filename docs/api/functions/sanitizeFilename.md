@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / sanitizeFilename
 
-# Function: sanitizeFilename()
+# ~~Function: sanitizeFilename()~~
 
 > **sanitizeFilename**(`filename`, `options?`): `string`
 
-Defined in: @isdk/util/dist/index.d.ts:421
+Defined in: @isdk/util/dist/index.d.ts:522
 
 Sanitizes a given filename by replacing invalid characters with a specified replacement character or a default.
 

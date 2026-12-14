@@ -6,7 +6,7 @@
 
 # Class: TaskAbortController
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1009
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1473
 
 ## Extends
 
@@ -18,7 +18,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1009
 
 > **new TaskAbortController**(`parent`): `TaskAbortController`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1014
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1487
 
 #### Parameters
 
@@ -36,11 +36,45 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1014
 
 ## Properties
 
+### \_linkCleanup?
+
+> `optional` **\_linkCleanup?**: () => `void`
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1486
+
+外部 signal 的解除链接函数；无 ctx 时也挂在 aborter 上，否则任务结束无人清理
+
+#### Returns
+
+`void`
+
+***
+
+### \_liveTasks?
+
+> `optional` **\_liveTasks?**: `number`
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1484
+
+引用计数：任务（含其返回的流）仍未结束的数量，外部信号要等到此时才解除链接
+
+***
+
+### \_taskCount?
+
+> `optional` **\_taskCount?**: `number`
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1482
+
+共享该 aborter 的嵌套任务引用计数，用于决定何时清理 timeout 定时器
+
+***
+
 ### id?
 
-> `optional` **id**: [`AsyncTaskId`](../type-aliases/AsyncTaskId.md)
+> `optional` **id?**: [`AsyncTaskId`](../type-aliases/AsyncTaskId.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1010
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1474
 
 ***
 
@@ -48,7 +82,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1010
 
 > **parent**: [`CancelableAbility`](CancelableAbility.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1013
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1480
 
 ***
 
@@ -70,17 +104,29 @@ Returns the AbortSignal object associated with this object.
 
 ### streamController?
 
-> `optional` **streamController**: `ReadableStreamDefaultController`\<`any`\>
+> `optional` **streamController?**: `ReadableStreamDefaultController`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1012
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1477
+
+兼容性展示字段（last-wins），流的错误通知已改由 streamControllers 集合驱动
+
+***
+
+### streamControllers?
+
+> `optional` **streamControllers?**: `any`[]
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1479
+
+共享该 aborter 的并发任务各自的流控制器（避免单值字段互相覆盖）
 
 ***
 
 ### timeoutId?
 
-> `optional` **timeoutId**: `any`
+> `optional` **timeoutId?**: `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1011
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1475
 
 ## Methods
 
@@ -88,7 +134,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1011
 
 > **abort**(`reason?`, `data?`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1015
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1488
 
 Invoking this method will set this object's AbortSignal's aborted flag and signal to any observers that the associated activity is to be aborted.
 
@@ -98,7 +144,7 @@ Invoking this method will set this object's AbortSignal's aborted flag and signa
 
 ##### reason?
 
-`string` | `Error` | [`CommonError`](CommonError.md)
+`string` \| `Error` \| [`CommonError`](CommonError.md)
 
 ##### data?
 
@@ -118,7 +164,7 @@ Invoking this method will set this object's AbortSignal's aborted flag and signa
 
 > **throwIfAborted**(`alreadyRejected?`): `true` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1016
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1489
 
 #### Parameters
 
@@ -136,7 +182,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1016
 
 > **throwRejected**(`alreadyRejected?`): `true` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1020
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1493
 
 #### Parameters
 

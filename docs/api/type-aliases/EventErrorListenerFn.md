@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / EventErrorListenerFn
 
-# Type Alias: EventErrorListenerFn()
+# Type Alias: EventErrorListenerFn
 
 > **EventErrorListenerFn** = (`this`, `err`, `name`, ...`args`) => `any`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:13
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:10
 
 ## Parameters
 

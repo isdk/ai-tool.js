@@ -8,7 +8,7 @@
 
 > **trimStartOfStreamHelper**(): (`text`) => `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/stream/ai-stream.ts:90](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/stream/ai-stream.ts#L90)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/stream/ai-stream.ts:93](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/stream/ai-stream.ts#L93)
 
 Returns a stateful function that, when invoked, trims leading whitespace
 from the input text. The trimming only occurs on the first invocation, ensuring that
@@ -20,17 +20,7 @@ where a text stream is being processed and only the initial whitespace should be
 A function that takes a string as input and returns a string
 with leading whitespace removed if it is the first invocation; otherwise, it returns the input unchanged.
 
-> (`text`): `string`
-
-### Parameters
-
-#### text
-
-`string`
-
-### Returns
-
-`string`
+(`text`) => `string`
 
 ## Example
 

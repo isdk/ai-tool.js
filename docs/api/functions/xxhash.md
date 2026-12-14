@@ -4,7 +4,7 @@
 
 [@isdk/ai-tool](../globals.md) / xxhash
 
-# Function: xxhash()
+# ~~Function: xxhash()~~
 
 > **xxhash**(`value`, `hashAlgo?`, `seed?`): `Uint8Array`
 

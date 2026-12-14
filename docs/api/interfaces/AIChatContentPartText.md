@@ -6,7 +6,7 @@
 
 # Interface: AIChatContentPartText
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:110](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L110)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:171](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L171)
 
 ## Extends
 
@@ -14,7 +14,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:110](https://gith
 
 ## Indexable
 
-\[`name`: `string`\]: `any`
+> \[`name`: `string`\]: `any`
 
 ## Properties
 
@@ -22,7 +22,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:110](https://gith
 
 > **text**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:112](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L112)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:173](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L173)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:112](https://gith
 
 > **type**: `"text"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:111](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L111)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:172](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L172)
 
 #### Overrides
 

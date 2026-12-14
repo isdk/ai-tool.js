@@ -6,10 +6,10 @@
 
 # Interface: Funcs
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:361
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:584
 
 A map of registered `ToolFunc` instances, indexed by their names.
 
 ## Indexable
 
-\[`name`: `string`\]: [`ToolFunc`](../classes/ToolFunc.md)
+> \[`name`: `string`\]: [`ToolFunc`](../classes/ToolFunc.md)

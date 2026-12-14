@@ -6,10 +6,9 @@
 
 # Interface: IServerToolTransport
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:407
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:1502
 
-Defines the public interface for a server-side transport,
-responsible for exposing ServerTools to the network.
+所有传输协议 (Client/Server) 统一的基础能力接口。
 
 ## Extends
 
@@ -17,58 +16,117 @@ responsible for exposing ServerTools to the network.
 
 ## Indexable
 
-\[`name`: `string`\]: `any`
+> \[`name`: `string`\]: `any`
 
 ## Properties
 
-### apiRoot
+### apiUrl
 
-> **apiRoot**: `string`
+> **apiUrl**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:127
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:210
 
-The root endpoint for the remote service.
-For HTTP, this is a URL. For IPC, it could be a channel name.
+调用的基准 API 地点（URI）
+必须能够支持处理如 scheme, hostname, port, 乃至 auth (user:pass)。
+对于扁平协议，不必支持 path 路由（具体通过 header 进行）。
 
 #### Inherited from
 
-[`IToolTransport`](IToolTransport.md).[`apiRoot`](IToolTransport.md#apiroot)
+[`IToolTransport`](IToolTransport.md).[`apiUrl`](IToolTransport.md#apiurl)
+
+***
+
+### canStream?
+
+> `optional` **canStream?**: `boolean`
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:1505
+
+是否支持原生的流式传输 (如 HTTP 支持, Mailbox 通常不支持)
+
+***
+
+### dispatcher
+
+> **dispatcher**: [`RpcServerDispatcher`](../classes/RpcServerDispatcher.md)
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:1503
+
+***
+
+### manager?
+
+> `optional` **manager?**: `RpcClientTransportManager`
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:204
+
+所属管理器引用
+
+#### Inherited from
+
+[`IToolTransport`](IToolTransport.md).[`manager`](IToolTransport.md#manager)
 
 ***
 
 ### options?
 
-> `optional` **options**: `any`
+> `optional` **options?**: [`ToolTransportOptions`](ToolTransportOptions.md)
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:131
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:214
 
-Additional options for the transport start or fetch, passed by mount.
+具体协议额外的配置或选项扩展
 
 #### Inherited from
 
 [`IToolTransport`](IToolTransport.md).[`options`](IToolTransport.md#options)
 
-***
+## Methods
 
-### Tools
+### close()?
 
-> **Tools**: *typeof* [`ToolFunc`](../classes/ToolFunc.md)
+> `optional` **close**(): `void` \| `Promise`\<`void`\>
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:122
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:226
+
+物理层关闭句柄 (可选)
+
+#### Returns
+
+`void` \| `Promise`\<`void`\>
 
 #### Inherited from
 
-[`IToolTransport`](IToolTransport.md).[`Tools`](IToolTransport.md#tools)
+[`IToolTransport`](IToolTransport.md).[`close`](IToolTransport.md#close)
 
-## Methods
+***
+
+### getListenAddr()
+
+> **getListenAddr**(): `string` \| `string`[]
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:1525
+
+本服务可被访问的地址（native address）。
+
+对框架而言它是**不透明字符串**：只用作路由归属登记与底座复用的 map key，以及日志。
+框架不解析、不校验、不预测 bind 冲突——地址语义归按 scheme 分派到的那个 transport
+自己管（监听、port 0 后补全真实端口、要不要把回环写法规范化，都是它的事）。
+真撞了，内核报 EADDRINUSE，fail fast。
+
+默认就是 apiUrl。没有 URL 表示的 transport（unix socket、进程内总线）覆写它，
+**返回一个字符串**即可（`unix:/run/ai.sock`、`mem://bus-a`），不需要任何 URI 工具。
+
+#### Returns
+
+`string` \| `string`[]
+
+***
 
 ### getRaw()?
 
 > `optional` **getRaw**(): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:435
-
-Gets the underlying raw server instance.
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:1531
 
 #### Returns
 
@@ -76,46 +134,18 @@ Gets the underlying raw server instance.
 
 ***
 
-### mount()
+### getRoutes()
 
-> **mount**(`serverTools`, `apiPrefix?`, `options?`): `void`
+> **getRoutes**(): `string`[]
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:420
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:1530
 
-Mounts the ServerTools registry, creating the necessary API routes.
-
-This method is responsible for integrating the tool-handling logic with a
-running server instance.
-
-#### Parameters
-
-##### serverTools
-
-*typeof* [`ServerTools`](../classes/ServerTools.md)
-
-The ServerTools class containing the tool definitions.
-
-##### apiPrefix?
-
-`string`
-
-An optional prefix for all API routes (e.g., '/api').
-
-##### options?
-
-`any`
-
-A container for transport-specific options. For example,
-  an HTTP-based transport would expect an `{ server: http.Server }` object
-  to attach its route handlers to.
+获取该实例声明负责的逻辑路由列表。
+默认返回 ["/"] 表示接管该物理地址下的全量路径。
 
 #### Returns
 
-`void`
-
-#### Overrides
-
-[`IToolTransport`](IToolTransport.md).[`mount`](IToolTransport.md#mount)
+`string`[]
 
 ***
 
@@ -123,9 +153,9 @@ A container for transport-specific options. For example,
 
 > **start**(`options?`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:425
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:1509
 
-Starts the transport layer, making it listen for incoming connections.
+启动物理监听
 
 #### Parameters
 
@@ -133,11 +163,13 @@ Starts the transport layer, making it listen for incoming connections.
 
 `any`
 
-Protocol-specific options (e.g., { port, host }).
-
 #### Returns
 
 `Promise`\<`any`\>
+
+#### Overrides
+
+[`IToolTransport`](IToolTransport.md).[`start`](IToolTransport.md#start)
 
 ***
 
@@ -145,9 +177,9 @@ Protocol-specific options (e.g., { port, host }).
 
 > **stop**(`force?`): `Promise`\<`void`\>
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:431
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:1513
 
-Stops the server instance gracefully.
+停止物理监听
 
 #### Parameters
 
@@ -155,10 +187,10 @@ Stops the server instance gracefully.
 
 `boolean`
 
-Optional flag to force shutdown immediately
-
 #### Returns
 
 `Promise`\<`void`\>
 
-Promise<void> when server is fully stopped
+#### Overrides
+
+[`IToolTransport`](IToolTransport.md).[`stop`](IToolTransport.md#stop)

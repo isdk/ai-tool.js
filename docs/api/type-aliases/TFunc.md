@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / TFunc
 
-# Type Alias: TFunc()
+# Type Alias: TFunc
 
 > **TFunc** = (`this`, ...`params`) => `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:194
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:221
 
 Defines the signature for a tool function's implementation.
 

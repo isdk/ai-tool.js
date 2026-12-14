@@ -6,7 +6,7 @@
 
 # Interface: ToolFuncRegistryIsolateOptions
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:338
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:544
 
 Options for isolating a ToolFunc registry.
 
@@ -14,9 +14,9 @@ Options for isolating a ToolFunc registry.
 
 ### aliases?
 
-> `optional` **aliases**: `boolean`
+> `optional` **aliases?**: `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:342
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:556
 
 Whether to isolate the alias map (default: true).
 
@@ -24,9 +24,9 @@ Whether to isolate the alias map (default: true).
 
 ### items?
 
-> `optional` **items**: `boolean`
+> `optional` **items?**: `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:340
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:550
 
 Whether to isolate the main function registry (default: true).
 
@@ -34,8 +34,8 @@ Whether to isolate the main function registry (default: true).
 
 ### refCounts?
 
-> `optional` **refCounts**: `boolean`
+> `optional` **refCounts?**: `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:344
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:562
 
 Whether to isolate the reference counts (default: true).

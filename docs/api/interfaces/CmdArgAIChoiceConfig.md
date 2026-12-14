@@ -6,7 +6,7 @@
 
 # Interface: CmdArgAIChoiceConfig
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:252](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L252)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:267](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L267)
 
 Configuration for AI selection logic (used by ChoiceArgProcessor).
 
@@ -20,9 +20,9 @@ Configuration for AI selection logic (used by ChoiceArgProcessor).
 
 ### end?
 
-> `optional` **end**: `string`
+> `optional` **end?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:268](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L268)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:283](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L283)
 
 Closing character/string for the selection UI
 
@@ -30,9 +30,9 @@ Closing character/string for the selection UI
 
 ### items?
 
-> `optional` **items**: `string`[]
+> `optional` **items?**: `string`[]
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:254](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L254)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:269](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L269)
 
 List of items to choose from
 
@@ -40,9 +40,9 @@ List of items to choose from
 
 ### maxPick?
 
-> `optional` **maxPick**: `number`
+> `optional` **maxPick?**: `number`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:256](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L256)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:271](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L271)
 
 Maximum number of items that can be picked
 
@@ -50,9 +50,9 @@ Maximum number of items that can be picked
 
 ### minPick?
 
-> `optional` **minPick**: `number`
+> `optional` **minPick?**: `number`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:258](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L258)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:273](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L273)
 
 Minimum number of items that must be picked
 
@@ -60,9 +60,9 @@ Minimum number of items that must be picked
 
 ### prefix?
 
-> `optional` **prefix**: `string`
+> `optional` **prefix?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:262](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L262)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:277](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L277)
 
 Prefix to add to the result
 
@@ -70,9 +70,9 @@ Prefix to add to the result
 
 ### separator?
 
-> `optional` **separator**: `string`
+> `optional` **separator?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:260](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L260)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:275](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L275)
 
 Separator for the resulting choice string
 
@@ -80,9 +80,9 @@ Separator for the resulting choice string
 
 ### suffix?
 
-> `optional` **suffix**: `string`
+> `optional` **suffix?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:264](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L264)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:279](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L279)
 
 Suffix to add to the result
 
@@ -90,8 +90,8 @@ Suffix to add to the result
 
 ### type?
 
-> `optional` **type**: `"ai"` \| `"random"`
+> `optional` **type?**: `"ai"` \| `"random"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:266](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L266)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:281](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L281)
 
 Selection strategy: 'random' for random pick, 'ai' for AI-assisted pick

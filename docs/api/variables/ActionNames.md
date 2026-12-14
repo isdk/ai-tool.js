@@ -8,6 +8,6 @@
 
 > `const` **ActionNames**: readonly \[`"get"`, `"post"`, `"put"`, `"delete"`, `"patch"`, `"list"`, `"res"`\]
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:10
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:6
 
 A tuple of supported action names for remote tool interactions.

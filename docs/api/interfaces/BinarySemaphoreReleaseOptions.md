@@ -6,22 +6,23 @@
 
 # Interface: BinarySemaphoreReleaseOptions
 
-Defined in: @isdk/util/dist/index.d.ts:673
+Defined in: @isdk/util/dist/index.d.ts:982
 
-释放信号量时的选项。
+Options for releasing the semaphore.
 
 ## Indexable
 
-\[`n`: `string`\]: `any`
+> \[`n`: `string`\]: `any`
 
-允许扩展其他自定义选项。
+Allows extending with additional custom options.
 
 ## Properties
 
 ### token?
 
-> `optional` **token**: `any`
+> `optional` **token?**: `any`
 
-Defined in: @isdk/util/dist/index.d.ts:677
+Defined in: @isdk/util/dist/index.d.ts:987
 
-可选的令牌。如果使用了自定义的 `initFn`，释放时应归还对应的令牌。
+Optional token to return. If a custom `initFn` is used, the corresponding token should
+be provided when releasing.

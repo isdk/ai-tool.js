@@ -8,6 +8,6 @@
 
 > **AIModelNameRules** = [`AIModelNameRule`](AIModelNameRule.md) \| [`AIModelNameRule`](AIModelNameRule.md)[]
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/consts.ts:22](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/consts.ts#L22)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/consts.ts:22](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/consts.ts#L22)
 
 Represents a collection of one or more AI model name matching rules.

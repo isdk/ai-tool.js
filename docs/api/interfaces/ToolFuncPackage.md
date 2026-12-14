@@ -6,7 +6,7 @@
 
 # Interface: ToolFuncPackage
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:368
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:592
 
 Describes a package of tool functions, including methods for registration and unregistration.
 
@@ -16,17 +16,17 @@ Describes a package of tool functions, including methods for registration and un
 
 > **name**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:373
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:598
 
 The name of the tool function package.
 
 ***
 
-### register()
+### register
 
 > **register**: (`data?`) => `void`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:378
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:605
 
 A method to register all functions within the package.
 
@@ -44,11 +44,11 @@ Optional data to pass to the registration process.
 
 ***
 
-### unregister()?
+### unregister?
 
-> `optional` **unregister**: () => `void`
+> `optional` **unregister?**: () => `void`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:382
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:611
 
 An optional method to unregister all functions within the package.
 

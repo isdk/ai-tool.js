@@ -6,9 +6,9 @@
 
 # Function: truncTo()
 
-> **truncTo**(`n`, `dec`, `up`): `number`
+> **truncTo**(`n`, `dec?`, `up?`): `number`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/trunc-to.ts:19](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/trunc-to.ts#L19)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/trunc-to.ts:19](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/trunc-to.ts#L19)
 
 Truncates(Round) a number to a specified number of decimal places.
 
@@ -20,13 +20,13 @@ Truncates(Round) a number to a specified number of decimal places.
 
 The number to truncate.
 
-### dec
+### dec?
 
 `number` = `2`
 
 The number of decimal places to truncate to (default is 2).
 
-### up
+### up?
 
 `number` = `0.5`
 

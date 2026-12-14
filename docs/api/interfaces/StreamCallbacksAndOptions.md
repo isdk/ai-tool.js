@@ -29,9 +29,9 @@ The output chunk type.
 
 ## Properties
 
-### onCancel()?
+### onCancel?
 
-> `optional` **onCancel**: (`reason`) => `void` \| `Promise`\<`void`\>
+> `optional` **onCancel?**: (`reason`) => `void` \| `Promise`\<`void`\>
 
 Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:50
 
@@ -52,9 +52,9 @@ The cancellation reason provided by the reader.
 
 ***
 
-### onClose()?
+### onClose?
 
-> `optional` **onClose**: (`status`, `reason?`) => `void` \| `Promise`\<`void`\>
+> `optional` **onClose?**: (`status`, `reason?`) => `void` \| `Promise`\<`void`\>
 
 Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:63
 
@@ -81,9 +81,9 @@ The error object or cancel reason, if applicable.
 
 ***
 
-### onError()?
+### onError?
 
-> `optional` **onError**: (`error`) => `void` \| `Promise`\<`void`\>
+> `optional` **onError?**: (`error`) => `void` \| `Promise`\<`void`\>
 
 Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:55
 
@@ -102,9 +102,9 @@ This provides a specific hook for error telemetry before the stream is closed.
 
 ***
 
-### onFinal()?
+### onFinal?
 
-> `optional` **onFinal**: (`controller`) => `void` \| `Promise`\<`void`\>
+> `optional` **onFinal?**: (`controller`) => `void` \| `Promise`\<`void`\>
 
 Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:44
 
@@ -123,9 +123,9 @@ Note: This is NOT called if the stream is cancelled or errors out.
 
 ***
 
-### onStart()?
+### onStart?
 
-> `optional` **onStart**: (`controller`) => `void` \| `Promise`\<`void`\>
+> `optional` **onStart?**: (`controller`) => `void` \| `Promise`\<`void`\>
 
 Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:28
 
@@ -144,9 +144,9 @@ Useful for protocol handshakes, injecting headers, or setting up local state.
 
 ***
 
-### onTransform()?
+### onTransform?
 
-> `optional` **onTransform**: (`chunk`, `controller`) => `void` \| `O` \| `Promise`\<`void` \| `O`\>
+> `optional` **onTransform?**: (`chunk`, `controller`) => `void` \| `O` \| `Promise`\<`void` \| `O`\>
 
 Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:39
 

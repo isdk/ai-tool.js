@@ -8,4 +8,4 @@
 
 > `const` **ClientEventPrefix**: `"client:"` = `"client:"`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:209
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:168

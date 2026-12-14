@@ -8,7 +8,7 @@
 
 > **funcGetMeta**(`fn`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1001
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1747
 
 Retrieves metadata associated with a function or `ToolFunc` instance.
 
@@ -16,9 +16,9 @@ Retrieves metadata associated with a function or `ToolFunc` instance.
 
 ### fn
 
-The function or `ToolFunc` instance from which to retrieve metadata.
+[`ToolFunc`](../classes/ToolFunc.md) \| [`FuncWithMeta`](../type-aliases/FuncWithMeta.md)
 
-`Function` | [`ToolFunc`](../classes/ToolFunc.md)
+The function or `ToolFunc` instance from which to retrieve metadata.
 
 ## Returns
 

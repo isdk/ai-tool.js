@@ -18,14 +18,14 @@ The key feature is **configurable event forwarding**:
 * 🔁 The server can be configured to listen to its internal global `eventBus` and automatically relay selected events to subscribed clients via PubSub.
 * 🔁 **Client → Server event forwarding requires two explicit, independent opt-ins:**
   1. **Client-side**: Call `eventClient.forwardEvent('event.name')` to enable RPC publishing for that specific event.
-  2. **Server-side**: Set `EventServer.forwardClientPublishes = true` to allow received events (after being prefixed with `client:`) to be emitted on the server’s internal event bus.
+  2. **Server-side**: Set `EventServer.autoInjectToLocalBus = true` to allow received events (after being prefixed with `client:`) to be emitted on the server’s internal event bus.
 
     ```ts
     // Step 1: Client enables forwarding for a specific event
     eventClient.forwardEvent('ui.click');
 
     // Step 2: Server enables processing of client-originated events
-    EventServer.forwardClientPublishes = true;
+    EventServer.autoInjectToLocalBus = true;
     ```
 
     ⚠️ **Important**: The event handling methods (`.on()`, `.off()`, `.emit()` etc) are **not native** to `EventClient` and `EventServer`. Their event capabilities must be **injected via the `backendEventable(...)` function**. Attempting to call these methods before injection will result in a `TypeError`.
@@ -51,7 +51,7 @@ This design creates a powerful, loosely-coupled architecture where components co
 │                                    ┌─────────────────────────────┐           │
 │                                    │   EventServer               │           │
 │                                    │ - Inject Emitter            │           │
-│                                    │ - forwardClientPublishes    │           │
+│                                    │ - autoInjectToLocalBus      │           │
 │                                    │     emit('client:ui.click') │           │
 │                                    └──────────┬──────────────────┘           │
 │                                               │  Broadcast                   │
@@ -147,15 +147,16 @@ graph TD
 
 On the server, you must set the desired PubSub transport on the `EventServer` class. When a client makes a request to the `eventServer`'s `list` endpoint, the `EventServer` delegates the connection handling to the transport.
 
+The event classes live in the standalone `@isdk/tool-event` package and the RPC transports in `@isdk/tool-rpc`; `@isdk/ai-tool` re-exports both, so either import path works.
+
 ```typescript
 // In your server entry file (e.g., server.ts)
+import { ResServerTools, HttpServerToolTransport } from '@isdk/tool-rpc';
 import {
   eventServer,
-  HttpServerToolTransport, // Using a generic HTTP transport
-  ResServerTools,
   EventServer, // Import EventServer class
   SseServerPubSubTransport // Import the SSE transport
-} from '@isdk/ai-tool';
+} from '@isdk/tool-event';
 
 async function main() {
   // **Crucial Step: Set the PubSub transport for the server**
@@ -165,8 +166,10 @@ async function main() {
   eventServer.register();
 
   const serverTransport = new HttpServerToolTransport();
-  // Mount the base class; the transport finds all registered tools
-  serverTransport.mount(ResServerTools, '/api');
+  // Expose the registered tool definitions, then handle RPC calls under the same prefix.
+  // The discovery prefix must end with '/' — clients request `<apiUrl>/`.
+  serverTransport.addDiscoveryHandler('http://localhost:3000/api/', () => ResServerTools.toJSON());
+  serverTransport.addRpcHandler('http://localhost:3000/api/');
 
   // ... start server
   await serverTransport.start({port: 3000})
@@ -175,38 +178,53 @@ async function main() {
 
 ### Client-Side Setup (SSE)
 
-On the client, the setup is designed to be simple and robust. You set up your main RPC transport first, and then you set the PubSub transport. The `EventClient` is smart enough to automatically configure the PubSub transport with the `apiRoot` from the main transport.
+On the client, the setup is designed to be simple and robust. You set up your main RPC transport first, and then you set the PubSub transport. The `EventClient` is smart enough to automatically configure the PubSub transport with the static `EventClient.apiUrl`.
 
 ```typescript
 // In your client-side code
+import { HttpClientToolTransport, ResClientTools } from '@isdk/tool-rpc';
 import {
   backendEventable,
+  event,                    // the local event bus tool, needed by backendEventable
   EventClient,
   eventClient,
-  HttpClientToolTransport,
-  ResClientTools,
   SseClientPubSubTransport // Import the SSE transport
-} from '@isdk/ai-tool';
+} from '@isdk/tool-event';
 
 async function main() {
-  const apiRoot = 'http://localhost:3000/api';
-  const clientTransport = new HttpClientToolTransport();
-  // Mount the main transport, which configures the static ClientTools.apiRoot
-  await clientTransport.mount(ResClientTools, apiRoot);
+  const apiUrl = 'http://localhost:3000/api/';
+  const clientTransport = new HttpClientToolTransport(apiUrl);
+  // Register the transport for this apiUrl with the client transport manager.
+  ResClientTools.setTransport(clientTransport);
 
-  // **Crucial Step 1: Set the PubSub transport for the client**
-  // It is **critical** that `setPubSubTransport` is called *after* the main
-  // transport has been mounted, as this is what makes the `apiRoot` available
-  // for automatic configuration.
-  EventClient.setPubSubTransport(new SseClientPubSubTransport());
-
-  // **Crucial Step 2: Make the client eventable**
+  // **Crucial Step 1: Make the client eventable, and register the local event bus**
+  // `.on`/`.off`/`.emit` are injected by backendEventable, which resolves its emitter
+  // from the registered `event` (event-bus) tool — so register that tool first.
+  event.register();
   backendEventable(EventClient);
   eventClient.register();
 
-  // Now you can use eventClient.on, .off, .emit to interact with the server
+  // **Crucial Step 2: Pull the server's tool definitions.**
+  // loadFrom assigns the server's RPC methods (sub/unsub/pub) onto the eventClient instance.
+  EventClient.apiUrl = apiUrl;
+  await EventClient.loadFrom();
+
+  // **Crucial Step 3: Set the PubSub transport for the client**
+  // `EventClient.apiUrl` must be set *before* `setPubSubTransport`, because that is
+  // when the apiUrl is handed to the transport (via its optional `setApiRoot`).
+  EventClient.setPubSubTransport(new SseClientPubSubTransport());
+
+  // Now subscribe and listen — the connection is opened on demand.
+  await eventClient.init(['server-tick']);
+  // `backendEventable`'s `emit()` prepends the tool name, so listeners receive
+  // (toolName, ...args) — the payload is the *second* argument.
+  eventClient.on('server-tick', (toolName: string, data: any) => console.log('tick:', data));
 }
 ```
+
+> **Note on `EventSource`**: `SseClientPubSubTransport` uses the global `EventSource`, which browsers provide but Node only exposes behind a flag (run with `--experimental-eventsource` on Node 22, or install a polyfill such as the `eventsource` package and assign it to `globalThis.EventSource` before connecting).
+
+> `eventClient` is the singleton `EventClient` instance named `'event'`, matching the `eventServer` the server registered. Registering it *before* `loadFrom()` means the loaded definition is merged into that same instance (instead of a fresh stub), so you keep using the `eventClient` import.
 
 ## Example: Electron IPC for Real-time Desktop Apps
 
@@ -224,10 +242,12 @@ You only need to set up the `ElectronServerPubSubTransport` and tell it to start
 
 ```typescript
 // In your main Electron process (e.g., main.ts)
-import { EventServer, ElectronServerPubSubTransport } from '@isdk/ai-tool';
+import { EventServer } from '@isdk/tool-event';
+import { ElectronServerPubSubTransport } from '@isdk/tool-electron';
 
 // 1. Define a unique namespace for your pub/sub channels.
-const pubSubNamespace = 'my-app-events';
+//    A plain name or an `electron://` URI both work (the namespace is extracted either way).
+const pubSubNamespace = 'electron://my-app-events';
 
 // 2. Create an instance of the server transport.
 const serverTransport = new ElectronServerPubSubTransport(pubSubNamespace);
@@ -252,32 +272,35 @@ The client setup is also straightforward. You must configure the `EventClient` w
 
 ```typescript
 // In your client-side code (e.g., renderer.ts)
-import { EventClient, eventClient, ElectronClientPubSubTransport, backendEventable } from '@isdk/ai-tool';
+import { EventClient, eventClient, event, backendEventable } from '@isdk/tool-event';
+import { ElectronClientPubSubTransport } from '@isdk/tool-electron';
 
 // 1. Use the same namespace as the server.
-const pubSubNamespace = 'my-app-events';
+const pubSubNamespace = 'electron://my-app-events';
 
-// 2. Set the PubSub transport for the client.
+// 2. **Crucial Step: Configure the EventClient with the namespace.**
+// The namespace determines which IPC channels the transport uses, and
+// setPubSubTransport hands it to the transport (via its `setApiRoot`).
+EventClient.apiUrl = pubSubNamespace;
 EventClient.setPubSubTransport(new ElectronClientPubSubTransport());
 
-// 3. **Crucial Step: Configure the EventClient with the namespace.**
-// This is used as the 'apiRoot' to determine which IPC channels to use.
-EventClient.apiRoot = pubSubNamespace;
-
-// 4. Make the client eventable and register it.
+// 3. Make the client eventable and register it (plus the local event bus it needs).
+event.register();
 backendEventable(EventClient);
 eventClient.register();
 
-// 5. Subscribe to events. This automatically triggers the connection to the main process.
-await eventClient.subscribe('server-tick');
+// 4. Open the PubSub stream to the main process.
+await eventClient.initEventStream(['server-tick']);
 
-eventClient.on('server-tick', (data) => {
+eventClient.on('server-tick', (toolName, data) => {
   console.log('Received tick from main process:', data);
   document.body.innerHTML = `Tick received at: ${data.timestamp}`;
 });
 ```
 
 > **Note on Security**: This simple example assumes `contextIsolation` is disabled. For modern, secure Electron apps, please see the integrated example below which includes a `preload.js` script.
+
+> **Note on subscriptions**: `eventClient.subscribe()` is not available here — it also sends an RPC `sub` call, and this scenario has no RPC transport. The main-process transport only forwards an event to sessions that subscribed to it, so Pub/Sub-only apps need to arrange subscriptions themselves (e.g. through the transport directly). For the supported setup, use Scenario 2 below.
 
 ### Scenario 2: Integrated RPC and Pub/Sub over IPC
 
@@ -319,29 +342,31 @@ Here, we set up both the `IpcServerToolTransport` for RPC and the `ElectronServe
 
 ```typescript
 // main.ts
-import { IpcServerToolTransport } from '@isdk/ai-tool';
-import { ElectronServerPubSubTransport } from '@isdk/ai-tool';
-import { EventServer, ResServerTools, eventServer } from '@isdk/ai-tool';
+import { ResServerTools } from '@isdk/tool-rpc';
+import { EventServer, eventServer } from '@isdk/tool-event';
+import { IpcServerToolTransport, ElectronServerPubSubTransport } from '@isdk/tool-electron';
 
-// Use a single, consistent namespace for all IPC channels
-const channelNamespace = 'my-app';
+// Use a single, consistent namespace for all IPC channels.
+// The `electron://` URI form is what the transports expect; its host becomes the namespace.
+const channelNamespace = 'electron://my-app';
 
-// --- 1. Setup IPC for standard RPC ---
-const rpcTransport = new IpcServerToolTransport();
-// This sets up handlers for 'my-app:discover' and 'my-app:rpc'.
-rpcTransport.mount(ResServerTools, channelNamespace);
-rpcTransport.start();
+// --- 1. Register Tools ---
+// Register the eventServer so its methods (sub, unsub, pub) can be called via RPC.
+eventServer.register();
+
+// --- 2. Setup IPC for standard RPC ---
+const rpcTransport = new IpcServerToolTransport({ apiUrl: channelNamespace });
+// This sets up handlers for the 'my-app:discover' and 'my-app:rpc' channels.
+rpcTransport.addDiscoveryHandler(channelNamespace, () => ResServerTools.toJSON());
+rpcTransport.addRpcHandler(channelNamespace, { registry: ResServerTools });
+await rpcTransport.start();
 console.log(`[Main] RPC transport started on namespace: ${channelNamespace}`);
 
-// --- 2. Setup IPC for Pub/Sub ---
+// --- 3. Setup IPC for Pub/Sub ---
 const pubsubTransport = new ElectronServerPubSubTransport(channelNamespace);
 EventServer.setPubSubTransport(pubsubTransport);
 pubsubTransport.listen(); // Activate the pub/sub listeners
 console.log(`[Main] Pub/Sub transport listening on namespace: ${channelNamespace}`);
-
-// --- 3. Register Tools ---
-// Register the eventServer so its methods (sub, unsub) can be called via RPC
-eventServer.register();
 ```
 
 #### Part 3: Renderer Process Setup (`renderer.ts`)
@@ -350,7 +375,9 @@ The renderer will use the `electronApi` exposed by the preload script. To make t
 
 ```typescript
 // renderer.ts
-import { IpcClientToolTransport, ElectronClientPubSubTransport, EventClient, ResClientTools, eventClient, backendEventable } from '@isdk/ai-tool';
+import { ResClientTools } from '@isdk/tool-rpc';
+import { EventClient, eventClient, event, backendEventable } from '@isdk/tool-event';
+import { IpcClientToolTransport, ElectronClientPubSubTransport } from '@isdk/tool-electron';
 import type { ElectronApi } from './preload';
 
 // Make the bridged API available on the window object for TypeScript
@@ -358,47 +385,37 @@ declare global {
   interface Window { electronApi: ElectronApi; }
 }
 
-// --- Custom Transports Using the Secure Bridge ---
+// --- Transports Using the Secure Bridge ---
+// Both IPC transports accept an injectable bridge, so no subclassing is needed:
+// the RPC transport uses `bridge.invoke`, the Pub/Sub transport uses `bridge.on/off/send`.
 
-// 1. Create a custom RPC transport that uses the bridged `invoke` method.
-class SecureIpcRpcTransport extends IpcClientToolTransport {
-  async _fetch(name: string, args?: any, act?: any, subName?: any) {
-    const payload = { toolId: name, params: args || {}, act, id: subName };
-    return window.electronApi.invoke(this.channels.rpc, payload);
-  }
-  async loadApis() {
-    return window.electronApi.invoke(this.channels.discover);
-  }
-}
-
-// 2. Create a custom Pub/Sub transport that uses the bridged API.
-// This pattern requires that the base transport class allows for dependency injection.
-class SecureIpcPubSubTransport extends ElectronClientPubSubTransport {
-  constructor() {
-    // Pass the bridged API to the constructor instead of letting it use the global ipcRenderer
-    super(window.electronApi as any);
-  }
-}
-
-// --- Application Setup ---
 async function main() {
-  const channelNamespace = 'my-app';
+  const channelNamespace = 'electron://my-app';
 
-  // Use the secure RPC transport
-  const rpcTransport = new SecureIpcRpcTransport();
-  await rpcTransport.mount(ResClientTools, channelNamespace);
+  // 1. RPC over the bridged `invoke`
+  const rpcTransport = new IpcClientToolTransport(channelNamespace, {
+    bridge: window.electronApi,
+  });
+  ResClientTools.setTransport(rpcTransport);
 
-  // Use the secure Pub/Sub transport
-  const pubsubTransport = new SecureIpcPubSubTransport();
-  EventClient.setPubSubTransport(pubsubTransport);
-  EventClient.apiRoot = channelNamespace;
+  // 2. Pub/Sub over the bridged `on`/`off`/`send`
+  EventClient.apiUrl = channelNamespace;
+  EventClient.setPubSubTransport(new ElectronClientPubSubTransport(channelNamespace, {
+    bridge: window.electronApi,
+  }));
 
+  // 3. Local event bus + emitter ability, then the client event tool
+  event.register();
   backendEventable(EventClient);
   eventClient.register();
 
+  // 4. Pull the main process's tool definitions; this adds the sub/unsub/pub methods
+  //    to eventClient, which subscribe() needs.
+  await EventClient.loadFrom();
+
   // Now you can use RPC and Pub/Sub together seamlessly and securely!
   await eventClient.subscribe('server-time');
-  eventClient.on('server-time', (data) => {
+  eventClient.on('server-time', (toolName, data) => {
     console.log('Received time from main:', data);
   });
 }
@@ -421,8 +438,7 @@ There are two ways to send events from the server to clients: through the global
 The recommended and most common way to send events is to emit them on the global `eventBus`. You can configure the `eventServer` to automatically listen for specific events on this bus and forward them to subscribed clients. This creates a clean, decoupled architecture.
 
 ```typescript
-import { eventServer } from '@isdk/ai-tool';
-import { event } from '@isdk/ai-tool/funcs/event'; // The global eventBus
+import { eventServer, event } from '@isdk/tool-event'; // `event` provides the global eventBus
 
 const eventBus = event.runSync();
 
@@ -442,7 +458,7 @@ For special cases where you need to bypass the global `eventBus` and send an eve
 This is an advanced feature. For it to work correctly, the client must have explicitly registered its interest in the event at the transport level, typically by using `eventClient.init(['event-name'])`.
 
 ```typescript
-import { EventServer } from '@isdk/ai-tool';
+import { EventServer } from '@isdk/tool-event';
 
 // The signature is: `publish(event: string, data: any, target?: { clientId: string | string[] })`.
 
@@ -468,14 +484,14 @@ This mechanism prevents clients from accidentally or maliciously triggering sens
 
 By default, events published by clients are **not** forwarded to the server's internal event bus. This is a security-first approach that prevents unwanted side effects.
 
-To enable this feature, you must set the static `forwardClientPublishes` property to `true` during your server setup.
+To enable this feature, you must set the static `autoInjectToLocalBus` property to `true` during your server setup.
 
 ```typescript
 // In your server entry file
-import { EventServer } from '@isdk/ai-tool';
+import { EventServer } from '@isdk/tool-event';
 
 // Set to true to allow client events to be emitted on the server bus.
-EventServer.forwardClientPublishes = true;
+EventServer.autoInjectToLocalBus = true;
 ```
 
 Only when this is set to `true` will the server emit `client:` prefixed events on its internal bus.
@@ -485,7 +501,7 @@ Only when this is set to `true` will the server emit `client:` prefixed events o
 This is the standard way to listen for events that are part of the server's own workflow. This listener will **never** be triggered by a client publishing an event with the same name.
 
 ```typescript
-import { event } from '@isdk/ai-tool/funcs/event';
+import { event } from '@isdk/tool-event';
 const eventBus = event.runSync();
 
 // Listens for an event triggered only by server-side logic.
@@ -501,7 +517,7 @@ eventBus.on('data-updated', (data) => {
 To react to an event published by a client, you must explicitly listen for the event name with the `client:` prefix. The listener will also receive a metadata object containing the trusted, server-verified `clientId`.
 
 ```typescript
-import { event } from '@isdk/ai-tool/funcs/event';
+import { event } from '@isdk/tool-event';
 const eventBus = event.runSync();
 
 // A client publishes an event like:
@@ -509,8 +525,9 @@ const eventBus = event.runSync();
 
 // The server-side listener must use the 'client:' prefix.
 eventBus.on('client:user-action', (data, meta) => {
-  // The 'meta' object contains the trusted clientId from the transport layer.
-  const { clientId } = meta;
+  // meta is `{ event, sender }`; `sender` is the transport's server-side session,
+  // which carries the trusted clientId (along with id, protocol, send, close, raw).
+  const { clientId } = meta.sender;
   console.log(`User ${clientId} performed an action with data:`, data);
   // ...logic to handle the client interaction
 });
@@ -522,7 +539,7 @@ eventBus.on('client:user-action', (data, meta) => {
 // **Subscribe and Listen**
 await eventClient.subscribe(['user-updated', 'broadcast-message']);
 
-eventClient.on('user-updated', (data: any) => {
+eventClient.on('user-updated', (toolName: string, data: any) => {
   console.log('User updated on server!', data);
 });
 
@@ -555,34 +572,37 @@ For developers who need to integrate a different messaging protocol (e.g., WebSo
 
 ### Server-Side: `IPubSubServerTransport`
 
-The server-side implementation is responsible for managing client connections and broadcasting events. You implement the `IPubSubServerTransport` interface from `@isdk/ai-tool/transports/pubsub/server`.
+The server-side implementation is responsible for managing client connections and broadcasting events. You implement the `IPubSubServerTransport` interface exported by `@isdk/tool-event`.
 
 The core interface is defined as follows:
 
 ```typescript
 export interface IPubSubServerTransport {
   readonly name: string;
-  readonly protocol: string;
+  readonly protocol: 'sse' | 'ws' | 'ipc' | string;
 
   /**
-   * Subscribes a client to an event stream by taking over an incoming request.
+   * Connects a client, establishing a persistent communication channel.
    *
    * This method is designed to be generic. Transport-specific details, such as
    * HTTP request/response objects, are passed inside the `options` parameter.
+   * For protocols like SSE, initial events can be passed to be subscribed at connect time.
    *
-   * @param events Optional array of event names to initially subscribe the client to.
-   * @param options A container for transport-specific parameters.
-   * @returns A `PubSubClient` object representing the newly connected client.
+   * @returns A `PubSubServerSession` representing the newly connected client session.
    */
-  subscribe: (
-    events?: string[],
+  connect: (
     options?: {
       req: any; // e.g., http.IncomingMessage
       res: any; // e.g., http.ServerResponse
       clientId?: string;
+      events?: string[];
       [k: string]: any;
     }
-  ) => PubSubClient; // Return a client object, minimally with a `clientId`.
+  ) => PubSubServerSession;
+
+  /** Subscribe / unsubscribe an existing session to one or more events. */
+  subscribe: (session: PubSubServerSession, events: string[]) => void;
+  unsubscribe: (session: PubSubServerSession, events: string[]) => void;
 
   /**
    * Publishes an event from the server to clients.
@@ -593,7 +613,8 @@ export interface IPubSubServerTransport {
   publish: (
     event: string,
     data: any,
-    target?: { clientId?: string | string[] }
+    target?: { clientId?: string | string[] },
+    ctx?: PubSubCtx
   ) => void;
 
   // Lifecycle hooks to let the EventServer know about connections.
@@ -605,8 +626,16 @@ export interface IPubSubServerTransport {
    * to handle messages received from the client.
    */
   onMessage?: (
-    cb: (session: PubSubServerSession, event: string, data: any) => void
+    cb: (session: PubSubServerSession, event: string, data: any, ctx?: PubSubCtx) => void
   ) => void;
+
+  /**
+   * Optional: Resolve the session for an incoming RPC request, so `EventServer`
+   * can attribute a `sub`/`unsub`/`pub` call to the right connection.
+   * Recommended for security: derive the session from the transport's own state,
+   * never from a client-supplied id.
+   */
+  getSessionFromReq?: (req: any) => PubSubServerSession | undefined;
 }
 ```
 
@@ -614,7 +643,7 @@ By implementing this interface, your custom transport can be plugged directly in
 
 ### Client-Side: `IPubSubClientTransport`
 
-The client-side implementation is responsible for establishing a connection to the server and receiving events. This is defined by the `IPubSubClientTransport` interface from `@isdk/ai-tool/transports/pubsub/client`.
+The client-side implementation is responsible for establishing a connection to the server and receiving events. This is defined by the `IPubSubClientTransport` interface exported by `@isdk/tool-event`.
 
 The core interface is defined as follows:
 
@@ -626,7 +655,7 @@ export interface IPubSubClientTransport {
    * @param params Optional parameters for the connection, such as initial event subscriptions.
    * @returns A `PubSubClientStream` instance representing the connection.
    */
-  connect: (url: string, params?: Record<string, any>) => PubSubClientStream;
+  connect: (url: string, params?: any) => PubSubClientStream | Promise<PubSubClientStream>;
 
   /**
    * Optional. Disconnects a given stream.
@@ -636,13 +665,14 @@ export interface IPubSubClientTransport {
   /**
    * Optional. Configures the transport with a base URL.
    * If implemented, this allows the transport to resolve relative paths
-   * passed to the `connect` method. This is called automatically by `EventClient.setPubSubTransport`.
+   * passed to the `connect` method. This is called automatically by `EventClient.setPubSubTransport`,
+   * which passes the current `EventClient.apiUrl`.
    * @param apiRoot The base URL for the API.
    */
   setApiRoot?: (apiRoot: string) => void;
 }
 ```
 
-The `EventClient` automatically handles the `apiRoot` configuration, making the system easy to use. The `connect` method is the most critical part, as it decouples the `EventClient` from the specifics of how a connection is made.
+The `EventClient` automatically hands its `apiUrl` to the transport's `setApiRoot`, making the system easy to use — set `EventClient.apiUrl` *before* `setPubSubTransport`. The `connect` method is the most critical part, as it decouples the `EventClient` from the specifics of how a connection is made: `EventClient` passes the event tool's name as a relative path, and the transport resolves it against that base URL.
 
 By implementing both interfaces, you can enable the entire real-time event system over your chosen protocol.

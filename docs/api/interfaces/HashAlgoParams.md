@@ -16,7 +16,7 @@ Defines the parameters for a hashing operation.
 
 ### hashAlgo?
 
-> `optional` **hashAlgo**: [`HashAlgorithm`](../enumerations/HashAlgorithm.md)
+> `optional` **hashAlgo?**: [`HashAlgorithm`](../enumerations/HashAlgorithm.md)
 
 Defined in: @isdk/ai-tools/packages/hash/dist/index.d.ts:160
 
@@ -32,7 +32,7 @@ HashAlgorithm.xxhash64
 
 ### outputType?
 
-> `optional` **outputType**: `"string"` \| `"binary"` \| `"hex"`
+> `optional` **outputType?**: `"string"` \| `"binary"` \| `"hex"`
 
 Defined in: @isdk/ai-tools/packages/hash/dist/index.d.ts:177
 
@@ -51,7 +51,7 @@ The desired output type for the hash.
 
 ### seed?
 
-> `optional` **seed**: `number`
+> `optional` **seed?**: `number`
 
 Defined in: @isdk/ai-tools/packages/hash/dist/index.d.ts:167
 

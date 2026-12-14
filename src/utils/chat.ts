@@ -44,6 +44,13 @@ export interface AIResult<TValue = any, TOptions = any> {
    * answers it here — never by writing it back into the options that asked for the call.
    */
   usage?: UsageInfo;
+  /**
+   * The size of the context window the model ran this call in, when the provider knows it: what the
+   * prompt had to fit into, not what it cost. An OpenAI-shaped answer carries no window, so a
+   * provider that learned one from its server names it here - llama.cpp's `GET /props`, the size
+   * the local engine's sequence was built with.
+   */
+  contextSize?: number;
   options?: TOptions
   /**
    * for stream mode

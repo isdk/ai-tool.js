@@ -6,9 +6,9 @@
 
 # Interface: SemaphoreTaskItem
 
-Defined in: @isdk/util/dist/index.d.ts:711
+Defined in: @isdk/util/dist/index.d.ts:1022
 
-内部等待任务项的结构定义。
+Structure of an internal waiting task item.
 
 ## Extends
 
@@ -16,19 +16,19 @@ Defined in: @isdk/util/dist/index.d.ts:711
 
 ## Indexable
 
-\[`n`: `string`\]: `any`
+> \[`n`: `string`\]: `any`
 
-允许扩展其他自定义选项。
+Allows extending with additional custom options.
 
 ## Properties
 
-### reject()
+### reject
 
 > **reject**: (`reason?`) => `void`
 
-Defined in: @isdk/util/dist/index.d.ts:719
+Defined in: @isdk/util/dist/index.d.ts:1030
 
-当获取失败（如被中止）时调用的拒绝函数。
+Reject function called when acquisition fails (e.g., on abort).
 
 #### Parameters
 
@@ -42,13 +42,13 @@ Defined in: @isdk/util/dist/index.d.ts:719
 
 ***
 
-### resolve()
+### resolve
 
 > **resolve**: (`value`) => `void`
 
-Defined in: @isdk/util/dist/index.d.ts:715
+Defined in: @isdk/util/dist/index.d.ts:1026
 
-当获取成功时调用的解析函数，接收释放函数作为参数。
+Resolve function called on successful acquisition, receiving the release function.
 
 #### Parameters
 
@@ -64,12 +64,13 @@ Defined in: @isdk/util/dist/index.d.ts:715
 
 ### signal?
 
-> `optional` **signal**: `AbortSignal`
+> `optional` **signal?**: `AbortSignal`
 
-Defined in: @isdk/util/dist/index.d.ts:664
+Defined in: @isdk/util/dist/index.d.ts:973
 
-可选的 AbortSignal，用于取消获取操作。
-如果在获取到令牌前信号被中止，`acquire` 返回的 Promise 将被拒绝并抛出 `AbortError`。
+Optional `AbortSignal` to cancel the acquire operation.
+If the signal is aborted before a token is acquired, the returned Promise will be rejected
+with an `AbortError`.
 
 #### Inherited from
 
@@ -79,8 +80,8 @@ Defined in: @isdk/util/dist/index.d.ts:664
 
 ### token?
 
-> `optional` **token**: `any`
+> `optional` **token?**: `any`
 
-Defined in: @isdk/util/dist/index.d.ts:723
+Defined in: @isdk/util/dist/index.d.ts:1034
 
-与此任务关联的令牌。
+Token associated with this task.

@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / createError
 
-# Function: createError()
+# ~~Function: createError()~~
 
 > **createError**(`message`, `name?`, `status?`): [`CommonError`](../classes/CommonError.md)
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/@isdk+common-error@0.2.0/node\_modules/@isdk/common-error/dist/index.d.ts:164
+Defined in: @isdk/ai-tools/packages/common-error/dist/index.d.ts:243
 
 Create an error object
 
@@ -22,15 +22,15 @@ Error message
 
 ### name?
 
-Error name, optional
+`string` \| `Record`\<`string`, `any`\>
 
-`string` | `Record`\<`string`, `any`\>
+Error name, optional
 
 ### status?
 
-Error status code, default to 500
+`string` \| `number`
 
-`string` | `number`
+Error status code, default to 500
 
 ## Returns
 

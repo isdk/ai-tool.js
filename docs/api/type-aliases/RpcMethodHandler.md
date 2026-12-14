@@ -4,14 +4,13 @@
 
 [@isdk/ai-tool](../globals.md) / RpcMethodHandler
 
-# Type Alias: RpcMethodHandler()
+# Type Alias: RpcMethodHandler
 
 > **RpcMethodHandler** = (`params`, `context?`) => `Promise`\<`any`\> \| `any`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:120
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:191
 
-The generic handler for a remote procedure call (RPC) method.
-It receives the parameters and returns the result.
+通用的 RPC 处理函数句柄类型
 
 ## Parameters
 
@@ -19,16 +18,10 @@ It receives the parameters and returns the result.
 
 `any`
 
-The parameters for the RPC method.
-
 ### context?
 
 `any`
 
-Optional context, like the raw request object from the underlying framework.
-
 ## Returns
 
 `Promise`\<`any`\> \| `any`
-
-The result of the RPC method.

@@ -8,7 +8,7 @@
 
 > `const` **ClientToolFuncSchema**: `object`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:263
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:121
 
 **`Internal`**
 
@@ -32,7 +32,7 @@ The schema definition for `ClientTools` properties.
 
 ###### value
 
-`"get"` | `"post"` | `"put"` | `"delete"` | `"patch"` | `"list"` | `"res"`
+`"get"` \| `"post"` \| `"put"` \| `"delete"` \| `"patch"` \| `"list"` \| `"res"`
 
 ###### dest
 

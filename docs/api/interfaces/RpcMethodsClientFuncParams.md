@@ -6,7 +6,7 @@
 
 # Interface: RpcMethodsClientFuncParams
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:8
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:209
 
 ## Extended by
 
@@ -14,12 +14,12 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:8
 
 ## Indexable
 
-\[`name`: `string`\]: `any`
+> \[`name`: `string`\]: `any`
 
 ## Properties
 
 ### act?
 
-> `optional` **act**: `string`
+> `optional` **act?**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:9
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:210

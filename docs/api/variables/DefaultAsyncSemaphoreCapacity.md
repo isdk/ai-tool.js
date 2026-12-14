@@ -8,7 +8,7 @@
 
 > `const` **DefaultAsyncSemaphoreCapacity**: `32` = `32`
 
-Defined in: @isdk/util/dist/index.d.ts:622
+Defined in: @isdk/util/dist/index.d.ts:928
 
-信号量内部等待队列的默认预分配容量。
-当选项中未指定容量时使用此值。
+Default pre-allocated capacity for the internal waiting queue of the semaphore.
+Used when no capacity is specified in the options.

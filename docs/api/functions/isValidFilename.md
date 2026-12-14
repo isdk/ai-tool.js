@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / isValidFilename
 
-# Function: isValidFilename()
+# ~~Function: isValidFilename()~~
 
 > **isValidFilename**(`filename`): `boolean` \| `""`
 
-Defined in: @isdk/util/dist/index.d.ts:401
+Defined in: @isdk/util/dist/index.d.ts:502
 
 Validates if a given string is a valid filename.
 

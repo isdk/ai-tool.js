@@ -6,10 +6,9 @@
 
 # Interface: IClientToolTransport
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:148
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:247
 
-Defines the public interface for a client-side transport,
-responsible for communicating with a ServerTransport.
+所有传输协议 (Client/Server) 统一的基础能力接口。
 
 ## Extends
 
@@ -17,58 +16,77 @@ responsible for communicating with a ServerTransport.
 
 ## Indexable
 
-\[`name`: `string`\]: `any`
+> \[`name`: `string`\]: `any`
 
 ## Properties
 
-### apiRoot
+### apiUrl
 
-> **apiRoot**: `string`
+> **apiUrl**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:127
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:210
 
-The root endpoint for the remote service.
-For HTTP, this is a URL. For IPC, it could be a channel name.
+调用的基准 API 地点（URI）
+必须能够支持处理如 scheme, hostname, port, 乃至 auth (user:pass)。
+对于扁平协议，不必支持 path 路由（具体通过 header 进行）。
 
 #### Inherited from
 
-[`IToolTransport`](IToolTransport.md).[`apiRoot`](IToolTransport.md#apiroot)
+[`IToolTransport`](IToolTransport.md).[`apiUrl`](IToolTransport.md#apiurl)
+
+***
+
+### manager?
+
+> `optional` **manager?**: `RpcClientTransportManager`
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:204
+
+所属管理器引用
+
+#### Inherited from
+
+[`IToolTransport`](IToolTransport.md).[`manager`](IToolTransport.md#manager)
 
 ***
 
 ### options?
 
-> `optional` **options**: `any`
+> `optional` **options?**: [`ToolTransportOptions`](ToolTransportOptions.md)
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:131
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:214
 
-Additional options for the transport start or fetch, passed by mount.
+具体协议额外的配置或选项扩展
 
 #### Inherited from
 
 [`IToolTransport`](IToolTransport.md).[`options`](IToolTransport.md#options)
 
-***
+## Methods
 
-### Tools
+### close()?
 
-> **Tools**: *typeof* [`ToolFunc`](../classes/ToolFunc.md)
+> `optional` **close**(): `void` \| `Promise`\<`void`\>
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:122
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:226
+
+物理层关闭句柄 (可选)
+
+#### Returns
+
+`void` \| `Promise`\<`void`\>
 
 #### Inherited from
 
-[`IToolTransport`](IToolTransport.md).[`Tools`](IToolTransport.md#tools)
+[`IToolTransport`](IToolTransport.md).[`close`](IToolTransport.md#close)
 
-## Methods
+***
 
 ### fetch()
 
 > **fetch**(`name`, `args?`, `act?`, `subName?`, `options?`, `toolTimeout?`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:166
-
-Fetches data from the server.
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:254
 
 #### Parameters
 
@@ -76,43 +94,29 @@ Fetches data from the server.
 
 `string`
 
-The name of the tool function to fetch.
-
 ##### args?
 
 `any`
-
-The object parameters to pass to the server.
 
 ##### act?
 
 `string`
 
-The action to perform on the server.
-
 ##### subName?
 
 `any`
-
-The name of the sub-resource to fetch.
 
 ##### options?
 
 `any`
 
-Additional options for the fetch call.
-
 ##### toolTimeout?
 
 `any`
 
-Optional timeout from tool metadata.
-
 #### Returns
 
 `any`
-
-A promise that resolves with the fetched data.
 
 ***
 
@@ -120,41 +124,33 @@ A promise that resolves with the fetched data.
 
 > **loadApis**(`options?`): `Promise`\<[`Funcs`](Funcs.md)\>
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:154
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:253
 
-Connects to the server's discovery endpoint to get the list of available tools.
+拉取服务端的工具清单（打的是发现端点——框架自有的一个内置 API）。
+服务端装了身份策略且要求它认证时，凭证从 `options.headers` 带（`ClientTools.loadFrom()`
+会把类级 `fetchOptions` 合进来）；被拒时抛带 `code` / `status` 的 RPC 错误。
 
 #### Parameters
 
 ##### options?
 
 `any`
-
-Additional options for the discovery call.
 
 #### Returns
 
 `Promise`\<[`Funcs`](Funcs.md)\>
 
-A promise that resolves to a map of tool function metadata.
-
 ***
 
-### mount()
+### start()?
 
-> **mount**(`clientTools`, `apiPrefix?`, `options?`): `any`
+> `optional` **start**(`options?`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:155
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:218
+
+启动服务 (仅服务端有效)
 
 #### Parameters
-
-##### clientTools
-
-*typeof* [`ClientTools`](../@isdk/namespaces/ClientTools/README.md)
-
-##### apiPrefix?
-
-`string`
 
 ##### options?
 
@@ -162,8 +158,32 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:155
 
 #### Returns
 
-`any`
+`Promise`\<`any`\>
 
-#### Overrides
+#### Inherited from
 
-[`IToolTransport`](IToolTransport.md).[`mount`](IToolTransport.md#mount)
+[`IToolTransport`](IToolTransport.md).[`start`](IToolTransport.md#start)
+
+***
+
+### stop()?
+
+> `optional` **stop**(`force?`): `Promise`\<`void`\>
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:222
+
+停止服务或回收资源
+
+#### Parameters
+
+##### force?
+
+`boolean`
+
+#### Returns
+
+`Promise`\<`void`\>
+
+#### Inherited from
+
+[`IToolTransport`](IToolTransport.md).[`stop`](IToolTransport.md#stop)

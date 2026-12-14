@@ -6,9 +6,9 @@
 
 # Abstract Class: ClientToolTransport
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:172
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:257
 
-A concrete client transport implementation that uses the browser/node `fetch` API.
+所有传输协议 (Client/Server) 统一的基础能力接口。
 
 ## Extends
 
@@ -27,15 +27,19 @@ A concrete client transport implementation that uses the browser/node `fetch` AP
 
 ### Constructor
 
-> **new ClientToolTransport**(`apiRoot`): `ClientToolTransport`
+> **new ClientToolTransport**(`apiUrl`, `options?`): `ClientToolTransport`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:175
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:260
 
 #### Parameters
 
-##### apiRoot
+##### apiUrl
 
 `string`
+
+##### options?
+
+[`ClientToolTransportOptions`](../interfaces/ClientToolTransportOptions.md)
 
 #### Returns
 
@@ -47,64 +51,105 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:175
 
 ## Properties
 
-### apiRoot
+### apiUrl
 
-> **apiRoot**: `string`
+> **apiUrl**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:173
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:258
 
-The root endpoint for the remote service.
-For HTTP, this is a URL. For IPC, it could be a channel name.
+调用的基准 API 地点（URI）
+必须能够支持处理如 scheme, hostname, port, 乃至 auth (user:pass)。
+对于扁平协议，不必支持 path 路由（具体通过 header 进行）。
 
 #### Implementation of
 
-[`IClientToolTransport`](../interfaces/IClientToolTransport.md).[`apiRoot`](../interfaces/IClientToolTransport.md#apiroot)
+[`IClientToolTransport`](../interfaces/IClientToolTransport.md).[`apiUrl`](../interfaces/IClientToolTransport.md#apiurl)
 
 #### Overrides
 
-[`ToolTransport`](ToolTransport.md).[`apiRoot`](ToolTransport.md#apiroot)
+[`ToolTransport`](ToolTransport.md).[`apiUrl`](ToolTransport.md#apiurl)
+
+***
+
+### manager
+
+> **manager**: `RpcClientTransportManager`
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:232
+
+所属管理器引用
+
+#### Implementation of
+
+[`IClientToolTransport`](../interfaces/IClientToolTransport.md).[`manager`](../interfaces/IClientToolTransport.md#manager)
+
+#### Inherited from
+
+[`ToolTransport`](ToolTransport.md).[`manager`](ToolTransport.md#manager)
 
 ***
 
 ### options?
 
-> `optional` **options**: `any`
+> `optional` **options?**: [`ClientToolTransportOptions`](../interfaces/ClientToolTransportOptions.md)
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:138
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:259
 
-Additional options for the transport start or fetch, passed by mount.
+具体协议额外的配置或选项扩展
 
 #### Implementation of
 
 [`IClientToolTransport`](../interfaces/IClientToolTransport.md).[`options`](../interfaces/IClientToolTransport.md#options)
 
-#### Inherited from
+#### Overrides
 
 [`ToolTransport`](ToolTransport.md).[`options`](ToolTransport.md#options)
 
-***
+## Accessors
 
-### Tools
+### apiRoot
 
-> **Tools**: *typeof* [`ClientTools`](../@isdk/namespaces/ClientTools/README.md)
+#### Get Signature
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:174
+> **get** **apiRoot**(): `string`
 
-#### Implementation of
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:262
 
-[`IClientToolTransport`](../interfaces/IClientToolTransport.md).[`Tools`](../interfaces/IClientToolTransport.md#tools)
+##### Deprecated
 
-#### Overrides
+use apiUrl instead
 
-[`ToolTransport`](ToolTransport.md).[`Tools`](ToolTransport.md#tools)
+##### Returns
+
+`string`
+
+#### Set Signature
+
+> **set** **apiRoot**(`val`): `void`
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:264
+
+##### Deprecated
+
+use apiUrl instead
+
+##### Parameters
+
+###### val
+
+`string`
+
+##### Returns
+
+`void`
 
 ## Methods
 
 ### \_fetch()
 
-> `abstract` **\_fetch**(`name`, `args?`, `act?`, `subName?`, `fetchOptions?`): `any`
+> `abstract` **\_fetch**(`name`, `args?`, `act?`, `id?`, `fetchOptions?`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:184
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:309
 
 #### Parameters
 
@@ -120,7 +165,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:184
 
 `string`
 
-##### subName?
+##### id?
 
 `any`
 
@@ -134,43 +179,11 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:184
 
 ***
 
-### \_mount()
-
-> **\_mount**(`clientTools`, `apiPrefix`, `options?`): `Promise`\<[`Funcs`](../interfaces/Funcs.md)\>
-
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:176
-
-#### Parameters
-
-##### clientTools
-
-*typeof* [`ClientTools`](../@isdk/namespaces/ClientTools/README.md)
-
-##### apiPrefix
-
-`string`
-
-##### options?
-
-`any`
-
-#### Returns
-
-`Promise`\<[`Funcs`](../interfaces/Funcs.md)\>
-
-#### Overrides
-
-[`ToolTransport`](ToolTransport.md).[`_mount`](ToolTransport.md#_mount)
-
-***
-
 ### fetch()
 
 > **fetch**(`name`, `args?`, `act?`, `subName?`, `fetchOptions?`, `toolTimeout?`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:183
-
-Fetches data from the server.
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:286
 
 #### Parameters
 
@@ -178,25 +191,17 @@ Fetches data from the server.
 
 `string`
 
-The name of the tool function to fetch.
-
 ##### args?
 
 `any`
-
-The object parameters to pass to the server.
 
 ##### act?
 
 `string`
 
-The action to perform on the server.
-
 ##### subName?
 
 `any`
-
-The name of the sub-resource to fetch.
 
 ##### fetchOptions?
 
@@ -206,13 +211,9 @@ The name of the sub-resource to fetch.
 
 `any`
 
-Optional timeout from tool metadata.
-
 #### Returns
 
 `Promise`\<`any`\>
-
-A promise that resolves with the fetched data.
 
 #### Implementation of
 
@@ -224,9 +225,13 @@ A promise that resolves with the fetched data.
 
 > **loadApis**(`options?`): `Promise`\<[`Funcs`](../interfaces/Funcs.md)\>
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:182
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:285
 
-Connects to the server's discovery endpoint to get the list of available tools.
+发现端点：调内置工具 `rpcApis`（与业务调用同一个寻址、同一条管道）。
+认证需求由服务端的身份策略定，凭证走 `fetchOptions.headers`。
+
+发不出保留 id 情（旧服务端把 `rpcApis` 当普通工具，报 404）就退到旧写法：
+空工具名 = GET 前缀根。两边都能拉到清单，不需要服务端两边都改。
 
 #### Parameters
 
@@ -234,13 +239,9 @@ Connects to the server's discovery endpoint to get the list of available tools.
 
 `any`
 
-Additional options for the discovery call.
-
 #### Returns
 
 `Promise`\<[`Funcs`](../interfaces/Funcs.md)\>
-
-A promise that resolves to a map of tool function metadata.
 
 #### Implementation of
 
@@ -248,49 +249,70 @@ A promise that resolves to a map of tool function metadata.
 
 ***
 
-### mount()
+### ~~mount()~~
 
-> **mount**(`Tools`, `apiRoot?`, `options?`): `any`
+> **mount**(`toolsClass`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:140
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:277
+
+Mounts the transport to a tools class, setting the default apiUrl for that class.
 
 #### Parameters
 
-##### Tools
+##### toolsClass
 
-*typeof* [`ToolFunc`](ToolFunc.md)
+`any`
 
-##### apiRoot?
+The tools class (e.g., ClientTools) to mount to.
+
+#### Returns
+
+`void`
+
+#### Deprecated
+
+它现在只做一件事：把本 transport 的 `apiUrl` 写到类上。直接写就行：
+  `RpcClientTransportManager.instance.register(transport)`（按地址登记通道），
+  `MyClientTools.apiUrl = transport.apiUrl`（地址在类上）。
+  只有地址时连 register 都不用：`MyClientTools.apiUrl = apiUrl` 后，
+  `getClient(apiUrl)` 会按 scheme 自建 transport。
+  废弃理由同 `ClientTools.setTransport`：往类上挂 transport 会让多个后端互相覆盖。
+
+***
+
+### pollTaskStatus()
+
+> **pollTaskStatus**(`taskId`, `parentFetchOptions?`): `Promise`\<`any`\>
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:308
+
+模块化复用的轮询探查接口
+
+#### Parameters
+
+##### taskId
 
 `string`
 
-##### options?
+##### parentFetchOptions?
 
 `any`
 
 #### Returns
 
-`any`
-
-#### Implementation of
-
-[`IClientToolTransport`](../interfaces/IClientToolTransport.md).[`mount`](../interfaces/IClientToolTransport.md#mount)
-
-#### Inherited from
-
-[`ToolTransport`](ToolTransport.md).[`mount`](ToolTransport.md#mount)
+`Promise`\<`any`\>
 
 ***
 
-### setApiRoot()
+### setApiUrl()
 
-> **setApiRoot**(`apiRoot`): `void`
+> **setApiUrl**(`apiUrl`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:139
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:234
 
 #### Parameters
 
-##### apiRoot
+##### apiUrl
 
 `string`
 
@@ -300,7 +322,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:139
 
 #### Inherited from
 
-[`ToolTransport`](ToolTransport.md).[`setApiRoot`](ToolTransport.md#setapiroot)
+[`ToolTransport`](ToolTransport.md).[`setApiUrl`](ToolTransport.md#setapiurl)
 
 ***
 
@@ -308,7 +330,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:139
 
 > `abstract` **toObject**(`res`, `args?`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:185
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:310
 
 #### Parameters
 

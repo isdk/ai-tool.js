@@ -8,7 +8,7 @@
 
 > **readFilenamesRecursiveSync**(`dir`, `options?`): `string`[]
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/load-file-from-paths.ts:137](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/load-file-from-paths.ts#L137)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/load-file-from-paths.ts:137](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/load-file-from-paths.ts#L137)
 
 Recursively reads all filenames in the given directory or directories.
 Optionally filters the results using a file matching callback.
@@ -17,9 +17,9 @@ Optionally filters the results using a file matching callback.
 
 ### dir
 
-A single directory path or an array of directory paths to start the search from.
+`string` \| `string`[]
 
-`string` | `string`[]
+A single directory path or an array of directory paths to start the search from.
 
 ### options?
 

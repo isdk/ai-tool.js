@@ -6,7 +6,7 @@
 
 # Interface: IPubSubClientTransport
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:80
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:230
 
 Defines the interface for a client-side PubSub transport.
 
@@ -15,11 +15,11 @@ stream (`PubSubClientStream`) to the server.
 
 ## Properties
 
-### connect()
+### connect
 
 > **connect**: (`url`, `params?`) => [`PubSubClientStream`](PubSubClientStream.md) \| `Promise`\<[`PubSubClientStream`](PubSubClientStream.md)\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:88
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:238
 
 Establishes a connection to a server endpoint.
 
@@ -46,11 +46,11 @@ A `PubSubClientStream` instance that represents the active connection.
 
 ***
 
-### disconnect()?
+### disconnect?
 
-> `optional` **disconnect**: (`stream`) => `void`
+> `optional` **disconnect?**: (`stream`) => `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:96
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:246
 
 Optional. Disconnects a given stream.
 While the `close` method exists on the stream itself, placing `disconnect`
@@ -71,15 +71,20 @@ The stream to disconnect.
 
 ***
 
-### setApiRoot()?
+### setApiRoot?
 
-> `optional` **setApiRoot**: (`apiRoot`) => `void`
+> `optional` **setApiRoot?**: (`apiRoot`) => `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:103
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:259
 
 Optional. Configures the transport with a base URL.
 If implemented, this allows the transport to resolve relative paths
 passed to the `connect` method.
+
+It applies to the connections made after it: a stream keeps the endpoint it was
+created with, so switching mid-life leaves live streams on the old one (on
+Electron that also means their own channels, listeners and close notice — each
+namespace is a separate session there).
 
 #### Parameters
 

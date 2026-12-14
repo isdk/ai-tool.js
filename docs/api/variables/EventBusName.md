@@ -8,4 +8,4 @@
 
 > `const` **EventBusName**: `"event-bus"` = `"event-bus"`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:11
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:8

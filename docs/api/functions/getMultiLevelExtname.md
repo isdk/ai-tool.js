@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / getMultiLevelExtname
 
-# Function: getMultiLevelExtname()
+# ~~Function: getMultiLevelExtname()~~
 
 > **getMultiLevelExtname**(`filename`, `level?`): `string`
 
-Defined in: @isdk/util/dist/index.d.ts:192
+Defined in: @isdk/util/dist/index.d.ts:284
 
 Retrieves multi-level file extension
 

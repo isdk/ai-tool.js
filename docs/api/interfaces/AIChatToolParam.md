@@ -6,7 +6,7 @@
 
 # Interface: AIChatToolParam
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:142](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L142)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:203](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L203)
 
 ## Extended by
 
@@ -14,7 +14,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:142](https://gith
 
 ## Indexable
 
-\[`key`: `string`\]: `any`
+> \[`key`: `string`\]: `any`
 
 ## Properties
 
@@ -22,4 +22,4 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:142](https://gith
 
 > **type**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:143](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L143)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:204](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L204)

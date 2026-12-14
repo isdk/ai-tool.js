@@ -46,8 +46,20 @@ The transport layer makes `ServerTools` accessible over a network and allows `Cl
   - It executes the tool and sends the result back in a response.
 
 - **The Client Transport (`IClientToolTransport`)**
-  - Its job is to connect to a server's `apiRoot`.
-  - It uses a `mount()` helper to fetch all available tool definitions from the server and automatically create local proxy `ClientTools` for them.
+  - Its job is to connect to a server's `apiUrl`.
+  - `loadApis()` fetches the available tool definitions, and `ClientTools.loadFrom()` turns them into local proxy tools.
+
+### Package Layout
+
+The classes are split into separate packages and re-exported by the `@isdk/ai-tool` umbrella, so you can import from either:
+
+| Package | Contents |
+| :--- | :--- |
+| `@isdk/tool-func` | `ToolFunc` and its metadata types |
+| `@isdk/tool-rpc` | `ServerTools`, `ClientTools`, `RpcMethods*`, `Res*`, plus the built-in `HttpServerToolTransport` / `HttpClientToolTransport` and the mailbox transports |
+| `@isdk/tool-event` | `EventServer`, `EventClient`, `backendEventable`, the SSE PubSub transports |
+| `@isdk/ai-tool-fastify` | `FastifyServerToolTransport` |
+| `@isdk/tool-electron` | `IpcServerToolTransport`, the Electron PubSub transports |
 
 ### End-to-End Transport Example
 
@@ -57,19 +69,23 @@ This example shows how to use the `Fastify` (server) and `HttpClient` (client) t
 
 ```typescript
 // server.ts
-import { ServerTools, FastifyServerToolTransport } from '@isdk/ai-tool';
+import { ServerTools } from '@isdk/ai-tool';
+import { FastifyServerToolTransport } from '@isdk/ai-tool-fastify';
 
 // (Your ServerTools.register call from above)
 
 // 1. Create a server transport instance.
 const serverTransport = new FastifyServerToolTransport();
 
-// 2. Mount the ServerTools class. The transport finds all registered tools
-//    and exposes them under the '/api' prefix.
-serverTransport.mount(ServerTools, '/api');
+// 2. Expose the tools under the '/api' prefix: one route publishes the tool
+//    list (discovery), the other executes the calls.
+//    Clients request '<apiUrl>/' with a trailing slash, so the discovery
+//    prefix must end with '/'.
+serverTransport.addDiscoveryHandler('/api/', () => ServerTools.toJSON());
+serverTransport.addRpcHandler('/api');
 
 // 3. Start the server.
-serverTransport.start({ port: 3000 });
+await serverTransport.start({ port: 3000 });
 ```
 
 **Client-Side Setup:**
@@ -79,17 +95,19 @@ serverTransport.start({ port: 3000 });
 import { ClientTools, HttpClientToolTransport } from '@isdk/ai-tool';
 
 async function main() {
-  const apiRoot = 'http://localhost:3000/api';
+  const apiUrl = 'http://localhost:3000/api';
 
   // 1. Create a client transport pointing to the server.
-  const clientTransport = new HttpClientToolTransport(apiRoot);
+  const clientTransport = new HttpClientToolTransport(apiUrl);
 
-  // 2. Mount ClientTools. This crucial step connects to the server,
-  //    fetches the definitions for all available ServerTools (like 'getUserProfile'),
-  //    and creates the local ClientTools proxies.
-  await clientTransport.mount(ClientTools);
+  // 2. Register the transport for this API root.
+  ClientTools.setTransport(clientTransport);
 
-  // 3. Get the proxy tool and run it as if it were local.
+  // 3. Fetch the definitions for all available ServerTools (like
+  //    'getUserProfile') and create the local ClientTools proxies.
+  await ClientTools.loadFrom();
+
+  // 4. Get the proxy tool and run it as if it were local.
   const getUserProfile = ClientTools.get('getUserProfile');
   const profile = await getUserProfile.run({ id: '123' });
 
@@ -97,6 +115,8 @@ async function main() {
 }
 main();
 ```
+
+> `transport.mount(ClientTools)` only copies `apiUrl` onto the class; it never contacts the server. Fetching the tool list is always a separate `loadFrom()` call.
 
 ## 3. Advanced Tool Types & Transport Interaction
 

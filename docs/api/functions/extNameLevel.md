@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / extNameLevel
 
-# Function: extNameLevel()
+# ~~Function: extNameLevel()~~
 
 > **extNameLevel**(`extName`): `number`
 
-Defined in: @isdk/util/dist/index.d.ts:450
+Defined in: @isdk/util/dist/index.d.ts:551
 
 Calculates the level of an extension name.
 

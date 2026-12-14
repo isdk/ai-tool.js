@@ -6,7 +6,7 @@
 
 # Enumeration: CmdArgTokenType
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:56](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L56)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:57](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L57)
 
 CmdArgToken types for lexical analysis.
 
@@ -16,7 +16,7 @@ CmdArgToken types for lexical analysis.
 
 > **ASSIGN**: `"ASSIGN"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:61](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L61)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:62](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L62)
 
 Assignment operator (default: '=' or ':')
 
@@ -26,7 +26,7 @@ Assignment operator (default: '=' or ':')
 
 > **COMMA**: `"COMMA"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:59](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L59)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:60](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L60)
 
 Argument delimiter (default: ',')
 
@@ -36,7 +36,7 @@ Argument delimiter (default: ',')
 
 > **EOF**: `"EOF"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:57](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L57)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:58](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L58)
 
 ***
 
@@ -44,7 +44,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:5
 
 > **IDENTIFIER**: `"IDENTIFIER"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:77](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L77)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:78](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L78)
 
 Valid JS identifier (excluding reserved words like true/false)
 
@@ -54,7 +54,7 @@ Valid JS identifier (excluding reserved words like true/false)
 
 > **L\_BRACE**: `"L_BRACE"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:71](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L71)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:72](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L72)
 
 Left curly brace '{'
 
@@ -64,7 +64,7 @@ Left curly brace '{'
 
 > **L\_BRACKET**: `"L_BRACKET"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:67](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L67)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:68](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L68)
 
 Left square bracket '['
 
@@ -74,7 +74,7 @@ Left square bracket '['
 
 > **L\_PAREN**: `"L_PAREN"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:63](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L63)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:64](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L64)
 
 Left parenthesis '('
 
@@ -84,7 +84,7 @@ Left parenthesis '('
 
 > **R\_BRACE**: `"R_BRACE"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:73](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L73)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:74](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L74)
 
 Right curly brace '}'
 
@@ -94,7 +94,7 @@ Right curly brace '}'
 
 > **R\_BRACKET**: `"R_BRACKET"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:69](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L69)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:70](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L70)
 
 Right square bracket ']'
 
@@ -104,7 +104,7 @@ Right square bracket ']'
 
 > **R\_PAREN**: `"R_PAREN"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:65](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L65)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:66](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L66)
 
 Right parenthesis ')'
 
@@ -114,7 +114,7 @@ Right parenthesis ')'
 
 > **RAW**: `"RAW"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:79](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L79)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:80](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L80)
 
 Raw text segment, used for expressions or unquoted strings
 
@@ -124,6 +124,6 @@ Raw text segment, used for expressions or unquoted strings
 
 > **STRING**: `"STRING"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:75](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L75)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:76](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L76)
 
 Quoted string "..." or '...' or `...`

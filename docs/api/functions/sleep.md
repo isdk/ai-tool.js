@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / sleep
 
-# Function: sleep()
+# ~~Function: sleep()~~
 
 > **sleep**(`ms`): `Promise`\<`void`\>
 
-Defined in: @isdk/util/dist/index.d.ts:603
+Defined in: @isdk/util/dist/index.d.ts:908
 
 Suspends execution for a specified number of milliseconds
 

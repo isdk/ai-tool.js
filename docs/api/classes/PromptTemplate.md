@@ -6,7 +6,7 @@
 
 # Class: PromptTemplate
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:51
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:192
 
 The `StringTemplate` class is a versatile template engine that supports dynamic template creation,
 formatting, and partial data processing. It extends the `BaseFactory` class and provides methods
@@ -52,7 +52,7 @@ console.log(result); // Output: "Formatted: Hello World"
 
 > **new PromptTemplate**(`template?`, `options?`): `StringTemplate`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:252
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:390
 
 Initializes a new instance of the `StringTemplate` class.
 
@@ -60,9 +60,9 @@ Initializes a new instance of the `StringTemplate` class.
 
 ##### template?
 
-Either a template string or an options object.
+`string` \| [`PromptTemplateOptions`](../interfaces/PromptTemplateOptions.md)
 
-`string` | [`PromptTemplateOptions`](../interfaces/PromptTemplateOptions.md)
+Either a template string or an options object.
 
 ##### options?
 
@@ -94,7 +94,7 @@ console.log(template instanceof TestStringTemplate); // Output: true
 
 > **compiledTemplate**: `any`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:55
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:196
 
 Declares the compiled template instance.
 
@@ -104,9 +104,19 @@ Declares the compiled template instance.
 
 > **data**: `Record`\<`string`, `any`\> \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:67
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:208
 
 Declares the data object used for template interpolation.
+
+***
+
+### expandValue
+
+> **expandValue**: `boolean` \| `undefined`
+
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:220
+
+Declares whether to expand the value as a template if it is a string and matches the template format.
 
 ***
 
@@ -114,7 +124,7 @@ Declares the data object used for template interpolation.
 
 > **inputVariables**: `string`[] \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:71
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:212
 
 Declares the list of input variables expected by the template.
 
@@ -124,9 +134,20 @@ Declares the list of input variables expected by the template.
 
 > **raw**: `boolean` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:75
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:216
 
 Declares whether to return the raw value if the template is a pure placeholder.
+
+***
+
+### tagFinalString
+
+> **tagFinalString**: `boolean` \| `undefined`
+
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:225
+
+Declares whether to tag the rendering result as a `StringTemplateFinalString`
+when it still contains template literals.
 
 ***
 
@@ -134,7 +155,7 @@ Declares whether to return the raw value if the template is a pure placeholder.
 
 > **template**: `string`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:59
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:200
 
 Declares the raw template string.
 
@@ -144,7 +165,7 @@ Declares the raw template string.
 
 > **templateFormat**: `string` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:63
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:204
 
 Declares the format of the template (e.g., 'default').
 
@@ -154,7 +175,7 @@ Declares the format of the template (e.g., 'default').
 
 > `abstract` `static` **\_aliases**: \[`string`\]
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:59
+Defined in: custom-factory.js/lib/index.d.ts:62
 
 **`Internal`**
 
@@ -171,7 +192,7 @@ the key is alias name, the value is the registered name
 
 > `static` **\_baseNameOnly**: `number`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:82
+Defined in: custom-factory.js/lib/index.d.ts:92
 
 **`Internal`**
 
@@ -212,7 +233,7 @@ _baseNameOnly
 
 > `abstract` `static` **\_children**: `object`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:49
+Defined in: custom-factory.js/lib/index.d.ts:52
 
 **`Internal`**
 
@@ -236,7 +257,7 @@ _children
 
 > `abstract` `static` **\_Factory**: *typeof* `BaseFactory`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:41
+Defined in: custom-factory.js/lib/index.d.ts:44
 
 **`Internal`**
 
@@ -250,6 +271,29 @@ _Factory
 
 `BaseFactory._Factory`
 
+***
+
+### \_isFactory
+
+> `static` **\_isFactory**: `boolean`
+
+Defined in: custom-factory.js/lib/index.d.ts:69
+
+**`Internal`**
+
+The default isFactory value
+
+#### Default
+
+```ts
+true
+@internal
+```
+
+#### Inherited from
+
+`BaseFactory._isFactory`
+
 ## Accessors
 
 ### aliases
@@ -258,7 +302,7 @@ _Factory
 
 > **get** `static` **aliases**(): `string`[]
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:200
+Defined in: custom-factory.js/lib/index.d.ts:210
 
 the aliases of itself
 
@@ -270,7 +314,7 @@ the aliases of itself
 
 > **set** `static` **aliases**(`value`): `void`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:196
+Defined in: custom-factory.js/lib/index.d.ts:206
 
 ##### Parameters
 
@@ -294,7 +338,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_module
 
 > **get** `static` **Factory**(): *typeof* `BaseFactory`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:63
+Defined in: custom-factory.js/lib/index.d.ts:73
 
 The Root Factory class
 
@@ -312,7 +356,7 @@ The Root Factory class
 
 > **\_format**(`data`): `string` \| `Promise`\<`string`\>
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:268
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:406
 
 Placeholder method for formatting the template. Must be implemented by subclasses.
 
@@ -336,7 +380,7 @@ A formatted string or a promise resolving to the formatted string.
 
 > **\_initialize**(`options?`): `void`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:257
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:395
 
 Placeholder method for initializing the template. Must be implemented by subclasses.
 
@@ -354,11 +398,41 @@ Configuration options for initialization.
 
 ***
 
+### \_wrapFinalString()
+
+> `protected` **\_wrapFinalString**(`result`): `any`
+
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:435
+
+Wraps a rendering result into a `StringTemplateFinalString` if it is a
+non-empty string that still contains template literals (of this template's
+format). Empty results and non-string results are returned as-is.
+
+This is the automatic counterpart of `StringTemplateFinalValue`: the user
+marks inputs that must never be expanded, the engine marks outputs that
+must never be expanded again.
+
+#### Parameters
+
+##### result
+
+`any`
+
+The rendering result to wrap.
+
+#### Returns
+
+`any`
+
+The wrapped result, or the result itself if no wrapping applies.
+
+***
+
 ### filterData()
 
 > **filterData**(`data`): `Record`\<`string`, `any`\>
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:237
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:375
 
 Filters the input data to include only the specified input variables.
 
@@ -392,7 +466,7 @@ console.log(filteredData); // Output: { name: "Alice" }
 
 > **format**(`data?`, `visited?`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:284
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:422
 
 Formats the template using the provided data, supporting asynchronous processing.
 
@@ -431,7 +505,7 @@ console.log(result); // Output: "Hello"
 
 > **getPurePlaceholderVariable**(): `string` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:200
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:347
 
 Returns the variable name if this template instance is a pure placeholder.
 
@@ -447,7 +521,7 @@ The variable name if the template is a pure placeholder, undefined otherwise.
 
 > **initialize**(`options?`): `void`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:262
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:400
 
 Initializes the template instance with the provided options.
 
@@ -473,7 +547,7 @@ Configuration options for initialization.
 
 > **isPurePlaceholder**(): `boolean`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:222
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:360
 
 Checks if this template instance is a pure placeholder.
 
@@ -489,7 +563,7 @@ True if the template is a pure placeholder, false otherwise.
 
 > **partial**(`data`): `StringTemplate`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:312
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:463
 
 Creates a new `StringTemplate` instance with partially filled data.
 This is useful for pre-filling some variables while leaving others to be filled later.
@@ -536,7 +610,7 @@ console.log(dateResult.date instanceof Date); // Output: true
 
 > **renderRawValue**(`value`, `data`, `visited?`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:214
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:355
 
 Renders the raw value recursively, resolving any nested templates.
 
@@ -572,7 +646,7 @@ A promise that resolves to the rendered raw value.
 
 > **toJSON**(`options?`): [`PromptTemplateOptions`](../interfaces/PromptTemplateOptions.md)
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:329
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:480
 
 Serializes the `StringTemplate` instance into a JSON-compatible object.
 
@@ -608,7 +682,7 @@ console.log(serialized);
 
 > `static` **\_findRootFactory**(`aClass`): *typeof* `BaseFactory` \| `undefined`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:99
+Defined in: custom-factory.js/lib/index.d.ts:109
 
 **`Internal`**
 
@@ -636,7 +710,7 @@ the abstract root factory class
 
 > `static` **\_get**(`name`): `any`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:234
+Defined in: custom-factory.js/lib/index.d.ts:244
 
 #### Parameters
 
@@ -658,7 +732,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_module
 
 > `static` **\_register**(`aClass`, `aOptions?`): `boolean`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:145
+Defined in: custom-factory.js/lib/index.d.ts:155
 
 **`Internal`**
 
@@ -694,7 +768,7 @@ return true if successful.
 
 > `static` **cleanAliases**(`aName`): `void`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:162
+Defined in: custom-factory.js/lib/index.d.ts:172
 
 remove all aliases of the registered item or itself
 
@@ -702,9 +776,9 @@ remove all aliases of the registered item or itself
 
 ##### aName
 
-the registered item or name
+`string` \| *typeof* `BaseFactory` \| `undefined`
 
-`string` | *typeof* `BaseFactory` | `undefined`
+the registered item or name
 
 #### Returns
 
@@ -720,7 +794,7 @@ the registered item or name
 
 > `static` **createObject**(`aName`, `aOptions`): `BaseFactory` \| `undefined`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:241
+Defined in: custom-factory.js/lib/index.d.ts:251
 
 Create a new object instance of Factory
 
@@ -728,7 +802,7 @@ Create a new object instance of Factory
 
 ##### aName
 
-`string` | `BaseFactory`
+`string` \| `BaseFactory`
 
 ##### aOptions
 
@@ -748,7 +822,7 @@ Create a new object instance of Factory
 
 > `abstract` `static` **findRootFactory**(): *typeof* `BaseFactory` \| `undefined`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:92
+Defined in: custom-factory.js/lib/index.d.ts:102
 
 **`Internal`**
 
@@ -771,9 +845,9 @@ the root factory class
 
 ### forEach()
 
-> `static` **forEach**(`cb`): `any`
+> `static` **forEach**(`cb`): `this`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:227
+Defined in: custom-factory.js/lib/index.d.ts:237
 
 executes a provided callback function once for each registered element.
 
@@ -787,7 +861,7 @@ the forEach callback function
 
 #### Returns
 
-`any`
+`this`
 
 #### Inherited from
 
@@ -799,7 +873,7 @@ the forEach callback function
 
 > `static` **format**(`options`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:107
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:257
 
 Formats a template using the provided options.
 
@@ -834,7 +908,7 @@ console.log(result); // Output: "Hello"
 
 > `static` **formatIf**(`options`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:123
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:273
 
 Formats a template if the provided options represent a valid template.
 
@@ -869,7 +943,7 @@ console.log(result); // Output: "Valid Template"
 
 > `abstract` `static` **formatName**(`aName`): `string`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:116
+Defined in: custom-factory.js/lib/index.d.ts:126
 
 **`Internal`**
 
@@ -897,7 +971,7 @@ defaults to returning the name unchanged. By overloading this method, case-insen
 
 > `static` **formatNameFromClass**(`aClass`, `aBaseNameOnly?`): `string`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:130
+Defined in: custom-factory.js/lib/index.d.ts:140
 
 **`Internal`**
 
@@ -929,7 +1003,7 @@ the name to register
 
 > `static` **from**(`template?`, `options?`): `StringTemplate`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:91
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:241
 
 Creates a new instance of the `StringTemplate` class.
 
@@ -937,9 +1011,9 @@ Creates a new instance of the `StringTemplate` class.
 
 ##### template?
 
-Either a template string or an options object.
+`string` \| [`PromptTemplateOptions`](../interfaces/PromptTemplateOptions.md)
 
-`string` | [`PromptTemplateOptions`](../interfaces/PromptTemplateOptions.md)
+Either a template string or an options object.
 
 ##### options?
 
@@ -969,7 +1043,7 @@ console.log(template instanceof TestStringTemplate); // Output: true
 
 > `static` **get**(`name`): *typeof* `BaseFactory` \| `undefined`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:233
+Defined in: custom-factory.js/lib/index.d.ts:243
 
 Get the registered class via name
 
@@ -995,7 +1069,7 @@ return the registered class if found the name
 
 > `static` **getAliases**(`aClass`): `string`[]
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:195
+Defined in: custom-factory.js/lib/index.d.ts:205
 
 get the aliases of the aClass
 
@@ -1003,9 +1077,9 @@ get the aliases of the aClass
 
 ##### aClass
 
-the class or name to get aliases, means itself if no aClass specified
+`string` \| *typeof* `BaseFactory` \| `undefined`
 
-`string` | *typeof* `BaseFactory` | `undefined`
+the class or name to get aliases, means itself if no aClass specified
 
 #### Returns
 
@@ -1023,7 +1097,7 @@ aliases
 
 > `static` **getDisplayName**(`aClass`): `string` \| `undefined`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:206
+Defined in: custom-factory.js/lib/index.d.ts:216
 
 Get the display name from aClass
 
@@ -1031,9 +1105,9 @@ Get the display name from aClass
 
 ##### aClass
 
-the class, name or itself, means itself if no aClass
+`string` \| `Function` \| `undefined`
 
-`string` | `Function` | `undefined`
+the class, name or itself, means itself if no aClass
 
 #### Returns
 
@@ -1049,7 +1123,7 @@ the class, name or itself, means itself if no aClass
 
 > `static` **getNameFrom**(`aClass`): `string`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:122
+Defined in: custom-factory.js/lib/index.d.ts:132
 
 Get the unique(registered) name in the factory
 
@@ -1057,7 +1131,7 @@ Get the unique(registered) name in the factory
 
 ##### aClass
 
-`string` | `Function`
+`string` \| `Function`
 
 #### Returns
 
@@ -1075,7 +1149,7 @@ the unique name in the factory
 
 > `static` **getPurePlaceholderVariable**(`templateOpt`): `string` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:176
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:326
 
 Returns the variable name if the template is a pure placeholder.
 
@@ -1083,9 +1157,9 @@ Returns the variable name if the template is a pure placeholder.
 
 ##### templateOpt
 
-The template options or template string to check.
+`string` \| [`PromptTemplateOptions`](../interfaces/PromptTemplateOptions.md)
 
-`string` | [`PromptTemplateOptions`](../interfaces/PromptTemplateOptions.md)
+The template options or template string to check.
 
 #### Returns
 
@@ -1107,7 +1181,7 @@ StringTemplate.getPurePlaceholderVariable("Hello {{text}}"); // undefined
 
 > `static` **getRealName**(`name`): `any`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:100
+Defined in: custom-factory.js/lib/index.d.ts:110
 
 #### Parameters
 
@@ -1129,7 +1203,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_module
 
 > `static` **getRealNameFromAlias**(`alias`): `string` \| `undefined`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:106
+Defined in: custom-factory.js/lib/index.d.ts:116
 
 get the unique name in the factory from an alias name
 
@@ -1157,7 +1231,7 @@ the unique name in the factory
 
 > `static` **isPurePlaceholder**(`templateOpt`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:192
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:342
 
 Checks if the template string is a pure placeholder (optionally surrounded by whitespace).
 A pure placeholder means the template contains only one template segment and no other text.
@@ -1166,9 +1240,9 @@ A pure placeholder means the template contains only one template segment and no 
 
 ##### templateOpt
 
-The template options or template string to check.
+`string` \| [`PromptTemplateOptions`](../interfaces/PromptTemplateOptions.md)
 
-`string` | [`PromptTemplateOptions`](../interfaces/PromptTemplateOptions.md)
+The template options or template string to check.
 
 #### Returns
 
@@ -1189,9 +1263,9 @@ StringTemplate.isPurePlaceholder("{{text1}}{{text2}}"); // false
 
 ### isTemplate()
 
-> `static` **isTemplate**(`templateOpt`): `any`
+> `static` **isTemplate**(`templateOpt`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:138
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:288
 
 Determines whether the given options represent a valid template.
 
@@ -1205,7 +1279,7 @@ The options object to evaluate.
 
 #### Returns
 
-`any`
+`boolean`
 
 A boolean indicating whether the options represent a valid template.
 
@@ -1225,7 +1299,7 @@ console.log(isValid); // Output: true
 
 > `static` **matchTemplateSegment**(`templateOpt`, `index?`): `RegExpExecArray` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:162
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:312
 
 Matches and extracts a single template segment from the provided template options.
 This method is designed to identify individual segments of a template string.
@@ -1234,9 +1308,15 @@ This method is designed to identify individual segments of a template string.
 
 ##### templateOpt
 
-[`PromptTemplateOptions`](../interfaces/PromptTemplateOptions.md)
+`string` \| [`PromptTemplateOptions`](../interfaces/PromptTemplateOptions.md)
 
 The template options containing the template string and related configurations.
+
+`string`
+
+***
+
+[`PromptTemplateOptions`](../interfaces/PromptTemplateOptions.md)
 
 ##### index?
 
@@ -1269,7 +1349,7 @@ while (match) {
 
 > `static` **register**(...`args`): `boolean`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:137
+Defined in: custom-factory.js/lib/index.d.ts:147
 
 register the aClass to the factory
 
@@ -1295,7 +1375,7 @@ return true if successful.
 
 > `static` **registeredClass**(`aName`): `false` \| *typeof* `BaseFactory`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:151
+Defined in: custom-factory.js/lib/index.d.ts:161
 
 Check the name, alias or itself whether registered.
 
@@ -1303,9 +1383,9 @@ Check the name, alias or itself whether registered.
 
 ##### aName
 
-the class name
+`string` \| `undefined`
 
-`string` | `undefined`
+the class name
 
 #### Returns
 
@@ -1323,7 +1403,7 @@ the registered class if registered, otherwise returns false
 
 > `static` **removeAlias**(...`aliases`): `void`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:167
+Defined in: custom-factory.js/lib/index.d.ts:177
 
 remove specified aliases
 
@@ -1349,7 +1429,7 @@ the aliases to remove
 
 > `static` **setAlias**(`aClass`, `alias`): `void`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:189
+Defined in: custom-factory.js/lib/index.d.ts:199
 
 set alias to a class
 
@@ -1357,9 +1437,9 @@ set alias to a class
 
 ##### aClass
 
-the class to set alias
+`string` \| *typeof* `BaseFactory` \| `undefined`
 
-`string` | *typeof* `BaseFactory` | `undefined`
+the class to set alias
 
 ##### alias
 
@@ -1379,7 +1459,7 @@ the class to set alias
 
 > `static` **setAliases**(`aClass`, ...`aAliases`): `void`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:183
+Defined in: custom-factory.js/lib/index.d.ts:193
 
 set aliases to a class
 
@@ -1387,9 +1467,9 @@ set aliases to a class
 
 ##### aClass
 
-the class to set aliases
+`string` \| *typeof* `BaseFactory` \| `undefined`
 
-`string` | *typeof* `BaseFactory` | `undefined`
+the class to set aliases
 
 ##### aAliases
 
@@ -1421,7 +1501,7 @@ import { BaseFactory } from 'custom-factory'
 
 > `static` **setDisplayName**(`aClass`, `aDisplayName`): `void`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:212
+Defined in: custom-factory.js/lib/index.d.ts:222
 
 Set the display name to the aClass
 
@@ -1429,15 +1509,15 @@ Set the display name to the aClass
 
 ##### aClass
 
-the class, name or itself, means itself if no aClass
+`string` \| `Function` \| `undefined`
 
-`string` | `Function` | `undefined`
+the class, name or itself, means itself if no aClass
 
 ##### aDisplayName
 
-the display name to set
+`string` \| \{ `displayName`: `string`; \}
 
-`string` | \{ `displayName`: `string`; \}
+the display name to set
 
 #### Returns
 
@@ -1453,7 +1533,7 @@ the display name to set
 
 > `static` **unregister**(`aName`): `boolean`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-factory@2.3.0/node\_modules/custom-factory/lib/base-factory.d.ts:157
+Defined in: custom-factory.js/lib/index.d.ts:167
 
 unregister this class in the factory
 
@@ -1461,9 +1541,9 @@ unregister this class in the factory
 
 ##### aName
 
-the registered name or class, no name means unregister itself.
+`string` \| `Function` \| `undefined`
 
-`string` | `Function` | `undefined`
+the registered name or class, no name means unregister itself.
 
 #### Returns
 

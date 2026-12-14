@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / extractCodeBlock
 
-# Function: extractCodeBlock()
+# ~~Function: extractCodeBlock()~~
 
 > **extractCodeBlock**(`text`, `langOrOptions?`): `string` \| `CodeString` \| (`string` \| `CodeString`)[]
 
-Defined in: @isdk/util/dist/index.d.ts:1278
+Defined in: @isdk/util/dist/index.d.ts:1655
 
 Extracts fenced code block(s) from the input `text`, with support for nested path selectors.
 
@@ -26,9 +26,9 @@ The input string containing Markdown.
 
 ### langOrOptions?
 
-Either a language/selector string or a full ExtractCodeBlockOptions object.
+`string` \| `string`[] \| `ExtractCodeBlockOptions`
 
-`string` | `ExtractCodeBlockOptions`
+Either a language/selector string or a full ExtractCodeBlockOptions object.
 
 ## Returns
 

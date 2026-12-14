@@ -6,7 +6,9 @@
 
 # Abstract Class: ToolTransport
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:135
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:229
+
+所有传输协议 (Client/Server) 统一的基础能力接口。
 
 ## Extended by
 
@@ -21,7 +23,15 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:135
 
 ### Constructor
 
-> **new ToolTransport**(): `ToolTransport`
+> **new ToolTransport**(`options?`): `ToolTransport`
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:233
+
+#### Parameters
+
+##### options?
+
+[`ToolTransportOptions`](../interfaces/ToolTransportOptions.md)
 
 #### Returns
 
@@ -29,112 +39,59 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:135
 
 ## Properties
 
-### apiRoot
+### apiUrl
 
-> **apiRoot**: `string`
+> **apiUrl**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:136
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:230
 
-The root endpoint for the remote service.
-For HTTP, this is a URL. For IPC, it could be a channel name.
+调用的基准 API 地点（URI）
+必须能够支持处理如 scheme, hostname, port, 乃至 auth (user:pass)。
+对于扁平协议，不必支持 path 路由（具体通过 header 进行）。
 
 #### Implementation of
 
-[`IToolTransport`](../interfaces/IToolTransport.md).[`apiRoot`](../interfaces/IToolTransport.md#apiroot)
+[`IToolTransport`](../interfaces/IToolTransport.md).[`apiUrl`](../interfaces/IToolTransport.md#apiurl)
+
+***
+
+### manager
+
+> **manager**: `RpcClientTransportManager`
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:232
+
+所属管理器引用
+
+#### Implementation of
+
+[`IToolTransport`](../interfaces/IToolTransport.md).[`manager`](../interfaces/IToolTransport.md#manager)
 
 ***
 
 ### options?
 
-> `optional` **options**: `any`
+> `optional` **options?**: [`ToolTransportOptions`](../interfaces/ToolTransportOptions.md)
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:138
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:231
 
-Additional options for the transport start or fetch, passed by mount.
+具体协议额外的配置或选项扩展
 
 #### Implementation of
 
 [`IToolTransport`](../interfaces/IToolTransport.md).[`options`](../interfaces/IToolTransport.md#options)
 
-***
-
-### Tools
-
-> **Tools**: *typeof* [`ToolFunc`](ToolFunc.md)
-
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:137
-
-#### Implementation of
-
-[`IToolTransport`](../interfaces/IToolTransport.md).[`Tools`](../interfaces/IToolTransport.md#tools)
-
 ## Methods
 
-### \_mount()
+### setApiUrl()
 
-> `abstract` **\_mount**(`Tools`, `apiRoot`, `options?`): `any`
+> **setApiUrl**(`apiUrl`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:141
-
-#### Parameters
-
-##### Tools
-
-*typeof* [`ToolFunc`](ToolFunc.md)
-
-##### apiRoot
-
-`string`
-
-##### options?
-
-`any`
-
-#### Returns
-
-`any`
-
-***
-
-### mount()
-
-> **mount**(`Tools`, `apiRoot?`, `options?`): `any`
-
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:140
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:234
 
 #### Parameters
 
-##### Tools
-
-*typeof* [`ToolFunc`](ToolFunc.md)
-
-##### apiRoot?
-
-`string`
-
-##### options?
-
-`any`
-
-#### Returns
-
-`any`
-
-#### Implementation of
-
-[`IToolTransport`](../interfaces/IToolTransport.md).[`mount`](../interfaces/IToolTransport.md#mount)
-
-***
-
-### setApiRoot()
-
-> **setApiRoot**(`apiRoot`): `void`
-
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:139
-
-#### Parameters
-
-##### apiRoot
+##### apiUrl
 
 `string`
 

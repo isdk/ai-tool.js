@@ -8,7 +8,7 @@
 
 > **SSEClient** = `object`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:37
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:16
 
 Represents a client connected to the SSE channel.
 
@@ -18,7 +18,7 @@ Represents a client connected to the SSE channel.
 
 > **clientId**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:47
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:26
 
 A unique identifier for the client.
 
@@ -26,9 +26,9 @@ A unique identifier for the client.
 
 ### events?
 
-> `optional` **events**: `Events`
+> `optional` **events?**: `Events`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:43
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:22
 
 An array of event names or patterns that the client is subscribed to.
 
@@ -38,7 +38,7 @@ An array of event names or patterns that the client is subscribed to.
 
 > **req**: `IncomingMessage`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:39
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:18
 
 The incoming HTTP request from the client.
 
@@ -48,6 +48,6 @@ The incoming HTTP request from the client.
 
 > **res**: `ServerResponse`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:41
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:20
 
 The server response object used to send events to the client.

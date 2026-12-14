@@ -6,7 +6,7 @@
 
 # Interface: UnregisterOptions
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:387
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:618
 
 Options for unregistering a tool function.
 
@@ -14,15 +14,15 @@ Options for unregistering a tool function.
 
 ### decrement?
 
-> `optional` **decrement**: `"once"` \| `"all"`
+> `optional` **decrement?**: `"all"` \| `"once"`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:400
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:635
 
 How to handle the reference count.
 - 'once' (default): Decrement the count by one.
 - 'all': Completely remove the reference count entry.
 
-#### Default
+#### Default Value
 
 ```ts
 force ? 'all' : 'once'
@@ -32,9 +32,9 @@ force ? 'all' : 'once'
 
 ### force?
 
-> `optional` **force**: `boolean`
+> `optional` **force?**: `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:392
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:625
 
 If true, force physical removal from the registry even if references exist.
 Also defaults the `decrement` option to `'all'` if not specified.
@@ -43,9 +43,9 @@ Also defaults the `decrement` option to `'all'` if not specified.
 
 ### scope?
 
-> `optional` **scope**: `"all"` \| `"local"` \| `"inherited"`
+> `optional` **scope?**: `"all"` \| `"local"` \| `"inherited"`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:410
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:647
 
 The scope of unregistration in a hierarchical registry:
 - 'local' (default): Only remove if the item is "owned" by the current scope.

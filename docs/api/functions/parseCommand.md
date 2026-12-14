@@ -8,7 +8,7 @@
 
 > **parseCommand**(`commandStr`, `scope?`, `options?`): `Promise`\<[`CmdArgParsedCommand`](../interfaces/CmdArgParsedCommand.md) \| `undefined`\>
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/api.ts:267](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/api.ts#L267)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/api.ts:268](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/api.ts#L268)
 
 Parses a full command string including the command name and its parenthesized arguments.
 
@@ -42,5 +42,6 @@ An object containing the command name, parsed args, and optional flags.
 
 ```ts
 await parseCommand("sum(1, 2)") // returns {command: "sum", args: [1, 2]}
-await parseCommand("search(query='abc', !caseSensitive)") // returns {command: "search", args: {query: 'abc'}, flags: {caseSensitive: true}}
+// flagPrefix must be set; without it `!caseSensitive` stays a positional argument
+await parseCommand("search(query='abc', !caseSensitive)", {}, { flagPrefix: '!' }) // returns {command: "search", args: {query: 'abc'}, flags: {caseSensitive: true}}
 ```

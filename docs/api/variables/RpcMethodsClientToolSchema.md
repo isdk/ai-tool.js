@@ -8,7 +8,7 @@
 
 > `const` **RpcMethodsClientToolSchema**: `object`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:18
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:219
 
 ## Type Declaration
 

@@ -6,7 +6,7 @@
 
 # Interface: TextifyOptions
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:53](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/textify.ts#L53)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:68](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/textify.ts#L68)
 
 文本化配置选项
 
@@ -34,9 +34,9 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:53](https://gi
 
 ### arrayPrefix?
 
-> `optional` **arrayPrefix**: `string`
+> `optional` **arrayPrefix?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:57](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/textify.ts#L57)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:72](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/textify.ts#L72)
 
 数组项前缀 (默认：'-')
 
@@ -44,9 +44,9 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:57](https://gi
 
 ### ensureNewLineForMultiline?
 
-> `optional` **ensureNewLineForMultiline**: `boolean`
+> `optional` **ensureNewLineForMultiline?**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:66](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/textify.ts#L66)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:81](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/textify.ts#L81)
 
 是否确保多行字符串强制换行
 (默认：false)
@@ -55,9 +55,9 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:66](https://gi
 
 ### indent?
 
-> `optional` **indent**: `string` \| `number`
+> `optional` **indent?**: `string` \| `number`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:55](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/textify.ts#L55)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:70](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/textify.ts#L70)
 
 缩进单位，可以是空格数或具体的字符串 (默认：2 个空格)
 
@@ -65,9 +65,9 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:55](https://gi
 
 ### inlineStyle?
 
-> `optional` **inlineStyle**: [`TextifyInlineStyleMode`](../type-aliases/TextifyInlineStyleMode.md) \| [`TextifyInlineOptions`](TextifyInlineOptions.md)
+> `optional` **inlineStyle?**: [`TextifyInlineStyleMode`](../type-aliases/TextifyInlineStyleMode.md) \| [`TextifyInlineOptions`](TextifyInlineOptions.md)
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:73](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/textify.ts#L73)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:88](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/textify.ts#L88)
 
 行内化配置
 - 'auto': 基于阈值自动切换 (默认)
@@ -78,19 +78,33 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:73](https://gi
 
 ### maxDepth?
 
-> `optional` **maxDepth**: `number`
+> `optional` **maxDepth?**: `number`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:61](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/textify.ts#L61)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:76](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/textify.ts#L76)
 
 最大递归深度，防止过深 (默认：10)
 
 ***
 
+### nestedArrayStyle?
+
+> `optional` **nestedArrayStyle?**: [`TextifyNestedArrayStyle`](../type-aliases/TextifyNestedArrayStyle.md)
+
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:103](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/textify.ts#L103)
+
+嵌套数组 (数组的数组) 的书写形状
+- 'stair' (默认，保持既有行为): 阶梯式，内层数组另起一行
+  `[[1,2]]` -> `-\n  - 1\n  - 2`
+- 'inline': 内层数组的首个元素紧跟父级前缀 (NObj core 的形状)
+  `[[1,2]]` -> `- - 1\n  - 2`
+
+***
+
 ### objectPrefix?
 
-> `optional` **objectPrefix**: `string`
+> `optional` **objectPrefix?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:59](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/textify.ts#L59)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:74](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/textify.ts#L74)
 
 对象键值对前缀 (默认：'*')
 
@@ -98,9 +112,9 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:59](https://gi
 
 ### stringQuoting?
 
-> `optional` **stringQuoting**: [`TextifyStringQuoting`](../type-aliases/TextifyStringQuoting.md)
+> `optional` **stringQuoting?**: [`TextifyStringQuoting`](../type-aliases/TextifyStringQuoting.md)
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:80](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/textify.ts#L80)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:95](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/textify.ts#L95)
 
 字符串引用策略 (是否加双引号)
 - 'auto': 遇到特殊字符 (:, #, [, ], {, }, *, -, ")、首尾空格、保留字或数字外观时自动加引号 (默认)

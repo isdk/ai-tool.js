@@ -6,7 +6,7 @@
 
 # Interface: TaskPromise\<T\>
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1025
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1498
 
 ## Extends
 
@@ -34,9 +34,9 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/typescript@5.7.3/node\_modules/ty
 
 ### task?
 
-> `optional` **task**: [`TaskAbortController`](../classes/TaskAbortController.md)
+> `optional` **task?**: [`TaskAbortController`](../classes/TaskAbortController.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1026
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1499
 
 ## Methods
 
@@ -58,9 +58,9 @@ Attaches a callback for only the rejection of the Promise.
 
 ##### onrejected?
 
-The callback to execute when the Promise is rejected.
+((`reason`) => `TResult` \| `PromiseLike`\<`TResult`\>) \| `null`
 
-(`reason`) => `TResult` \| `PromiseLike`\<`TResult`\> | `null`
+The callback to execute when the Promise is rejected.
 
 #### Returns
 
@@ -87,9 +87,9 @@ resolved value cannot be modified from the callback.
 
 ##### onfinally?
 
-The callback to execute when the Promise is settled (fulfilled or rejected).
+(() => `void`) \| `null`
 
-() => `void` | `null`
+The callback to execute when the Promise is settled (fulfilled or rejected).
 
 #### Returns
 
@@ -125,15 +125,15 @@ Attaches callbacks for the resolution and/or rejection of the Promise.
 
 ##### onfulfilled?
 
-The callback to execute when the Promise is resolved.
+((`value`) => `TResult1` \| `PromiseLike`\<`TResult1`\>) \| `null`
 
-(`value`) => `TResult1` \| `PromiseLike`\<`TResult1`\> | `null`
+The callback to execute when the Promise is resolved.
 
 ##### onrejected?
 
-The callback to execute when the Promise is rejected.
+((`reason`) => `TResult2` \| `PromiseLike`\<`TResult2`\>) \| `null`
 
-(`reason`) => `TResult2` \| `PromiseLike`\<`TResult2`\> | `null`
+The callback to execute when the Promise is rejected.
 
 #### Returns
 

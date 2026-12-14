@@ -8,6 +8,6 @@
 
 > **ActionName** = *typeof* [`ActionNames`](../variables/ActionNames.md)\[`number`\]
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:14
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:10
 
 Represents a valid action name for a remote tool, derived from the `ActionNames` tuple.

@@ -6,39 +6,39 @@
 
 # Interface: EventClientFuncParams
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:154
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:94
 
 ## Properties
 
 ### act?
 
-> `optional` **act**: `"sub"` \| `"pub"` \| `"unsub"` \| `"init"`
+> `optional` **act?**: `"sub"` \| `"pub"` \| `"unsub"` \| `"init"`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:157
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:97
 
 ***
 
 ### data?
 
-> `optional` **data**: `any`
+> `optional` **data?**: `any`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:156
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:96
 
 ***
 
 ### event?
 
-> `optional` **event**: `string` \| `string`[]
+> `optional` **event?**: `string` \| `string`[]
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:155
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:95
 
 ***
 
-### listener()?
+### listener?
 
-> `optional` **listener**: (...`args`) => `void`
+> `optional` **listener?**: (...`args`) => `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:158
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:98
 
 #### Parameters
 

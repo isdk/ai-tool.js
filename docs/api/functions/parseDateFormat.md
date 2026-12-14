@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / parseDateFormat
 
-# Function: parseDateFormat()
+# ~~Function: parseDateFormat()~~
 
 > **parseDateFormat**\<`DateType`, `ResultDate`\>(`dateStr`, `formatStr`, `referenceDate`, `options?`): `ResultDate`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/date-fns@4.1.0/node\_modules/date-fns/parse.d.ts:319
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/date-fns@4.4.0/node\_modules/date-fns/parse.d.ts:319
 
 ## Type Parameters
 

@@ -8,7 +8,7 @@
 
 > `const` **ToolFuncSchema**: `object`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:936
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1390
 
 **`Internal`**
 
@@ -69,7 +69,7 @@ This controls how properties are assigned and exported.
 
 ###### value
 
-`string` | `Function`
+`string` \| `Function`
 
 ###### dest
 
@@ -122,6 +122,111 @@ This controls how properties are assigned and exported.
 #### result.type
 
 > **type**: `string`
+
+### scope
+
+> **scope**: `object`
+
+Declared *before* `func` on purpose: `assign()` walks the schema in declaration order and the
+`func` hook compiles a function-expression string against `dest.scope`, so the scope must
+reach the instance first. Kept out of the exported data (`exported: false`) like `depends`:
+it holds runtime references, not serializable metadata.
+
+It is an accessor so that writing `tool.scope = ...` rebinds the func the way passing a new
+scope to the constructor does, instead of leaving the func on the old bindings.
+
+#### scope.exported
+
+> **exported**: `boolean`
+
+#### scope.type
+
+> **type**: `string`
+
+#### scope.get()
+
+> **get**(`this`): `any`
+
+##### Parameters
+
+###### this
+
+`any`
+
+##### Returns
+
+`any`
+
+#### scope.set()
+
+> **set**(`this`, `value`): `void`
+
+##### Parameters
+
+###### this
+
+`any`
+
+###### value
+
+`any`
+
+##### Returns
+
+`void`
+
+### scopeBind
+
+> **scopeBind**: `object`
+
+Declared *before* `scope` and `func`: `assign()` walks the schema in declaration order, and both
+the func hook and the `scope` setter compile against the mode in force. Exported, unlike
+`scope`, because it says how the exported func string has to be compiled wherever it runs; left
+out of the record while it is still the default (`skipDefault`).
+
+#### scopeBind.exported
+
+> **exported**: `boolean`
+
+#### scopeBind.type
+
+> **type**: `string`
+
+#### scopeBind.value
+
+> **value**: `"snapshot"`
+
+#### scopeBind.get()
+
+> **get**(`this`): `any`
+
+##### Parameters
+
+###### this
+
+`any`
+
+##### Returns
+
+`any`
+
+#### scopeBind.set()
+
+> **set**(`this`, `value`): `void`
+
+##### Parameters
+
+###### this
+
+`any`
+
+###### value
+
+`any`
+
+##### Returns
+
+`void`
 
 ### setup
 

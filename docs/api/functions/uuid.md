@@ -4,7 +4,7 @@
 
 [@isdk/ai-tool](../globals.md) / uuid
 
-# Function: uuid()
+# ~~Function: uuid()~~
 
 > **uuid**(`encode?`): `string`
 

@@ -6,15 +6,15 @@
 
 # Interface: AIChatToolFunc
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:152](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L152)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:213](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L213)
 
 ## Properties
 
 ### description?
 
-> `optional` **description**: `string`
+> `optional` **description?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:154](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L154)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:215](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L215)
 
 ***
 
@@ -22,20 +22,20 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:154](https://gith
 
 > **name**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:153](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L153)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:214](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L214)
 
 ***
 
 ### parameters?
 
-> `optional` **parameters**: `any`
+> `optional` **parameters?**: `any`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:155](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L155)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:216](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L216)
 
 ***
 
 ### strict?
 
-> `optional` **strict**: `boolean`
+> `optional` **strict?**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:156](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L156)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:217](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L217)

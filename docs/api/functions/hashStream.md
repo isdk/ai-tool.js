@@ -4,7 +4,7 @@
 
 [@isdk/ai-tool](../globals.md) / hashStream
 
-# Function: hashStream()
+# ~~Function: hashStream()~~
 
 > **hashStream**(`stream`, `options?`): `Promise`\<`string` \| `Uint8Array`\<`ArrayBufferLike`\>\>
 

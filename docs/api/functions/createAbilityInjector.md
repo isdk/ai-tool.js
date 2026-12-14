@@ -4,13 +4,23 @@
 
 [@isdk/ai-tool](../globals.md) / createAbilityInjector
 
-# Function: createAbilityInjector()
+# ~~Function: createAbilityInjector()~~
+
+Pass-through re-export of `createAbilityInjector` provided by `custom-ability`.
+
+## Deprecated
+
+Import directly from `custom-ability` instead:
+```ts
+import { createAbilityInjector } from 'custom-ability'
+```
+This re-export only exists for backward compatibility and may be removed in a future release.
 
 ## Call Signature
 
 > **createAbilityInjector**\<`A`\>(`abilityClass`, `isGetClassFunc?`, `injectorOpts?`): `ClassAbilityFn`\<`A`\>
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-ability@2.0.1/node\_modules/custom-ability/lib/custom-ability.d.ts:35
+Defined in: custom-ability.js/lib/index.d.ts:34
 
 ### Type Parameters
 
@@ -40,7 +50,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-ability@2.0.1/node\_module
 
 > **createAbilityInjector**\<`A`\>(`abilityClass`, `aCoreMethod?`, `isGetClassFunc?`, `injectorOpts?`): `ClassAbilityFn`\<`A`\>
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-ability@2.0.1/node\_modules/custom-ability/lib/custom-ability.d.ts:36
+Defined in: custom-ability.js/lib/index.d.ts:35
 
 ### Type Parameters
 
@@ -56,7 +66,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-ability@2.0.1/node\_module
 
 #### aCoreMethod?
 
-`string` | `string`[]
+`string` \| `string`[]
 
 #### isGetClassFunc?
 
@@ -74,7 +84,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-ability@2.0.1/node\_module
 
 > **createAbilityInjector**\<`A`\>(`abilityClass`, `aCoreMethod?`, `injectorOpts?`): `ClassAbilityFn`\<`A`\>
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-ability@2.0.1/node\_modules/custom-ability/lib/custom-ability.d.ts:37
+Defined in: custom-ability.js/lib/index.d.ts:36
 
 ### Type Parameters
 
@@ -90,7 +100,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-ability@2.0.1/node\_module
 
 #### aCoreMethod?
 
-`string` | `string`[]
+`string` \| `string`[]
 
 #### injectorOpts?
 
@@ -104,7 +114,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-ability@2.0.1/node\_module
 
 > **createAbilityInjector**\<`A`\>(`abilityClass`, `injectorOpts?`): `ClassAbilityFn`\<`A`\>
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/custom-ability@2.0.1/node\_modules/custom-ability/lib/custom-ability.d.ts:38
+Defined in: custom-ability.js/lib/index.d.ts:37
 
 ### Type Parameters
 

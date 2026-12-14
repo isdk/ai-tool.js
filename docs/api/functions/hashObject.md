@@ -4,7 +4,7 @@
 
 [@isdk/ai-tool](../globals.md) / hashObject
 
-# Function: hashObject()
+# ~~Function: hashObject()~~
 
 > **hashObject**(`value`, `options?`): `Promise`\<`string` \| `Uint8Array`\<`ArrayBufferLike`\>\>
 

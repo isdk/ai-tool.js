@@ -4,14 +4,14 @@
 
 [@isdk/ai-tool](../globals.md) / SemaphoreIsReadyFuncType
 
-# Type Alias: SemaphoreIsReadyFuncType()
+# Type Alias: SemaphoreIsReadyFuncType
 
 > **SemaphoreIsReadyFuncType** = () => `Promise`\<`boolean`\> \| `boolean`
 
-Defined in: @isdk/util/dist/index.d.ts:627
+Defined in: @isdk/util/dist/index.d.ts:933
 
-就绪检查函数的类型定义。
-可以是同步或异步函数。返回 `true` 表示信号量已准备好接受新请求。
+Type definition for a readiness check function.
+Can be a synchronous or asynchronous function. Returns `true` when the semaphore is ready to accept new requests.
 
 ## Returns
 

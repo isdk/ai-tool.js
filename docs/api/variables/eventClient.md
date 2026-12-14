@@ -8,4 +8,4 @@
 
 > `const` **eventClient**: [`EventClient`](../classes/EventClient.md)
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:207
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:158

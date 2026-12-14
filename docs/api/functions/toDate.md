@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / toDate
 
-# Function: toDate()
+# ~~Function: toDate()~~
 
 > **toDate**\<`DateType`, `ResultDate`\>(`argument`, `context?`): `ResultDate`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/date-fns@4.1.0/node\_modules/date-fns/toDate.d.ts:40
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/date-fns@4.4.0/node\_modules/date-fns/toDate.d.ts:40
 
 ## Type Parameters
 

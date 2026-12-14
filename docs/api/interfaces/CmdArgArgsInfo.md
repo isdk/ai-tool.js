@@ -6,7 +6,7 @@
 
 # Interface: CmdArgArgsInfo
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:318](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L318)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:333](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L333)
 
 Normalized argument information, typically used for final consumption.
 
@@ -16,7 +16,7 @@ Normalized argument information, typically used for final consumption.
 
 > **args**: `any`[]
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:320](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L320)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:335](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L335)
 
 Positional arguments array
 
@@ -24,8 +24,8 @@ Positional arguments array
 
 ### namedArgs?
 
-> `optional` **namedArgs**: `Record`\<`string`, `any`\>
+> `optional` **namedArgs?**: `Record`\<`string`, `any`\>
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:322](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/types.ts#L322)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:337](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L337)
 
 Named arguments map

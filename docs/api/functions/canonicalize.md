@@ -4,7 +4,7 @@
 
 [@isdk/ai-tool](../globals.md) / canonicalize
 
-# Function: canonicalize()
+# ~~Function: canonicalize()~~
 
 > **canonicalize**(`obj`, `allowCircular?`): `string`
 

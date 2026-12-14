@@ -8,7 +8,7 @@
 
 > **get**(`name`): [`ClientTools`](../../../../classes/ClientTools.md)
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:202
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:20
 
 Gets a registered `ClientTools` instance by name.
 

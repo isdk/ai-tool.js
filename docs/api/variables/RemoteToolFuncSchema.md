@@ -8,7 +8,7 @@
 
 > `const` **RemoteToolFuncSchema**: `object`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:20
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:40
 
 **`Internal`**
 
@@ -38,7 +38,7 @@ to corresponding HTTP methods. Defaults to 'post'.
 
 ###### value
 
-`"get"` | `"post"` | `"put"` | `"delete"` | `"patch"` | `"list"` | `"res"`
+`"get"` \| `"post"` \| `"put"` \| `"delete"` \| `"patch"` \| `"list"` \| `"res"`
 
 ###### dest
 
@@ -112,6 +112,7 @@ If true, indicate the tool function will return a stream.
 
 The timeout configuration for the remote call.
 Can be a number (milliseconds) or an object for fine-grained control.
+`0` means "no deadline at all" (it does NOT mean "inherit the global timeout").
 
 #### timeout.type
 

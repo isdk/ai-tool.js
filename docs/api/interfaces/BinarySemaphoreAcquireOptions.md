@@ -6,9 +6,9 @@
 
 # Interface: BinarySemaphoreAcquireOptions
 
-Defined in: @isdk/util/dist/index.d.ts:659
+Defined in: @isdk/util/dist/index.d.ts:967
 
-获取信号量时的选项。
+Options for acquiring the semaphore.
 
 ## Extended by
 
@@ -16,17 +16,18 @@ Defined in: @isdk/util/dist/index.d.ts:659
 
 ## Indexable
 
-\[`n`: `string`\]: `any`
+> \[`n`: `string`\]: `any`
 
-允许扩展其他自定义选项。
+Allows extending with additional custom options.
 
 ## Properties
 
 ### signal?
 
-> `optional` **signal**: `AbortSignal`
+> `optional` **signal?**: `AbortSignal`
 
-Defined in: @isdk/util/dist/index.d.ts:664
+Defined in: @isdk/util/dist/index.d.ts:973
 
-可选的 AbortSignal，用于取消获取操作。
-如果在获取到令牌前信号被中止，`acquire` 返回的 Promise 将被拒绝并抛出 `AbortError`。
+Optional `AbortSignal` to cancel the acquire operation.
+If the signal is aborted before a token is acquired, the returned Promise will be rejected
+with an `AbortError`.

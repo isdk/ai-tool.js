@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / expandObjEnv
 
-# Function: expandObjEnv()
+# ~~Function: expandObjEnv()~~
 
 > **expandObjEnv**(`obj`, `options?`, `parsedObjs?`): `any`
 
-Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:809
+Defined in: @isdk/ai-tools/packages/template-engines/dist/index.d.ts:1061
 
 Expands environment variables in an object/array or string.
 

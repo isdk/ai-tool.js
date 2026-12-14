@@ -8,7 +8,7 @@
 
 > **scaleStrToParamsSize**(`scale`): `number`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/convert-params-size.ts:44](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/convert-params-size.ts#L44)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/convert-params-size.ts:44](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/convert-params-size.ts#L44)
 
 Converts a formatted parameters size string (with units T, B, M, or K) back to its byte value.
 

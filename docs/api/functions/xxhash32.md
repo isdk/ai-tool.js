@@ -4,7 +4,7 @@
 
 [@isdk/ai-tool](../globals.md) / xxhash32
 
-# Function: xxhash32()
+# ~~Function: xxhash32()~~
 
 > **xxhash32**(`value`, `radix?`): `string`
 
@@ -19,9 +19,9 @@ The result is returned as a hexadecimal string.
 
 ### value
 
-The string or object to hash.
+`string` \| `object`
 
-`string` | `object`
+The string or object to hash.
 
 ### radix?
 

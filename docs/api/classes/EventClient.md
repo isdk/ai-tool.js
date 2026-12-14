@@ -6,7 +6,7 @@
 
 # Class: EventClient
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:160
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:100
 
 Represents a client-side proxy for a remote tool function.
 
@@ -23,15 +23,15 @@ These tools are typically created dynamically by loading definitions from a serv
 
 ## Indexable
 
-\[`name`: `string`\]: `any`
+> \[`name`: `string`\]: `any`
 
 ## Constructors
 
 ### Constructor
 
-> **new EventClient**(`name`, `options?`): `EventClient`
+> **new EventClient**(`name`, `options?`, `config?`): `EventClient`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:751
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1128
 
 Initializes a new `ToolFunc` instance.
 
@@ -42,15 +42,24 @@ and no name is explicitly provided, the instance will automatically inherit the 
 
 ##### name
 
-Can be a function name, a function implementation, or a configuration object.
+`string` \| `Function` \| [`FuncItem`](../interfaces/FuncItem.md)
 
-`string` | `Function` | [`FuncItem`](../interfaces/FuncItem.md)
+Can be a function name, a function implementation, or a configuration object.
 
 ##### options?
 
 `any`
 
 Configuration options if not provided in the first argument.
+  Can also be a function-expression string (e.g. `'(a, b) => a + b'`) for the `(name, funcString)` form.
+  An internal `_stack` property (a `Set`, used for cycle detection during registration) is
+  consumed and removed here so it never becomes instance state.
+
+##### config?
+
+`any`
+
+Optional config object, only used with the `(name, funcString, config)` form.
 
 #### Returns
 
@@ -62,19 +71,59 @@ Configuration options if not provided in the first argument.
 
 ## Properties
 
+### \_activeExact
+
+> **\_activeExact**: `Set`\<`string`\>
+
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:109
+
+***
+
+### \_activeRegexes
+
+> **\_activeRegexes**: `Set`\<`string`\>
+
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:110
+
+***
+
+### \_desiredExact
+
+> **\_desiredExact**: `Set`\<`string`\>
+
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:107
+
+***
+
+### \_desiredListeners
+
+> **\_desiredListeners**: `Record`\<`string`, (`data`, `ctx?`) => `void`\>
+
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:106
+
+***
+
+### \_desiredRegexes
+
+> **\_desiredRegexes**: `Map`\<`string`, `RegExp`\>
+
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:108
+
+***
+
 ### \_forwardEvents
 
 > **\_forwardEvents**: `Set`\<`string`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:167
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:111
 
 ***
 
 ### \_registry?
 
-> `optional` **\_registry**: *typeof* [`ToolFunc`](ToolFunc.md)
+> `optional` **\_registry?**: *typeof* [`ToolFunc`](ToolFunc.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:496
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:761
 
 **`Internal`**
 
@@ -86,19 +135,11 @@ The registry class where this tool was originally registered.
 
 ***
 
-### \_sseListeners
-
-> **\_sseListeners**: `Record`\<`string`, (`data`, `ctx?`) => `void`\>
-
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:166
-
-***
-
 ### \_stream
 
 > **\_stream**: [`PubSubClientStream`](../interfaces/PubSubClientStream.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:164
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:104
 
 ***
 
@@ -106,7 +147,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:164
 
 > **\_streamEvents**: `string`[] \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:165
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:105
 
 ***
 
@@ -114,7 +155,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:165
 
 > **$attributes**: `Properties`
 
-Defined in: [property-manager.js/src/advance.d.ts:5](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/advance.d.ts#L5)
+Defined in: property-manager.js/lib/index.d.ts:89
 
 #### Inherited from
 
@@ -124,9 +165,9 @@ Defined in: [property-manager.js/src/advance.d.ts:5](https://github.com/snowyu/p
 
 ### action?
 
-> `optional` **action**: `"get"` \| `"post"` \| `"put"` \| `"delete"` \| `"patch"` \| `"list"` \| `"res"`
+> `optional` **action?**: `"get"` \| `"post"` \| `"put"` \| `"delete"` \| `"patch"` \| `"list"` \| `"res"`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:82
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:103
 
 The action to be used for the remote call. This typically represents an RPC method name.
 Only for RESTful HTTP transports, it might be mapped to a standard HTTP method (e.g., GET, POST)
@@ -139,9 +180,9 @@ Only for RESTful HTTP transports, it might be mapped to a standard HTTP method (
 
 ### alias?
 
-> `optional` **alias**: `string` \| `string`[]
+> `optional` **alias?**: `string` \| `string`[]
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:258
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:446
 
 Optional aliases for the function name.
 
@@ -153,16 +194,16 @@ Optional aliases for the function name.
 
 ### asyncFeatures?
 
-> `optional` **asyncFeatures**: `number`
+> `optional` **asyncFeatures?**: `number`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:272
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:463
 
 A bitmask representing asynchronous features supported by the function, built from `AsyncFeatureBits`.
 This allows the system to understand if a function supports capabilities like cancellation or multi-tasking.
 
 #### See
 
-AsyncFeatureBits from `@src/utils/cancelable-ability.ts`
+`AsyncFeatureBits` from `./utils/async-features`
 
 #### Example
 
@@ -197,9 +238,9 @@ The initial value of Object.prototype.constructor is the standard built-in Objec
 
 ### ctx?
 
-> `optional` **ctx**: [`ToolFuncContext`](../interfaces/ToolFuncContext.md)
+> `optional` **ctx?**: [`ToolFuncContext`](../interfaces/ToolFuncContext.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:547
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:820
 
 The execution context for the current function call.
 Only available when isolated execution is enabled.
@@ -214,17 +255,17 @@ Only available when isolated execution is enabled.
 
 > **defaultOptions**: `object`
 
-Defined in: [property-manager.js/src/abstract.d.ts:74](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L74)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:74
 
 The default options for export and assign
 
 #### assign?
 
-> `optional` **assign**: `IMergeOptions`
+> `optional` **assign?**: `IMergeOptions`
 
 #### export?
 
-> `optional` **export**: `IMergeOptions`
+> `optional` **export?**: `IMergeOptions`
 
 #### Inherited from
 
@@ -234,9 +275,9 @@ The default options for export and assign
 
 ### depends?
 
-> `optional` **depends**: `object`
+> `optional` **depends?**: `object`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:295
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:489
 
 A map of dependencies this function has on other tool functions.
 Declaring dependencies ensures that they are automatically registered when this function is registered.
@@ -275,7 +316,7 @@ mainFunc.register();
 
 > **description**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:172
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:117
 
 A detailed description of what the function does.
 
@@ -285,11 +326,11 @@ A detailed description of what the function does.
 
 ***
 
-### ebListener()
+### ebListener
 
 > **ebListener**: (`this`, ...`args`) => `Promise`\<`void`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:175
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:126
 
 #### Parameters
 
@@ -309,9 +350,9 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:175
 
 ### expectedDuration?
 
-> `optional` **expectedDuration**: `number`
+> `optional` **expectedDuration?**: `number`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:102
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:125
 
 The expected duration of the remote call in milliseconds.
 
@@ -323,9 +364,9 @@ The expected duration of the remote call in milliseconds.
 
 ### fetchOptions?
 
-> `optional` **fetchOptions**: `any`
+> `optional` **fetchOptions?**: `any`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:87
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:108
 
 Addtional options to be passed to the underlying `fetch` call in a transport.
 
@@ -337,9 +378,9 @@ Addtional options to be passed to the underlying `fetch` call in a transport.
 
 ### isApi?
 
-> `optional` **isApi**: `boolean`
+> `optional` **isApi?**: `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:247
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:433
 
 If true, indicates that this function should be treated as a server-side API.
 
@@ -351,9 +392,9 @@ If true, indicates that this function should be treated as a server-side API.
 
 ### name?
 
-> `optional` **name**: `string`
+> `optional` **name?**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:204
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:250
 
 The unique name of the function.
 
@@ -367,7 +408,7 @@ The unique name of the function.
 
 > **nonExported1stChar**: `string`
 
-Defined in: [property-manager.js/src/abstract.d.ts:78](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L78)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:78
 
 the property with the default prefix '$' will not be exported.
 
@@ -379,9 +420,9 @@ the property with the default prefix '$' will not be exported.
 
 ### params?
 
-> `optional` **params**: [`FuncParams`](../interfaces/FuncParams.md) \| [`FuncParam`](../interfaces/FuncParam.md)[]
+> `optional` **params?**: [`FuncParams`](../interfaces/FuncParams.md) \| [`FuncParam`](../interfaces/FuncParam.md)[]
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:209
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:256
 
 Parameter definitions, which can be an object mapping names to definitions or an array for positional parameters.
 
@@ -393,9 +434,9 @@ Parameter definitions, which can be an object mapping names to definitions or an
 
 ### result?
 
-> `optional` **result**: `string` \| `Record`\<`string`, `any`\>
+> `optional` **result?**: `string` \| `Record`\<`string`, `any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:214
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:262
 
 The expected return type of the function, described as a string or a JSON schema object.
 
@@ -407,11 +448,33 @@ The expected return type of the function, described as a string or a JSON schema
 
 ### scope?
 
-> `optional` **scope**: `any`
+> `optional` **scope?**: `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:219
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:291
 
-The execution scope or context (`this`) for the function.
+The execution scope or context for the function: a **plain object** whose keys become the free
+variables of the func. Pass the runtime context *under a key* of it — `scope.ctx`, typically —
+rather than as the scope itself: only the scope's own enumerable string keys can bind, so a
+class instance as the scope loses its prototype getters, its non-enumerable keys and its
+Symbol keys (reported once, but the tool then runs locally and not after it is exported).
+
+[BaseFuncItem.scopeBind](../interfaces/BaseFuncItem.md#scopebind) decides when the scope is read:
+
+- `'snapshot'` (default) binds its values while the func is compiled; a value replaced later is
+  not visible, while a new `scope` object rebinds the func;
+- `'live'` resolves the names against the scope object on every call, so replacing a value —
+  `scope.ctx` for instance — needs no recompile.
+
+How a func value meets that contract:
+
+- an empty or absent scope leaves a function value exactly as it is, so its lexical closure
+  survives;
+- a non-empty scope compiles the func from its own source, so everything it reads must come from
+  the scope or from its parameters — a closure over the declaring module does not survive it, and
+  the func must not depend on one; that source is also what gets exported to run elsewhere.
+
+A [BaseFuncItem.setup](../interfaces/BaseFuncItem.md#setup) hook may provide the scope too: it is applied *before* the func is
+compiled (see the lifecycle ability).
 
 #### Inherited from
 
@@ -419,57 +482,40 @@ The execution scope or context (`this`) for the function.
 
 ***
 
-### setup()?
+### scopeBind?
 
-> `optional` **setup**: (`this`, `options?`) => `void`
+> `optional` **scopeBind?**: [`ScopeBind`](../type-aliases/ScopeBind.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:242
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:308
 
-A lifecycle hook called once during the `ToolFunc` instance's initialization.
-It allows for initial setup, state configuration, or property modification on the instance
-before it is used or registered. The `this` context is the `ToolFunc` instance itself.
+How the declared [BaseFuncItem.scope](../interfaces/BaseFuncItem.md#scope) reaches the func.
 
-#### Parameters
+- `'snapshot'` (default): the scope's values are bound as closure variables while the func is
+  compiled. Later replacements in the scope are not visible to it.
+- `'live'`: the func is compiled against the scope object and resolves its free variables on
+  every call, so the scope can be updated in place — hot-swapping `scope.ctx`, for example.
 
-##### this
+Unlike `scope` (runtime references, never exported), this *is* part of the exported record: it
+says how the exported func string must be compiled wherever the tool ends up running. It is left
+out of the record while it is still the default.
 
-[`ToolFunc`](ToolFunc.md)
-
-##### options?
-
-[`FuncItem`](../interfaces/FuncItem.md)
-
-The configuration options for the function.
-
-#### Returns
-
-`void`
-
-#### Example
+#### Default
 
 ```ts
-const myFunc = new ToolFunc({
-  name: 'myFunc',
-  customState: 'initial',
-  setup() {
-    // `this` is the myFunc instance
-    this.customState = 'configured';
-  }
-});
-console.log(myFunc.customState); // Outputs: 'configured'
+'snapshot'
 ```
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`setup`](ResClientTools.md#setup)
+[`ResClientTools`](ResClientTools.md).[`scopeBind`](ResClientTools.md#scopebind)
 
 ***
 
 ### stream?
 
-> `optional` **stream**: `boolean`
+> `optional` **stream?**: `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:253
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:440
 
 If true, indicates that the function has the *capability* to stream its output.
 Whether a specific call is streamed is determined by a `stream` property in the runtime parameters.
@@ -482,9 +528,9 @@ Whether a specific call is streamed is determined by a `stream` property in the 
 
 ### tags?
 
-> `optional` **tags**: `string` \| `string`[]
+> `optional` **tags?**: `string` \| `string`[]
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:224
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:314
 
 Tags for grouping or filtering functions.
 
@@ -496,31 +542,37 @@ Tags for grouping or filtering functions.
 
 ### timeout?
 
-> `optional` **timeout**: `number` \| \{ `keepAliveOnTimeout?`: `boolean`; `streamIdleTimeout?`: `number`; `value`: `number`; \}
+> `optional` **timeout?**: `number` \| \{ `keepAliveOnTimeout?`: `boolean`; `streamIdleTimeout?`: `number`; `value`: `number`; \}
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:91
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:114
 
 The timeout configuration for the remote call.
+`0` (either as the number or as `{ value: 0 }`) disables the deadline entirely;
+leave it `undefined` to inherit the dispatcher's `globalTimeout`.
 
-#### Type Declaration
+#### Union Members
 
 `number`
 
+***
+
+##### Type Literal
+
 \{ `keepAliveOnTimeout?`: `boolean`; `streamIdleTimeout?`: `number`; `value`: `number`; \}
 
-#### keepAliveOnTimeout?
+##### keepAliveOnTimeout?
 
-> `optional` **keepAliveOnTimeout**: `boolean`
+> `optional` **keepAliveOnTimeout?**: `boolean`
 
 Whether to keep the server-side function running after a timeout.
 
-#### streamIdleTimeout?
+##### streamIdleTimeout?
 
-> `optional` **streamIdleTimeout**: `number`
+> `optional` **streamIdleTimeout?**: `number`
 
 The idle timeout for streaming responses in milliseconds.
 
-#### value
+##### value
 
 > **value**: `number`
 
@@ -534,9 +586,9 @@ The hard timeout in milliseconds.
 
 ### title?
 
-> `optional` **title**: `string`
+> `optional` **title?**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:307
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:503
 
 A concise, human-readable title for the function, often used in UI or by AI.
 
@@ -550,7 +602,7 @@ A concise, human-readable title for the function, often used in UI or by AI.
 
 > `static` **\_pubSubTransport**: [`IPubSubClientTransport`](../interfaces/IPubSubClientTransport.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:161
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:101
 
 ***
 
@@ -558,7 +610,9 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:161
 
 > `protected` `static` **\_refCounts**: `object`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:489
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:754
+
+**`Internal`**
 
 Tracks the number of active registration holds on each function name.
 A function is truly removed only when its reference count drops to zero.
@@ -575,9 +629,9 @@ A function is truly removed only when its reference count drops to zero.
 
 ### action?
 
-> `static` `optional` **action**: `string`
+> `static` `optional` **action?**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:215
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:33
 
 #### Inherited from
 
@@ -589,7 +643,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:215
 
 > `static` **aliases**: `object`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:480
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:746
 
 A static map of aliases to their corresponding primary function names.
 
@@ -603,11 +657,26 @@ A static map of aliases to their corresponding primary function names.
 
 ***
 
+### apiUrl?
+
+> `static` `optional` **apiUrl?**: `string`
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:38
+
+The default API URL for this tools class.
+If set, loadFrom and fetch will use this URL to find the transport.
+
+#### Inherited from
+
+[`ResClientTools`](ResClientTools.md).[`apiUrl`](ResClientTools.md#apiurl)
+
+***
+
 ### ctx?
 
-> `static` `optional` **ctx**: [`ToolFuncContext`](../interfaces/ToolFuncContext.md)
+> `static` `optional` **ctx?**: [`ToolFuncContext`](../interfaces/ToolFuncContext.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:508
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:775
 
 The static execution context for proxy classes created via ToolFunc.with().
 
@@ -621,7 +690,7 @@ The static execution context for proxy classes created via ToolFunc.with().
 
 > `static` **dataPath**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:503
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:769
 
 A conventional property to designate a file path for saving the registered `ToolFunc` data.
 Note: The `ToolFunc` class itself does not implement persistence logic. It is up to the
@@ -633,11 +702,25 @@ developer to use this path to save and load the `ToolFunc.items` registry if nee
 
 ***
 
+### fetchOptions?
+
+> `static` `optional` **fetchOptions?**: `any`
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:42
+
+The default fetch options for this tools class.
+
+#### Inherited from
+
+[`ResClientTools`](ResClientTools.md).[`fetchOptions`](ResClientTools.md#fetchoptions-1)
+
+***
+
 ### items
 
 > `static` **items**: [`Funcs`](../interfaces/Funcs.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:475
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:740
 
 A static registry of all `ToolFunc` implementations, indexed by their primary name.
 
@@ -653,7 +736,7 @@ A static registry of all `ToolFunc` implementations, indexed by their primary na
 
 > **get** **active**(): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:170
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:115
 
 ##### Returns
 
@@ -665,16 +748,17 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:170
 
 #### Get Signature
 
-> **get** **apiRoot**(): `string`
+> **get** **apiRoot**(): `string` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:247
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:99
 
-Gets the root URL for API endpoints from the configured transport.
-This is used as the base for constructing request URLs.
+##### Deprecated
+
+Use apiUrl instead.
 
 ##### Returns
 
-`string`
+`string` \| `undefined`
 
 The root endpoint for the remote service.
 
@@ -688,13 +772,47 @@ Use `transport` instead.
 
 ***
 
+### apiUrl
+
+#### Get Signature
+
+> **get** **apiUrl**(): `string` \| `undefined`
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:100
+
+##### Returns
+
+`string` \| `undefined`
+
+#### Set Signature
+
+> **set** **apiUrl**(`v`): `void`
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:101
+
+##### Parameters
+
+###### v
+
+`string` \| `undefined`
+
+##### Returns
+
+`void`
+
+#### Inherited from
+
+[`ResClientTools`](ResClientTools.md).[`apiUrl`](ResClientTools.md#apiurl-1)
+
+***
+
 ### clientId
 
 #### Get Signature
 
 > **get** **clientId**(): `string` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:168
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:113
 
 ##### Returns
 
@@ -702,24 +820,23 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:168
 
 ***
 
-### apiRoot
+### transport
 
 #### Get Signature
 
-> **get** `static` **apiRoot**(): `string`
+> **get** **transport**(): [`IClientToolTransport`](../interfaces/IClientToolTransport.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:221
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:105
 
-Gets the root URL for API endpoints from the configured transport.
-This is used as the base for constructing request URLs.
+Gets the transport instance for this tool.
 
 ##### Returns
 
-`string`
+[`IClientToolTransport`](../interfaces/IClientToolTransport.md) \| `undefined`
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`apiRoot`](ResClientTools.md#apiroot-1)
+[`ResClientTools`](ResClientTools.md).[`transport`](ResClientTools.md#transport)
 
 ***
 
@@ -729,7 +846,7 @@ This is used as the base for constructing request URLs.
 
 > **get** `static` **pubSubTransport**(): [`IPubSubClientTransport`](../interfaces/IPubSubClientTransport.md)
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:163
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:103
 
 ##### Returns
 
@@ -741,17 +858,23 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:163
 
 #### Get Signature
 
-> **get** `static` **transport**(): [`IClientToolTransport`](../interfaces/IClientToolTransport.md)
+> **get** `static` **transport**(): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:228
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:78
+
+##### Deprecated
+
+类上不存 transport——同一个类可以对着多个后端。要拿本次调用实际用的 transport：
+`RpcClientTransportManager.instance.getClient(apiUrl)`（`apiUrl` 就是 `ClientTools.apiUrl` 或实例上的）；
+实例上直接用 `someTool.transport`。
 
 ##### Returns
 
-[`IClientToolTransport`](../interfaces/IClientToolTransport.md)
+`any`
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`transport`](ResClientTools.md#transport)
+[`ResClientTools`](ResClientTools.md).[`transport`](ResClientTools.md#transport-1)
 
 ## Methods
 
@@ -759,13 +882,13 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:228
 
 > **\_func**(`action`, `options`, `fetchOptions?`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:14
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:215
 
 #### Parameters
 
 ##### action
 
-`"get"` | `"post"` | `"put"` | `"delete"` | `"patch"` | `"list"` | `"res"`
+`"get"` \| `"post"` \| `"put"` \| `"delete"` \| `"patch"` \| `"list"` \| `"res"`
 
 ##### options
 
@@ -789,7 +912,9 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:14
 
 > `protected` **\_prepareContext**(`params?`, `ctx?`): [`ToolFuncContext`](../interfaces/ToolFuncContext.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:806
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1187
+
+**`Internal`**
 
 Creates the final execution context (`this.ctx`) for a Shadow Instance.
 
@@ -817,20 +942,79 @@ to hook into context preparation via method overloading ($_prepareContext).
 
 ***
 
+### \_resolveAs()
+
+> `protected` **\_resolveAs**(`name`, `params?`, `ctx?`): `object`
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1262
+
+**`Internal`**
+
+Resolves a dependency by name into the concrete instance and execution context to call.
+
+This is the shared resolution half of `runAs`/`runAsSync`: both need the same hierarchical
+lookup and the same binding strategy, they only differ in which entry point of the resolved
+tool they hand the call to (`run` vs `runSync`).
+
+#### Parameters
+
+##### name
+
+`string`
+
+The name or alias of the target function.
+
+##### params?
+
+`any`
+
+Optional parameters to pass to the target function.
+
+##### ctx?
+
+[`ToolFuncContext`](../interfaces/ToolFuncContext.md)
+
+The execution context.
+
+#### Returns
+
+`object`
+
+The resolved instance and context.
+
+##### context
+
+> **context**: [`ToolFuncContext`](../interfaces/ToolFuncContext.md)
+
+##### func
+
+> **func**: [`ToolFunc`](ToolFunc.md)
+
+#### Throws
+
+`NotFoundError` If the target function cannot be found in the current lineage.
+
+#### Inherited from
+
+[`ResClientTools`](ResClientTools.md).[`_resolveAs`](ResClientTools.md#_resolveas)
+
+***
+
 ### \_shouldIsolate()
 
 > `protected` **\_shouldIsolate**(`params?`, `ctx?`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:798
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1177
+
+**`Internal`**
 
 Determines if the function execution should be isolated into a "Shadow Instance".
+Isolation creates a lightweight clone of the current tool to provide a unique `this.ctx`
+for the duration of the call, preventing property collisions in concurrent environments.
 
-PRIORITY LOGIC:
-1. Explicit 'ctx.isolated' in the current call (Highest).
-2. Any explicit 'ctx' provided (Safe default: isolate to apply new overrides).
-3. Prevention of recursion (If already an own 'ctx' property exists).
-4. Inherited 'this.ctx.isolated' configuration.
-5. Presence of any inherited context (Default: isolate for concurrency safety).
+When the `makeToolFuncLifecycle` ability has been installed, this gate also keeps `runSync`/
+`runWithPosSync` out of a tool that is still *pending* across stacks (async `setup` in flight)
+and refuses a strictly-paired tool (one with a `dispose` hook) that has not been `register()`ed.
 
 #### Parameters
 
@@ -838,13 +1022,19 @@ PRIORITY LOGIC:
 
 `any`
 
+The runtime parameters for the function call.
+
 ##### ctx?
 
 [`ToolFuncContext`](../interfaces/ToolFuncContext.md)
 
+The optional execution context provided by the user for this specific call (e.g., via `runSync(params, ctx)`).
+
 #### Returns
 
 `boolean`
+
+`true` if a shadow instance should be created, otherwise `false`.
 
 #### Inherited from
 
@@ -856,7 +1046,7 @@ PRIORITY LOGIC:
 
 > **arr2ObjParams**(`params`): `any`[]
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:770
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1153
 
 Converts an array of positional arguments into a named parameters object.
 This is used internally to support functions defined with named parameters.
@@ -885,7 +1075,7 @@ An array containing a single parameters object.
 
 > **assign**(`src`, `options?`): `this`
 
-Defined in: [property-manager.js/src/abstract.d.ts:106](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L106)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:106
 
 Assign the values from the src object.
 
@@ -917,7 +1107,7 @@ this object
 
 > **assignMethods**(`methods`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:16
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:217
 
 #### Parameters
 
@@ -939,7 +1129,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:16
 
 > **assignProperty**(`src`, `name`, `value`, `attrs?`, `options?`): `void`
 
-Defined in: [property-manager.js/src/abstract.d.ts:117](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L117)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:117
 
 Assign a property of src to this object.
 
@@ -987,7 +1177,7 @@ the attributes object
 
 > `abstract` **assignPropertyTo**(`dest`, `src`, `name`, `value`, `attrs?`, `options?`): `void`
 
-Defined in: [property-manager.js/src/abstract.d.ts:131](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L131)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:131
 
 Assign the property value from the src to destination object.
 
@@ -1041,7 +1231,7 @@ The attributes object of the property
 
 > **assignTo**(`dest?`, `options?`): `any`
 
-Defined in: [property-manager.js/src/abstract.d.ts:191](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L191)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:191
 
 Assign this attributes to the dest object
 
@@ -1069,11 +1259,69 @@ the dest object
 
 ***
 
+### cleanup()?
+
+> `optional` **cleanup**(`this`): `void` \| `Promise`\<`void`\>
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:427
+
+A lifecycle hook called once at the **end of every call**, releasing whatever *that call*
+acquired. It is the call-scoped twin of [BaseFuncItem.dispose](../interfaces/BaseFuncItem.md#dispose): while `dispose` is tied to
+the instance's registration lifetime, `cleanup` is tied to a single `run()`.
+
+Because the tools are executed through an isolated shadow instance, the body may park per-call
+resources on `this` (`this.tx = begin()`) and `cleanup` releases exactly those — concurrent calls
+cannot collide. Declaring `cleanup` is what makes that isolation automatic; no flag is needed.
+
+It is invoked on every terminal path of the call, at most once: a synchronous result or throw, a
+settled promise (resolve *and* reject), a returned `ReadableStream` (once that stream finishes,
+fails or is cancelled), and an abort of the call's signal. Write it defensively (`this.tx?.rollback()`),
+since a body that threw before acquiring anything still ends the call.
+
+The hook may return a `Promise`. A synchronous entry point can only *initiate* that release (its
+rejection is logged rather than thrown), while `run()`/`runWithPos()` already return a promise and
+therefore resolve only after `cleanup` has settled. When both the body and `cleanup` fail, the two
+errors are reported as one `AggregateError`.
+
+NOTE: like [BaseFuncItem.setup](../interfaces/BaseFuncItem.md#setup) and [BaseFuncItem.dispose](../interfaces/BaseFuncItem.md#dispose), this hook is only invoked
+by the `makeToolFuncLifecycle` ability. Install it once, on the registry class you actually use:
+`const Tools = makeToolFuncLifecycle(ToolFunc)`.
+
+#### Parameters
+
+##### this
+
+[`ToolFunc`](ToolFunc.md)
+
+#### Returns
+
+`void` \| `Promise`\<`void`\>
+
+#### Example
+
+```ts
+const Tools = makeToolFuncLifecycle(ToolFunc);
+const myFunc = new Tools({
+  name: 'tx',
+  func() {
+    this.tx = db.begin();   // acquired whenever the body needs it, conditionally if you like
+    return this.tx.query('select 1');
+  },
+  cleanup() { return this.tx?.commit() },  // <- runs when the call ends, however it ends
+});
+```
+
+#### Inherited from
+
+[`ResClientTools`](ResClientTools.md).[`cleanup`](ResClientTools.md#cleanup)
+
+***
+
 ### clone()
 
 > **clone**(`options?`): `any`
 
-Defined in: [property-manager.js/src/abstract.d.ts:155](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L155)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:155
 
 Create a new object with the same values of attributes.
 
@@ -1099,7 +1347,7 @@ the new object
 
 > **cloneTo**(`dest`, `options?`): `any`
 
-Defined in: [property-manager.js/src/abstract.d.ts:148](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L148)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:148
 
 Create and assign the values to the destination object.
 
@@ -1131,7 +1379,7 @@ the new dest object
 
 > **close**(): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:205
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:156
 
 #### Returns
 
@@ -1143,7 +1391,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:205
 
 > `abstract` **defineProperties**(`aProperties`): `any`
 
-Defined in: [property-manager.js/src/abstract.d.ts:89](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L89)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:89
 
 Define the attributes of this object.
 
@@ -1169,7 +1417,7 @@ the defined attributes of the object
 
 > `optional` **delete**(`__namedParameters`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:58
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:233
 
 #### Parameters
 
@@ -1187,11 +1435,62 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:58
 
 ***
 
+### dispose()?
+
+> `optional` **dispose**(`this`): `void` \| `Promise`\<`void`\>
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:388
+
+A lifecycle hook called once when the `ToolFunc` instance is **removed from the registry**,
+i.e. when the reference count drops to zero or when `unregister` is forced. It is the exact
+inverse of [BaseFuncItem.setup](../interfaces/BaseFuncItem.md#setup): releasing whatever `setup` acquired (connections,
+logins, timers, subscriptions...).
+
+The hook may return a `Promise`. Because the synchronous `unregister()` cannot await it, the
+returned promise is tracked and its rejection is logged rather than thrown. Use
+`unregisterAsync()` to await the teardown and observe the real error.
+
+After a successful `dispose`, the instance is re-armed: registering it again re-runs `setup`.
+
+NOTE: like [BaseFuncItem.setup](../interfaces/BaseFuncItem.md#setup), this hook is only invoked by the `makeToolFuncLifecycle`
+ability. Install it once, on the registry class you actually use:
+`const Tools = makeToolFuncLifecycle(ToolFunc)`.
+
+#### Parameters
+
+##### this
+
+[`ToolFunc`](ToolFunc.md)
+
+#### Returns
+
+`void` \| `Promise`\<`void`\>
+
+#### Example
+
+```ts
+const Tools = makeToolFuncLifecycle(ToolFunc);
+const myFunc = new Tools({
+  name: 'myFunc',
+  setup() { this.conn = connect() },
+  dispose() { this.conn.close() },
+  func: () => 'ok',
+});
+myFunc.register();
+myFunc.unregister(); // <- dispose runs here
+```
+
+#### Inherited from
+
+[`ResClientTools`](ResClientTools.md).[`dispose`](ResClientTools.md#dispose)
+
+***
+
 ### esListener()
 
 > **esListener**(`evtType`, `data`, `ctx?`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:174
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:125
 
 #### Parameters
 
@@ -1217,7 +1516,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:174
 
 > **exportTo**(`dest`, `options?`): `any`
 
-Defined in: [property-manager.js/src/abstract.d.ts:173](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L173)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:173
 
 Export attributes to the dest json object.
 
@@ -1249,7 +1548,7 @@ the dest object.
 
 > **fetch**(`options`, `action`, ...`args`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:62
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:237
 
 #### Parameters
 
@@ -1259,7 +1558,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:62
 
 ##### action
 
-`"get"` | `"post"` | `"put"` | `"delete"` | `"patch"` | `"list"` | `"res"`
+`"get"` \| `"post"` \| `"put"` \| `"delete"` \| `"patch"` \| `"list"` \| `"res"`
 
 ##### args
 
@@ -1279,7 +1578,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:62
 
 > **forwardEvent**(`events`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:194
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:145
 
 forward local event(s) to server
 
@@ -1291,7 +1590,7 @@ Note: pls backendEventable(ClientTools or EventClient) first
 
 ##### events
 
-`string` | `string`[]
+`string` \| `string`[]
 
 #### Returns
 
@@ -1303,7 +1602,7 @@ Note: pls backendEventable(ClientTools or EventClient) first
 
 > **func**(`options`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:15
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:216
 
 The core implementation for a client-side tool. When a `ClientTools` instance
 is "run", this `func` method is executed. It delegates the call to the
@@ -1331,7 +1630,7 @@ The result from the remote tool.
 
 > `optional` **get**(`__namedParameters`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:55
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:230
 
 #### Parameters
 
@@ -1353,7 +1652,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:55
 
 > **getEvtSource**(): `Promise`\<[`PubSubClientStream`](../interfaces/PubSubClientStream.md)\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:169
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:114
 
 #### Returns
 
@@ -1363,9 +1662,9 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:169
 
 ### getFunc()
 
-> **getFunc**(`name?`): `any`
+> **getFunc**(`name?`): `Function` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:866
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1275
 
 Gets a bound function reference for execution with named parameters.
 If a name is provided, it retrieves a different function from the registry.
@@ -1381,7 +1680,7 @@ Optional name of the function to retrieve.
 
 #### Returns
 
-`any`
+`Function` \| `undefined`
 
 A function reference or `undefined` if not found.
 
@@ -1395,7 +1694,7 @@ A function reference or `undefined` if not found.
 
 > **getFuncWithPos**(`name?`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:910
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1329
 
 Gets a bound function reference suitable for positional argument execution.
 If a name is provided, it retrieves a different function from the registry.
@@ -1425,7 +1724,7 @@ A function reference or `undefined` if not found.
 
 > `abstract` **getProperties**(): `PropDescriptors`
 
-Defined in: [property-manager.js/src/abstract.d.ts:98](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L98)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:98
 
 Get the defined attributes.
 
@@ -1445,7 +1744,7 @@ the descriptors of properties object
 
 > **hasAsyncFeature**(`feature`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:916
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1337
 
 Checks if the current function instance supports a specific async feature.
 
@@ -1499,13 +1798,13 @@ A property name.
 
 > **init**(`events`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:204
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:155
 
 #### Parameters
 
 ##### events
 
-`string` | `string`[]
+`string` \| `RegExp` \| `string`[]
 
 #### Returns
 
@@ -1517,13 +1816,13 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:204
 
 > **initEventStream**(`events?`): `Promise`\<[`PubSubClientStream`](../interfaces/PubSubClientStream.md)\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:173
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:118
 
 #### Parameters
 
 ##### events?
 
-`string` | `string`[]
+`string` \| `RegExp` \| `string`[]
 
 #### Returns
 
@@ -1535,7 +1834,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:173
 
 > **initialize**(`src?`): `this`
 
-Defined in: [property-manager.js/src/abstract.d.ts:139](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L139)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:139
 
 Initialize object and assign attribute values from src if src exists.
 
@@ -1587,7 +1886,7 @@ Another object whose prototype chain is to be checked.
 
 > **isSame**(`src`, `options?`): `boolean`
 
-Defined in: [property-manager.js/src/abstract.d.ts:200](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L200)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:200
 
 Check the src object whether “equals” this object.
 
@@ -1617,7 +1916,7 @@ The source object
 
 > **isStream**(`params`): `boolean` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:929
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1352
 
 Determines if a function call should produce a stream.
 
@@ -1651,7 +1950,7 @@ The runtime parameters passed to the function call.
 
 > `optional` **list**(`options?`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:59
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:234
 
 #### Parameters
 
@@ -1673,7 +1972,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:59
 
 > **mergeTo**(`dest`, `options?`): `any`
 
-Defined in: [property-manager.js/src/abstract.d.ts:164](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L164)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:164
 
 Merge this attributes to dest object.
 
@@ -1705,7 +2004,7 @@ the dest object.
 
 > **obj2ArrParams**(`params?`): `any`[]
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:777
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1162
 
 Converts a named parameters object into an array of positional arguments.
 This is used for functions defined with positional parameters.
@@ -1734,7 +2033,7 @@ An array of positional arguments.
 
 > `optional` **post**(`options`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:56
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:231
 
 #### Parameters
 
@@ -1782,7 +2081,7 @@ A property name.
 
 > `optional` **put**(`__namedParameters`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:57
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:232
 
 #### Parameters
 
@@ -1804,7 +2103,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:57
 
 > **register**(): `boolean` \| [`ToolFunc`](ToolFunc.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:757
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1136
 
 Registers the current `ToolFunc` instance into the static registry.
 Also registers any declared dependencies.
@@ -1825,7 +2124,7 @@ The instance itself upon successful registration, or `false` if it already exist
 
 > **run**(`params?`, `ctx?`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:825
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1210
 
 Executes the function asynchronously with a named parameters object.
 
@@ -1862,7 +2161,7 @@ A promise or the direct result of the function's execution.
 
 > **runAs**(`name`, `params?`, `ctx?`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:837
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1224
 
 Asynchronously executes another registered function by name.
 
@@ -1905,7 +2204,7 @@ A promise or the direct result of the function's execution.
 
 > **runAsSync**(`name`, `params?`, `ctx?`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:858
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1247
 
 Executes another registered function by name, using hierarchical dependency resolution.
 
@@ -1948,7 +2247,7 @@ The result of the target function execution.
 
 #### Throws
 
-If the target function cannot be found in the current lineage.
+`NotFoundError` If the target function cannot be found in the current lineage.
 
 #### Inherited from
 
@@ -1960,7 +2259,7 @@ If the target function cannot be found in the current lineage.
 
 > **runSync**(`params?`, `ctx?`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:814
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1197
 
 Executes the function synchronously with a named parameters object.
 
@@ -1998,7 +2297,7 @@ Will throw an error if an array of parameters is passed to a function that expec
 
 > **runWithPos**(...`params`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:891
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1306
 
 Executes the function asynchronously using positional arguments.
 
@@ -2029,7 +2328,7 @@ A promise or the direct result of the function's execution.
 
 > **runWithPosAs**(`name`, ...`params`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:902
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1319
 
 Asynchronously executes another function by name using positional arguments.
 
@@ -2066,7 +2365,7 @@ A promise or the direct result of the function's execution.
 
 > **runWithPosAsSync**(`name`, ...`params`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:881
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1294
 
 Synchronously executes another function by name using positional arguments.
 This is a convenience wrapper around the static `runWithPosSync()` method.
@@ -2101,7 +2400,7 @@ The result of the function execution.
 
 > **runWithPosSync**(...`params`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:873
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1284
 
 Executes the function synchronously using positional arguments.
 If the function expects named parameters, it converts the arguments automatically.
@@ -2130,7 +2429,7 @@ The result of the function execution.
 
 > **setActive**(`v`): `Promise`\<`void`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:171
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:116
 
 #### Parameters
 
@@ -2144,11 +2443,78 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:171
 
 ***
 
+### setup()?
+
+> `optional` **setup**(`this`, `options?`): `void` \| `Promise`\<`void`\>
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:356
+
+A lifecycle hook called once when the `ToolFunc` instance is **registered**, and again after
+it has been `dispose`d and re-registered. It is the exact inverse of [BaseFuncItem.dispose](../interfaces/BaseFuncItem.md#dispose).
+
+It allows for initial setup, state configuration, or property modification on the instance.
+The `this` context is the `ToolFunc` instance itself.
+
+The hook may return a `Promise`. When it does, the instance is *pending* until that promise
+settles: `run()` awaits it automatically, while `runSync()` refuses to execute and asks you to
+use `run()` / `await tool.ready` instead. Use `registerAsync()` when you want registration
+itself to wait for setup to finish.
+
+NOTE: this hook is only *invoked* by the `makeToolFuncLifecycle` ability — a plain `ToolFunc`
+stores it but never calls it. Install it once, on the registry class you actually use:
+`const Tools = makeToolFuncLifecycle(ToolFunc)`.
+
+Mutating `options` inside the hook still works (including after an `await`): the touched keys
+are re-applied through the very same `initialize`/`assign` pipeline that built the instance.
+A `scope` the hook provides — through `this.scope` or through the options object — is applied
+before a string `func` is compiled, and a scope *change* rebuilds it (see
+[BaseFuncItem.scope](../interfaces/BaseFuncItem.md#scope)).
+
+#### Parameters
+
+##### this
+
+[`ToolFunc`](ToolFunc.md)
+
+The `ToolFunc` instance the hook is bound to.
+
+##### options?
+
+[`FuncItem`](../interfaces/FuncItem.md)
+
+The configuration options for the function.
+
+#### Returns
+
+`void` \| `Promise`\<`void`\>
+
+#### Example
+
+```ts
+const Tools = makeToolFuncLifecycle(ToolFunc);
+const myFunc = new Tools({
+  name: 'myFunc',
+  customState: 'initial',
+  setup() {
+    // `this` is the myFunc instance
+    this.customState = 'configured';
+  }
+});
+myFunc.register(); // <- setup runs here, not in the constructor
+console.log(myFunc.customState); // Outputs: 'configured'
+```
+
+#### Inherited from
+
+[`ResClientTools`](ResClientTools.md).[`setup`](ResClientTools.md#setup)
+
+***
+
 ### subscribe()
 
 > **subscribe**(`events`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:180
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:131
 
 subscribe server event
 
@@ -2156,7 +2522,7 @@ subscribe server event
 
 ##### events
 
-`string` | `string`[]
+`string` \| `RegExp` \| `string`[]
 
 #### Returns
 
@@ -2168,7 +2534,7 @@ subscribe server event
 
 > **toJSON**(): `any`
 
-Defined in: [property-manager.js/src/abstract.d.ts:182](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L182)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:182
 
 #### Returns
 
@@ -2202,7 +2568,7 @@ Returns a date converted to a string using the current locale.
 
 > **toObject**(`options?`): `any`
 
-Defined in: [property-manager.js/src/abstract.d.ts:181](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/abstract.d.ts#L181)
+Defined in: property-manager.js/lib/abstract.d-BOda6\_iP.d.ts:181
 
 Convert the attributes to the json object
 
@@ -2246,7 +2612,7 @@ Returns a string representation of an object.
 
 > **unforwardEvent**(`events`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:203
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:154
 
 unforward local event(s) to server
 
@@ -2258,7 +2624,7 @@ Note: pls backendEventable(ClientTools or EventClient) first
 
 ##### events
 
-`string` | `string`[]
+`string` \| `string`[]
 
 #### Returns
 
@@ -2270,7 +2636,7 @@ Note: pls backendEventable(ClientTools or EventClient) first
 
 > **unregister**(`options?`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:763
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1144
 
 Removes the current `ToolFunc` instance from the static registry.
 
@@ -2278,9 +2644,9 @@ Removes the current `ToolFunc` instance from the static registry.
 
 ##### options?
 
-Unregistration options or a boolean force flag.
+`boolean` \| [`UnregisterOptions`](../interfaces/UnregisterOptions.md)
 
-`boolean` | [`UnregisterOptions`](../interfaces/UnregisterOptions.md)
+Unregistration options or a boolean force flag.
 
 #### Returns
 
@@ -2298,7 +2664,7 @@ The instance that was unregistered.
 
 > **unsubscribe**(`events`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:185
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:136
 
 unsubscribe server event
 
@@ -2306,7 +2672,7 @@ unsubscribe server event
 
 ##### events
 
-`string` | `string`[]
+`string` \| `RegExp` \| `string`[]
 
 #### Returns
 
@@ -2336,7 +2702,7 @@ Returns the primitive value of the specified object.
 
 > **with**(`ctx`): `this`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:542
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:813
 
 Returns an isolated instance with the provided context.
 
@@ -2364,7 +2730,7 @@ An isolated ToolFunc instance.
 
 > `protected` `static` **\_acquireDependencies**(`inst`, `stack?`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:740
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1079
 
 #### Parameters
 
@@ -2390,7 +2756,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:740
 
 > `protected` `static` **\_decRefCount**(`name`): `number`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:739
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1078
 
 #### Parameters
 
@@ -2408,11 +2774,79 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:739
 
 ***
 
+### \_dependencyReleaseOrder()
+
+> `protected` `static` **\_dependencyReleaseOrder**(`inst`): [`ToolFunc`](ToolFunc.md)[]
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1100
+
+**`Internal`**
+
+The dependencies of `inst`, in the order they must be released: **reverse declaration order**.
+
+A dependency is acquired — and therefore declared — before the tools that use it, and it must
+be released after them. Reversing the acquisition order is the one convention that keeps both
+directions correct: declare a dependency before the tool that uses it, and every dependency
+outlives everything that depends on it. Declaration order is also the acquisition order, so a
+single convention covers both ends of the lifetime.
+
+#### Parameters
+
+##### inst
+
+[`ToolFunc`](ToolFunc.md)
+
+#### Returns
+
+[`ToolFunc`](ToolFunc.md)[]
+
+#### Inherited from
+
+[`ResClientTools`](ResClientTools.md).[`_dependencyReleaseOrder`](ResClientTools.md#_dependencyreleaseorder)
+
+***
+
+### \_extractStack()
+
+> `protected` `static` **\_extractStack**(`options`): `Set`\<`string`\> \| `undefined`
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:991
+
+**`Internal`**
+
+Consumes the internal cycle-detection stack from a normalized options object.
+
+The stack (a `Set`) is a registration-call-scoped value carried internally via the
+'_stack' property (used by recursive dependency registration). It is extracted and
+removed so it never reaches instance state or serialization.
+
+#### Parameters
+
+##### options
+
+`any`
+
+The normalized options object (may be a ToolFunc instance).
+
+#### Returns
+
+`Set`\<`string`\> \| `undefined`
+
+The extracted stack, if any.
+
+#### Inherited from
+
+[`ResClientTools`](ResClientTools.md).[`_extractStack`](ResClientTools.md#_extractstack)
+
+***
+
 ### \_getRegistrationAction()
 
 > `protected` `static` **\_getRegistrationAction**(`name`, `override`): `"replace"` \| `"create"` \| `"shadow"` \| `"increment"`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:670
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:977
+
+**`Internal`**
 
 Analyzes the registration context and determines the appropriate action.
 
@@ -2448,7 +2882,7 @@ The determined registration action.
 
 > `protected` `static` **\_incRefCount**(`name`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:738
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1077
 
 #### Parameters
 
@@ -2466,24 +2900,53 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:738
 
 ***
 
-### \_normalizeArguments()
+### \_isStillHeld()
 
-> `protected` `static` **\_normalizeArguments**(`name`, `options?`): `any`
+> `protected` `static` **\_isStillHeld**(`name`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:643
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1088
 
 **`Internal`**
 
-Internal helper to normalize arguments from various input patterns.
-Priority: name (arg1) > options (arg2).
+Whether any tool currently registered in this layer names `name` in its `depends`.
+
+Only *live* tools are considered, so a dependency owned by a parent layer never keeps a
+locally-owned tool waiting — that tool's removal releases its own hold and stops there.
 
 #### Parameters
 
 ##### name
 
-Primary config.
+`string`
 
-`string` | `Function` | [`ToolFunc`](ToolFunc.md) | [`FuncItem`](../interfaces/FuncItem.md)
+#### Returns
+
+`boolean`
+
+#### Inherited from
+
+[`ResClientTools`](ResClientTools.md).[`_isStillHeld`](ResClientTools.md#_isstillheld)
+
+***
+
+### \_normalizeArguments()
+
+> `protected` `static` **\_normalizeArguments**(`name`, `options?`): `any`
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:937
+
+**`Internal`**
+
+Internal helper to normalize arguments from various input patterns.
+Priority: name (arg1) \> options (arg2).
+
+#### Parameters
+
+##### name
+
+`string` \| `Function` \| [`ToolFunc`](ToolFunc.md) \| [`FuncItem`](../interfaces/FuncItem.md)
+
+Primary config.
 
 ##### options?
 
@@ -2507,7 +2970,7 @@ Normalized options object.
 
 > `protected` `static` **\_normalizeRegisterArguments**(`name`, `options?`): [`RegisterOptions`](../interfaces/RegisterOptions.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:682
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1000
 
 **`Internal`**
 
@@ -2517,9 +2980,9 @@ Normalizes the arguments passed to the `register` method into a unified `Registe
 
 ##### name
 
-The primary identification or implementation.
+`string` \| `Function` \| [`ToolFunc`](ToolFunc.md) \| [`RegisterOptions`](../interfaces/RegisterOptions.md)
 
-`string` | `Function` | [`ToolFunc`](ToolFunc.md) | [`RegisterOptions`](../interfaces/RegisterOptions.md)
+The primary identification or implementation.
 
 ##### options?
 
@@ -2543,7 +3006,7 @@ A normalized options object ready for registration.
 
 > `static` **\_prepareContext**(`parentCtx?`, `ctx?`): [`ToolFuncContext`](../interfaces/ToolFuncContext.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:535
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:804
 
 **`Internal`**
 
@@ -2582,7 +3045,7 @@ DANGER - DO NOT "OPTIMIZE" UNLESS YOU UNDERSTAND:
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`_prepareContext`](ResClientTools.md#_preparecontext-2)
+[`ResClientTools`](ResClientTools.md).[`_prepareContext`](ResClientTools.md#_preparecontext-1)
 
 ***
 
@@ -2590,7 +3053,7 @@ DANGER - DO NOT "OPTIMIZE" UNLESS YOU UNDERSTAND:
 
 > `protected` `static` **\_releaseDependencies**(`inst`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:741
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1101
 
 #### Parameters
 
@@ -2605,6 +3068,37 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:741
 #### Inherited from
 
 [`ResClientTools`](ResClientTools.md).[`_releaseDependencies`](ResClientTools.md#_releasedependencies)
+
+***
+
+### \_releaseInstance()
+
+> `protected` `static` **\_releaseInstance**(`inst`): `void`
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1112
+
+**`Internal`**
+
+Finalizes an instance that has just been physically removed from this layer.
+
+The instance's own teardown comes **before** its dependencies are released: a dependency must
+outlive everything that uses it, so a dependent's `dispose` still finds a live dependency to
+give back what its `setup` took. The lifecycle ability overrides this to drive the `dispose`
+hook — and to wait for an asynchronous teardown — between the two steps.
+
+#### Parameters
+
+##### inst
+
+[`ToolFunc`](ToolFunc.md)
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+[`ResClientTools`](ResClientTools.md).[`_releaseInstance`](ResClientTools.md#_releaseinstance)
 
 ***
 
@@ -2649,7 +3143,7 @@ The source object from which to copy properties.
 
 ##### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`assign`](ResClientTools.md#assign-2)
+[`ResClientTools`](ResClientTools.md).[`assign`](ResClientTools.md#assign-1)
 
 #### Call Signature
 
@@ -2700,7 +3194,7 @@ The second source object from which to copy properties.
 
 ##### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`assign`](ResClientTools.md#assign-2)
+[`ResClientTools`](ResClientTools.md).[`assign`](ResClientTools.md#assign-1)
 
 #### Call Signature
 
@@ -2761,7 +3255,7 @@ The third source object from which to copy properties.
 
 ##### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`assign`](ResClientTools.md#assign-2)
+[`ResClientTools`](ResClientTools.md).[`assign`](ResClientTools.md#assign-1)
 
 #### Call Signature
 
@@ -2792,7 +3286,7 @@ One or more source objects from which to copy properties
 
 ##### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`assign`](ResClientTools.md#assign-2)
+[`ResClientTools`](ResClientTools.md).[`assign`](ResClientTools.md#assign-1)
 
 ***
 
@@ -2800,12 +3294,21 @@ One or more source objects from which to copy properties
 
 > `static` **clear**(): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:661
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:968
 
 Resets the local registry by clearing all registered items, aliases, and reference counts.
 
 In a hierarchical registry, this only clears properties "owned" by the current
 layer. Inherited items from parent registries remain visible through the prototype chain.
+
+Every tool this layer owns is released first, so its lifecycle actually runs: the tool — and
+the dependencies it solely holds — gives back whatever `setup` acquired. Swapping the tables
+alone would silently leak every one of them.
+
+Like `unregister()`, teardown is only *initiated*, never awaited: an asynchronous `dispose`
+cannot be waited for here, and since a dependency's release is chained behind its holder's, an
+asynchronous teardown is still in flight while the next tool goes down. Use `clearAsync()`
+(installed by the lifecycle ability) when the layer may hold asynchronous teardown.
 
 #### Returns
 
@@ -2814,6 +3317,52 @@ layer. Inherited items from parent registries remain visible through the prototy
 #### Inherited from
 
 [`ResClientTools`](ResClientTools.md).[`clear`](ResClientTools.md#clear)
+
+***
+
+### connect()
+
+> `static` **connect**\<`T`\>(`this`, `apiUrl`, `options?`): `T`
+
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:52
+
+Creates a scoped version of this Service class bound to a specific API URL.
+This allows the same service definition to be used with multiple backends or protocols
+without creating manual subclasses.
+
+#### Type Parameters
+
+##### T
+
+`T` *extends* *typeof* [`ClientTools`](../@isdk/namespaces/ClientTools/README.md)
+
+#### Parameters
+
+##### this
+
+`T`
+
+##### apiUrl
+
+`string`
+
+The target API URL.
+
+##### options?
+
+`any`
+
+Optional configuration for the transport or discovery.
+
+#### Returns
+
+`T`
+
+A new anonymous class inheriting from the current one, with its own apiUrl and items.
+
+#### Inherited from
+
+[`ResClientTools`](ResClientTools.md).[`connect`](ResClientTools.md#connect)
 
 ***
 
@@ -2831,9 +3380,9 @@ Creates an object that has the specified prototype or that has null prototype.
 
 ###### o
 
-Object to use as a prototype. May be null.
+`object` \| `null`
 
-`object` | `null`
+Object to use as a prototype. May be null.
 
 ##### Returns
 
@@ -2855,9 +3404,9 @@ Creates an object that has the specified prototype, and that optionally contains
 
 ###### o
 
-Object to use as a prototype. May be null
+`object` \| `null`
 
-`object` | `null`
+Object to use as a prototype. May be null
 
 ###### properties
 
@@ -2879,7 +3428,7 @@ JavaScript object that contains one or more property descriptors.
 
 > `static` **defineProperties**(`aTarget`, `aProperties`, `recreate?`): `any`
 
-Defined in: [property-manager.js/src/advance.d.ts:11](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/advance.d.ts#L11)
+Defined in: property-manager.js/lib/index.d.ts:95
 
 Adds one or more properties to an object, and/or modifies attributes of existing properties.
 
@@ -2903,7 +3452,7 @@ Adds one or more properties to an object, and/or modifies attributes of existing
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`defineProperties`](ResClientTools.md#defineproperties-2)
+[`ResClientTools`](ResClientTools.md).[`defineProperties`](ResClientTools.md#defineproperties-1)
 
 ***
 
@@ -2971,9 +3520,9 @@ Returns an array of key/values of the enumerable own properties of an object
 
 ###### o
 
-Object that contains the properties and methods. This can be an object that you created or an existing Document Object Model (DOM) object.
+\{\[`s`: `string`\]: `T`; \} \| `ArrayLike`\<`T`\>
 
-\{\[`s`: `string`\]: `T`; \} | `ArrayLike`\<`T`\>
+Object that contains the properties and methods. This can be an object that you created or an existing Document Object Model (DOM) object.
 
 ##### Returns
 
@@ -3009,9 +3558,9 @@ Object that contains the properties and methods. This can be an object that you 
 
 ### fetch()
 
-> `static` **fetch**(`name`, `objParam?`, ...`args?`): `Promise`\<`any`\>
+> `static` **fetch**(`name`, `objParam?`, ...`args`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:242
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:95
 
 #### Parameters
 
@@ -3023,7 +3572,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:242
 
 `any`
 
-##### args?
+##### args
 
 ...`any`[]
 
@@ -3033,7 +3582,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:242
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`fetch`](ResClientTools.md#fetch-2)
+[`ResClientTools`](ResClientTools.md).[`fetch`](ResClientTools.md#fetch-1)
 
 ***
 
@@ -3197,7 +3746,7 @@ An iterable object that contains key-value entries for properties and methods.
 
 > `static` **getAllByTag**(`tagName`): [`ToolFunc`](ToolFunc.md)[]
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:570
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:851
 
 Retrieves all registered functions that have a specific tag.
 
@@ -3225,7 +3774,7 @@ An array of matching `ToolFunc` instances.
 
 > `static` **getByTag**(`tagName`): [`ToolFunc`](ToolFunc.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:564
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:843
 
 Finds the first registered function that has a specific tag.
 
@@ -3251,9 +3800,9 @@ The first matching `ToolFunc` instance, or `undefined` if none is found.
 
 ### getFunc()
 
-> `static` **getFunc**(`name`): `any`
+> `static` **getFunc**(`name`): `Function` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:605
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:894
 
 Retrieves a bound, runnable function reference for a registered function.
 This reference is suitable for execution with an object of named parameters.
@@ -3268,13 +3817,13 @@ The name of the function.
 
 #### Returns
 
-`any`
+`Function` \| `undefined`
 
 A bound function reference, or `undefined` if not found.
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`getFunc`](ResClientTools.md#getfunc-2)
+[`ResClientTools`](ResClientTools.md).[`getFunc`](ResClientTools.md#getfunc-1)
 
 ***
 
@@ -3282,7 +3831,7 @@ A bound function reference, or `undefined` if not found.
 
 > `static` **getFuncWithPos**(`name`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:632
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:927
 
 Retrieves a bound, runnable function reference for a registered function.
 This reference is suitable for execution with positional arguments.
@@ -3303,7 +3852,7 @@ A bound function reference, or `undefined` if not found.
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`getFuncWithPos`](ResClientTools.md#getfuncwithpos-2)
+[`ResClientTools`](ResClientTools.md).[`getFuncWithPos`](ResClientTools.md#getfuncwithpos-1)
 
 ***
 
@@ -3429,7 +3978,7 @@ Object to retrieve the symbols from.
 
 > `static` **getProperties**(): `PropDescriptors`
 
-Defined in: [property-manager.js/src/advance.d.ts:10](https://github.com/snowyu/property-manager.js/blob/e9ebf4c62be9b6d84e5868ed098df041a53bb90a/src/advance.d.ts#L10)
+Defined in: property-manager.js/lib/index.d.ts:94
 
 get all properties descriptor include inherited.
 
@@ -3439,7 +3988,7 @@ get all properties descriptor include inherited.
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`getProperties`](ResClientTools.md#getproperties-2)
+[`ResClientTools`](ResClientTools.md).[`getProperties`](ResClientTools.md#getproperties-1)
 
 ***
 
@@ -3473,7 +4022,7 @@ The object that references the prototype.
 
 > `static` **hasAsyncFeature**(`feature`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:576
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:859
 
 Checks if any registered function has a specific asynchronous feature.
 
@@ -3493,7 +4042,7 @@ The async feature bit to check for.
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`hasAsyncFeature`](ResClientTools.md#hasasyncfeature-2)
+[`ResClientTools`](ResClientTools.md).[`hasAsyncFeature`](ResClientTools.md#hasasyncfeature-1)
 
 ***
 
@@ -3617,7 +4166,7 @@ Object to test.
 
 > `static` **isolateRegistry**(`options?`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:654
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:950
 
 Isolates the current registry layer by branching off its parent using prototype shadowing.
 
@@ -3724,7 +4273,7 @@ Object that contains the properties and methods. This can be an object that you 
 
 > `static` **list**(): [`Funcs`](../interfaces/Funcs.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:558
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:835
 
 Returns the complete map of all registered functions.
 
@@ -3736,7 +4285,7 @@ The map of `ToolFunc` instances.
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`list`](ResClientTools.md#list-2)
+[`ResClientTools`](ResClientTools.md).[`list`](ResClientTools.md#list-1)
 
 ***
 
@@ -3744,7 +4293,7 @@ The map of `ToolFunc` instances.
 
 > `static` **loadFrom**(`items?`, `options?`): `Promise`\<[`Funcs`](../interfaces/Funcs.md)\>
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:235
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:87
 
 Loads tool definitions from the remote server via the configured transport.
 This method populates the local `ToolFunc` registry with `ClientTools` stubs.
@@ -3761,7 +4310,9 @@ Optional map of tool function metadata.
 
 `any`
 
-Additional options for the discovery call (e.g., timeout).
+Additional options for the discovery call (e.g., timeout, apiUrl, headers).
+  类级 `fetchOptions`（如 `headers` 里的凭证）会作为默认值合并进来：发现端点是框架的内置 API，
+  装了身份策略后它同样要过认证。
 
 #### Returns
 
@@ -3775,9 +4326,9 @@ Additional options for the discovery call (e.g., timeout).
 
 ### loadFromSync()
 
-> `static` **loadFromSync**(`items`): `void`
+> `static` **loadFromSync**(`items`, `apiUrl?`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:241
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:94
 
 Synchronously loads tool definitions from a provided object, registering
 each one as a `ClientTools` instance.
@@ -3789,6 +4340,12 @@ each one as a `ClientTools` instance.
 [`Funcs`](../interfaces/Funcs.md)
 
 A map of tool function metadata, typically from a server.
+
+##### apiUrl?
+
+`string`
+
+The API URL to associate with these tools.
 
 #### Returns
 
@@ -3838,9 +4395,7 @@ Object to make non-extensible.
 
 > `static` **register**(`name`, `options`): `boolean` \| [`ToolFunc`](ToolFunc.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:718
-
-**`Internal`**
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1052
 
 Registers a `ToolFunc` instance into the registry.
 
@@ -3870,6 +4425,11 @@ The tool instance, function, or name to register.
 [`RegisterOptions`](../interfaces/RegisterOptions.md)
 
 Configuration or implementation for the tool.
+  The internal cycle-detection stack (a `Set`) may also be carried as `_stack` — either in this
+  options argument or in the first-arg config object (used by recursive dependency registration);
+  it is consumed and removed during normalization, never reaching the instance.
+  With the `(name, funcString, config)` form, an optional third `config` argument is accepted
+  that provides params/metadata defaults for the function-expression string.
 
 ##### Returns
 
@@ -3885,28 +4445,35 @@ or `false` if registration was ignored (e.g., ref-count increment only).
 ToolFunc.register('add', { func: (a, b) => a + b });
 
 // 2. Registering with shadowing permission in an isolated registry
-MyPluginTools.register('calc', { func: () => 2 }, { allowOverride: true });
+MyPluginTools.register('calc', { func: () => 2, allowOverride: true });
 
 // 3. Registering an existing ToolFunc instance
 const tool = new ToolFunc({ name: 'my-tool', func: () => 'ok' });
 ToolFunc.register(tool);
+
+// 4. Registering from a function-expression string (compiled at registration time)
+ToolFunc.register('add', '(a, b) => a + b');
+
+// 5. Same, with an optional config object describing params and metadata
+ToolFunc.register('add', '(a, b) => a + b', { params: [{ name: 'a' }, { name: 'b' }], description: 'Adds two numbers' });
+
+// 6. Registering a named function expression without an explicit name
+ToolFunc.register({ func: 'function greet(name) { return `Hi ${name}`; }' });
 ```
 
 ##### Throws
 
-If name is missing, or if an alias collision occurs without permission.
+`Error` If name is missing, or if an alias collision occurs without permission.
 
 ##### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`register`](ResClientTools.md#register-2)
+[`ResClientTools`](ResClientTools.md).[`register`](ResClientTools.md#register-1)
 
 #### Call Signature
 
 > `static` **register**(`func`, `options`): `boolean` \| [`ToolFunc`](ToolFunc.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:719
-
-**`Internal`**
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1053
 
 Registers a `ToolFunc` instance into the registry.
 
@@ -3934,6 +4501,11 @@ and enable clean group unregistration.
 [`RegisterOptions`](../interfaces/RegisterOptions.md)
 
 Configuration or implementation for the tool.
+  The internal cycle-detection stack (a `Set`) may also be carried as `_stack` — either in this
+  options argument or in the first-arg config object (used by recursive dependency registration);
+  it is consumed and removed during normalization, never reaching the instance.
+  With the `(name, funcString, config)` form, an optional third `config` argument is accepted
+  that provides params/metadata defaults for the function-expression string.
 
 ##### Returns
 
@@ -3949,28 +4521,35 @@ or `false` if registration was ignored (e.g., ref-count increment only).
 ToolFunc.register('add', { func: (a, b) => a + b });
 
 // 2. Registering with shadowing permission in an isolated registry
-MyPluginTools.register('calc', { func: () => 2 }, { allowOverride: true });
+MyPluginTools.register('calc', { func: () => 2, allowOverride: true });
 
 // 3. Registering an existing ToolFunc instance
 const tool = new ToolFunc({ name: 'my-tool', func: () => 'ok' });
 ToolFunc.register(tool);
+
+// 4. Registering from a function-expression string (compiled at registration time)
+ToolFunc.register('add', '(a, b) => a + b');
+
+// 5. Same, with an optional config object describing params and metadata
+ToolFunc.register('add', '(a, b) => a + b', { params: [{ name: 'a' }, { name: 'b' }], description: 'Adds two numbers' });
+
+// 6. Registering a named function expression without an explicit name
+ToolFunc.register({ func: 'function greet(name) { return `Hi ${name}`; }' });
 ```
 
 ##### Throws
 
-If name is missing, or if an alias collision occurs without permission.
+`Error` If name is missing, or if an alias collision occurs without permission.
 
 ##### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`register`](ResClientTools.md#register-2)
+[`ResClientTools`](ResClientTools.md).[`register`](ResClientTools.md#register-1)
 
 #### Call Signature
 
-> `static` **register**(`name`, `options?`, `_stack?`): `boolean` \| [`ToolFunc`](ToolFunc.md)
+> `static` **register**(`name`, `func`, `options?`): `boolean` \| [`ToolFunc`](ToolFunc.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:720
-
-**`Internal`**
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1054
 
 Registers a `ToolFunc` instance into the registry.
 
@@ -3991,21 +4570,24 @@ and enable clean group unregistration.
 
 ###### name
 
+`string`
+
 The tool instance, function, or name to register.
 
-`string` | `Function` | [`ToolFunc`](ToolFunc.md) | [`RegisterOptions`](../interfaces/RegisterOptions.md)
+###### func
+
+`string`
 
 ###### options?
 
 [`RegisterOptions`](../interfaces/RegisterOptions.md)
 
 Configuration or implementation for the tool.
-
-###### \_stack?
-
-`Set`\<`string`\>
-
-Used for cycle detection during recursive registration.
+  The internal cycle-detection stack (a `Set`) may also be carried as `_stack` — either in this
+  options argument or in the first-arg config object (used by recursive dependency registration);
+  it is consumed and removed during normalization, never reaching the instance.
+  With the `(name, funcString, config)` form, an optional third `config` argument is accepted
+  that provides params/metadata defaults for the function-expression string.
 
 ##### Returns
 
@@ -4021,20 +4603,107 @@ or `false` if registration was ignored (e.g., ref-count increment only).
 ToolFunc.register('add', { func: (a, b) => a + b });
 
 // 2. Registering with shadowing permission in an isolated registry
-MyPluginTools.register('calc', { func: () => 2 }, { allowOverride: true });
+MyPluginTools.register('calc', { func: () => 2, allowOverride: true });
 
 // 3. Registering an existing ToolFunc instance
 const tool = new ToolFunc({ name: 'my-tool', func: () => 'ok' });
 ToolFunc.register(tool);
+
+// 4. Registering from a function-expression string (compiled at registration time)
+ToolFunc.register('add', '(a, b) => a + b');
+
+// 5. Same, with an optional config object describing params and metadata
+ToolFunc.register('add', '(a, b) => a + b', { params: [{ name: 'a' }, { name: 'b' }], description: 'Adds two numbers' });
+
+// 6. Registering a named function expression without an explicit name
+ToolFunc.register({ func: 'function greet(name) { return `Hi ${name}`; }' });
 ```
 
 ##### Throws
 
-If name is missing, or if an alias collision occurs without permission.
+`Error` If name is missing, or if an alias collision occurs without permission.
 
 ##### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`register`](ResClientTools.md#register-2)
+[`ResClientTools`](ResClientTools.md).[`register`](ResClientTools.md#register-1)
+
+#### Call Signature
+
+> `static` **register**(`name`, `options?`): `boolean` \| [`ToolFunc`](ToolFunc.md)
+
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1055
+
+Registers a `ToolFunc` instance into the registry.
+
+This method supports multiple overloads and handles hierarchical registration,
+alias collision protection, and automatic dependency registration with cycle detection.
+
+### Hierarchical Behavior:
+- In an isolated registry, items are stored locally, shadowing parent items with the same name.
+- Alias consistency is enforced across the hierarchy: registering a colliding alias throws an error
+  unless `allowOverride.alias` is explicitly granted.
+
+### Circular Dependencies:
+Automatically detects and manages circular dependency chains using an internal stack.
+Reference counts are precisely managed (count=1 for back-edges) to prevent memory leaks
+and enable clean group unregistration.
+
+##### Parameters
+
+###### name
+
+`string` \| `Function` \| [`ToolFunc`](ToolFunc.md) \| [`RegisterOptions`](../interfaces/RegisterOptions.md)
+
+The tool instance, function, or name to register.
+
+###### options?
+
+[`RegisterOptions`](../interfaces/RegisterOptions.md)
+
+Configuration or implementation for the tool.
+  The internal cycle-detection stack (a `Set`) may also be carried as `_stack` — either in this
+  options argument or in the first-arg config object (used by recursive dependency registration);
+  it is consumed and removed during normalization, never reaching the instance.
+  With the `(name, funcString, config)` form, an optional third `config` argument is accepted
+  that provides params/metadata defaults for the function-expression string.
+
+##### Returns
+
+`boolean` \| [`ToolFunc`](ToolFunc.md)
+
+The registered ToolFunc instance on success (creation, shadowing, or override),
+or `false` if registration was ignored (e.g., ref-count increment only).
+
+##### Example
+
+```ts
+// 1. Registering with explicit name and function
+ToolFunc.register('add', { func: (a, b) => a + b });
+
+// 2. Registering with shadowing permission in an isolated registry
+MyPluginTools.register('calc', { func: () => 2, allowOverride: true });
+
+// 3. Registering an existing ToolFunc instance
+const tool = new ToolFunc({ name: 'my-tool', func: () => 'ok' });
+ToolFunc.register(tool);
+
+// 4. Registering from a function-expression string (compiled at registration time)
+ToolFunc.register('add', '(a, b) => a + b');
+
+// 5. Same, with an optional config object describing params and metadata
+ToolFunc.register('add', '(a, b) => a + b', { params: [{ name: 'a' }, { name: 'b' }], description: 'Adds two numbers' });
+
+// 6. Registering a named function expression without an explicit name
+ToolFunc.register({ func: 'function greet(name) { return `Hi ${name}`; }' });
+```
+
+##### Throws
+
+`Error` If name is missing, or if an alias collision occurs without permission.
+
+##### Inherited from
+
+[`ResClientTools`](ResClientTools.md).[`register`](ResClientTools.md#register-1)
 
 ***
 
@@ -4042,7 +4711,7 @@ If name is missing, or if an alias collision occurs without permission.
 
 > `static` **run**(`name`, `params?`, `ctx?`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:589
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:874
 
 Asynchronously executes a registered function by name with named parameters.
 
@@ -4077,11 +4746,11 @@ A promise or the direct result of the function's execution.
 
 #### Throws
 
-If the function with the given name is not found.
+`NotFoundError` If the function with the given name is not found.
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`run`](ResClientTools.md#run-2)
+[`ResClientTools`](ResClientTools.md).[`run`](ResClientTools.md#run-1)
 
 ***
 
@@ -4089,7 +4758,7 @@ If the function with the given name is not found.
 
 > `static` **runSync**(`name`, `params?`, `ctx?`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:598
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:885
 
 Synchronously executes a registered function by name with named parameters.
 
@@ -4121,11 +4790,11 @@ The result of the function's execution.
 
 #### Throws
 
-If the function with the given name is not found.
+`NotFoundError` If the function with the given name is not found.
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`runSync`](ResClientTools.md#runsync-2)
+[`ResClientTools`](ResClientTools.md).[`runSync`](ResClientTools.md#runsync-1)
 
 ***
 
@@ -4133,7 +4802,7 @@ If the function with the given name is not found.
 
 > `static` **runWithPos**(`name`, ...`params`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:617
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:908
 
 Asynchronously executes a function using positional arguments.
 
@@ -4162,11 +4831,11 @@ A promise or the direct result of the function's execution.
 
 #### Throws
 
-If the function with the given name is not found.
+`NotFoundError` If the function with the given name is not found.
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`runWithPos`](ResClientTools.md#runwithpos-2)
+[`ResClientTools`](ResClientTools.md).[`runWithPos`](ResClientTools.md#runwithpos-1)
 
 ***
 
@@ -4174,7 +4843,7 @@ If the function with the given name is not found.
 
 > `static` **runWithPosSync**(`name`, ...`params`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:625
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:918
 
 Synchronously executes a function using positional arguments.
 
@@ -4200,11 +4869,11 @@ The result of the function's execution.
 
 #### Throws
 
-If the function with the given name is not found.
+`NotFoundError` If the function with the given name is not found.
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`runWithPosSync`](ResClientTools.md#runwithpossync-2)
+[`ResClientTools`](ResClientTools.md).[`runWithPosSync`](ResClientTools.md#runwithpossync-1)
 
 ***
 
@@ -4258,9 +4927,9 @@ The object to change its prototype.
 
 ##### proto
 
-The value of the new prototype or null.
+`object` \| `null`
 
-`object` | `null`
+The value of the new prototype or null.
 
 #### Returns
 
@@ -4276,7 +4945,7 @@ The value of the new prototype or null.
 
 > `static` **setPubSubTransport**(`t?`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:162
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:102
 
 #### Parameters
 
@@ -4290,14 +4959,13 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:162
 
 ***
 
-### setTransport()
+### ~~setTransport()~~
 
 > `static` **setTransport**(`transport`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:227
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:72
 
-Injects the client-side transport implementation. This is a crucial step
-to enable communication with the server.
+Injects the client-side transport implementation.
 
 #### Parameters
 
@@ -4305,11 +4973,27 @@ to enable communication with the server.
 
 [`IClientToolTransport`](../interfaces/IClientToolTransport.md)
 
-The transport instance to use for all client-server communication.
+The transport instance to use.
 
 #### Returns
 
 `void`
+
+#### Deprecated
+
+V2 按 `apiUrl` 寻址，不必再往工具类上注入 transport。现在怎么写：
+
+  1）常规（只有地址）——transport 由 `RpcClientTransportManager` 按 scheme 自己建：
+     `const Srv = MyClientTools.connect('http://localhost:3000/api')`（或直接 `MyClientTools.apiUrl = '…'`），
+     再 `await Srv.loadFrom()`。自定义协议先 `RpcClientTransportManager.bindScheme('wechat', WechatClientTransport)`。
+
+  2）已经自己构造好了一个 transport（mailbox 要 `clientAddress`、自定义协议要带选项）：
+     `RpcClientTransportManager.instance.register(clientTransport)`，再 `MyClientTools.apiUrl = clientTransport.apiUrl`。
+
+本方法就是上面第 2 组（`register(transport)` + 把 `transport.apiUrl` 写进类的 `apiUrl`），
+只是它还会顺带调同样已废弃的 `transport.mount(Class)`（那个 mount 现在也只干一件事：把 apiUrl 写到类上）。
+区别只在绑定方式：旧写法把一个 transport
+全局绑到一个类上，多个后端就得互相覆盖；新写法里地址在类（或 `connect()` 出的子类）上，多个后端互不干扰。
 
 #### Inherited from
 
@@ -4321,7 +5005,7 @@ The transport instance to use for all client-server communication.
 
 > `static` **unregister**(`target`, `options?`): [`ToolFunc`](ToolFunc.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:737
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1076
 
 Unregisters a tool function implementation from the registry by its name, alias, or instance.
 
@@ -4332,15 +5016,23 @@ reaches zero, it is physically removed from the registry and its dependencies ar
 
 ##### target
 
-The name, alias, or implementation instance.
+`string` \| [`ToolFunc`](ToolFunc.md)
 
-`string` | [`ToolFunc`](ToolFunc.md)
+The name, alias, or implementation instance.
 
 ##### options?
 
-Options or a simple 'force' boolean flag.
+`boolean` \| [`UnregisterOptions`](../interfaces/UnregisterOptions.md)
 
-`boolean` | [`UnregisterOptions`](../interfaces/UnregisterOptions.md)
+Unregistration options, or a boolean shorthand for `{ force: true }`.
+  Recognized fields:
+  - `force`: If true, removes the tool immediately, ignoring the reference count
+    (default: `false`).
+  - `decrement`: How many registration holds to release — `'once'` (default) or `'all'`.
+  - `scope`: Hierarchical search scope —
+    `'local'` (default) only removes a tool owned by the current registry layer;
+    `'inherited'` searches up and removes the first match found in parents;
+    `'all'` removes every occurrence in the whole prototype chain.
 
 #### Returns
 
@@ -4350,7 +5042,7 @@ The unregistered ToolFunc instance, or `undefined` if not found.
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`unregister`](ResClientTools.md#unregister-2)
+[`ResClientTools`](ResClientTools.md).[`unregister`](ResClientTools.md#unregister-1)
 
 ***
 
@@ -4374,9 +5066,9 @@ Returns an array of values of the enumerable own properties of an object
 
 ###### o
 
-Object that contains the properties and methods. This can be an object that you created or an existing Document Object Model (DOM) object.
+\{\[`s`: `string`\]: `T`; \} \| `ArrayLike`\<`T`\>
 
-\{\[`s`: `string`\]: `T`; \} | `ArrayLike`\<`T`\>
+Object that contains the properties and methods. This can be an object that you created or an existing Document Object Model (DOM) object.
 
 ##### Returns
 
@@ -4414,7 +5106,7 @@ Object that contains the properties and methods. This can be an object that you 
 
 > `static` **with**(`ctx`): *typeof* [`ToolFunc`](ToolFunc.md)
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:515
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:784
 
 Returns a static proxy with the provided context.
 
@@ -4434,4 +5126,4 @@ A static proxy of ToolFunc class.
 
 #### Inherited from
 
-[`ResClientTools`](ResClientTools.md).[`with`](ResClientTools.md#with-2)
+[`ResClientTools`](ResClientTools.md).[`with`](ResClientTools.md#with-1)

@@ -8,7 +8,7 @@
 
 > `const` **RpcMethodsServerToolSchema**: `object`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:45
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:710
 
 ## Type Declaration
 

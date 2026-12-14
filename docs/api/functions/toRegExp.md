@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / toRegExp
 
-# Function: toRegExp()
+# ~~Function: toRegExp()~~
 
 > **toRegExp**(`value`): `RegExp`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/util-ex@2.5.2/node\_modules/util-ex/lib/to-regexp.d.ts:9
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/util-ex@2.7.1/node\_modules/util-ex/lib/to-regexp.d.ts:9
 
 create or clone RegExp
 
@@ -16,9 +16,9 @@ create or clone RegExp
 
 ### value
 
-create a new RegExp from.
+`string` \| `RegExp`
 
-`string` | `RegExp`
+create a new RegExp from.
 
 ## Returns
 

@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / parseYaml
 
-# Function: parseYaml()
+# ~~Function: parseYaml()~~
 
 > **parseYaml**(`content`, `options?`): `any`
 
-Defined in: @isdk/util/dist/index.d.ts:299
+Defined in: @isdk/util/dist/index.d.ts:391
 
 Parses a YAML string into a JavaScript object with optional custom tags.
 

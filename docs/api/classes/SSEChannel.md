@@ -6,7 +6,7 @@
 
 # Class: SSEChannel
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:56
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:35
 
 A class for creating Server-Sent Events (SSE) channels.
 
@@ -23,7 +23,7 @@ sseChannel.publish('Hello, world!', 'greeting')
 
 > **new SSEChannel**(`options?`): `SSEChannel`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:80
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:94
 
 Creates a new SSE channel.
 
@@ -45,7 +45,7 @@ The options for the SSE channel.
 
 > **\_active**: `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:57
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:36
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:57
 
 > **clients**: `Map`\<`string`, [`SSEClient`](../type-aliases/SSEClient.md)\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:58
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:37
 
 ***
 
@@ -61,7 +61,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:58
 
 > **messages**: `Record`\<`string`, `any`\>[]
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:59
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:38
 
 ***
 
@@ -69,7 +69,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:59
 
 > **nextID**: `number`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:60
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:39
 
 ***
 
@@ -77,15 +77,27 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:60
 
 > **options**: `Record`\<`string`, `any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:61
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:40
 
 ***
 
 ### pingTimer?
 
-> `optional` **pingTimer**: `Timeout`
+> `optional` **pingTimer?**: `Timeout`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:62
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:41
+
+***
+
+### resumable
+
+> **resumable**: `Map`\<`string`, \{ `events?`: `Events`; `expiresAt`: `number`; \}\>
+
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:47
+
+Sessions whose state survives a drop, keyed by the identity id the policy assigned.
+The live connection is gone as soon as the socket closes, so this is what carries
+over: the subscription list the session had, plus the window in which it may be.
 
 ## Accessors
 
@@ -95,7 +107,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:62
 
 > **get** **active**(): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:67
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:59
 
 Gets the active status of the channel.
 
@@ -109,7 +121,7 @@ True if the channel is active, false otherwise.
 
 > **set** **active**(`v`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:68
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:60
 
 ##### Parameters
 
@@ -127,7 +139,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:68
 
 > **clearClients**(): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:132
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:190
 
 Disconnects all clients from the SSE channel.
 
@@ -137,11 +149,46 @@ Disconnects all clients from the SSE channel.
 
 ***
 
+### closeSession()
+
+> **closeSession**(`c`, `reason?`): `void`
+
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:178
+
+End a session the *server* decided to end (`session.close()`), as opposed to a
+drop. With `closeSignal` on, the client is told first, so its stream can go
+CLOSED instead of reconnecting into a session that is already gone.
+
+The resume window is left as a drop leaves it: a client that has not opted into
+`closeSignal` behaves exactly as before and resumes, and one that has opted in
+never asks. Closing the window here would change the behaviour of clients that
+did not opt in.
+
+#### Parameters
+
+##### c
+
+[`SSEClient`](../type-aliases/SSEClient.md)
+
+The client whose session ends.
+
+##### reason?
+
+[`PubSubSessionCloseReason`](../type-aliases/PubSubSessionCloseReason.md)
+
+Carried on the notice; see [PubSubSessionCloseReason](../type-aliases/PubSubSessionCloseReason.md).
+
+#### Returns
+
+`void`
+
+***
+
 ### connect()
 
-> **connect**(`req`, `res`, `events?`, `clientId?`): [`SSEClient`](../type-aliases/SSEClient.md)
+> **connect**(`req`, `res`, `events?`, `identity?`): [`SSEClient`](../type-aliases/SSEClient.md)
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:123
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:150
 
 Establishes a new SSE connection with a client and adds it to the channel.
 
@@ -164,12 +211,21 @@ The server response object used to send events to the client.
 `Events`
 
 An array of event names or patterns that the client wants to subscribe to.
+  For a resumed session this is ignored: the list the session had at the drop is the
+  live truth (it absorbed every `$sub`/`$unsub`), while a reconnect URL only carries
+  the list from the *first* connect.
 
-##### clientId?
+##### identity?
 
-`string`
+[`RpcIdentity`](../interfaces/RpcIdentity.md)
 
-An optional unique identifier for the client. If not provided, one will be generated based on the client's IP and port.
+The session this request belongs to, as decided by the RPC
+  transport's `RpcIdentityPolicy` (`ctx.identity` on the `list` call that opened the
+  stream). Required: the channel never resolves identity itself, because a second
+  `match` would spend the resume credential twice and could land on a different
+  session than the control plane did. A client-supplied id is not a valid input here
+  — that is what keeps `$sub`/`$publish` from being aimed at someone else's session.
+  For a mount outside the RPC transport, get this from `resolveSSEIdentity`.
 
 #### Returns
 
@@ -177,9 +233,13 @@ An optional unique identifier for the client. If not provided, one will be gener
 
 The newly created client object representing the connected client.
 
+A session has one live stream. A connection that resumes a session whose stream is
+still live takes it over: the replaced stream is closed, so a publish is delivered
+once under that clientId and the session registry keeps pointing at the live stream.
+
 #### Throws
 
-An error if the channel is closed or if a client ID cannot be determined.
+An error if the channel is closed or if no identity was supplied.
 
 ***
 
@@ -187,9 +247,12 @@ An error if the channel is closed or if a client ID cannot be determined.
 
 > **disconnect**(`c`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:128
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:186
 
 Disconnects a client from the SSE channel and cleans up resources.
+
+A drop: no close notice, because the session stays resumable. Use
+[closeSession](#closesession) when the session itself is over.
 
 #### Parameters
 
@@ -209,7 +272,7 @@ The client to disconnect.
 
 > **getClient**(`clientId`): [`SSEClient`](../type-aliases/SSEClient.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:112
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:126
 
 Finds a client instance by its unique ID.
 
@@ -233,7 +296,7 @@ The matching SSEClient, or undefined if not found.
 
 > **getSubscriberCount**(): `number`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:142
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:200
 
 Gets the number of clients subscribed to the SSE channel.
 
@@ -245,11 +308,31 @@ Gets the number of clients subscribed to the SSE channel.
 
 ***
 
+### isResumable()
+
+> **isResumable**(`clientId`): `boolean`
+
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:52
+
+A session is resumable while its window is open.
+
+#### Parameters
+
+##### clientId
+
+`string`
+
+#### Returns
+
+`boolean`
+
+***
+
 ### listClients()
 
 > **listClients**(): `Record`\<`string`, `number`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:137
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:195
 
 Lists the clients connected to the SSE channel grouped by IP address.
 
@@ -265,7 +348,7 @@ Lists the clients connected to the SSE channel grouped by IP address.
 
 > **publish**(`data?`, `eventName?`, `target?`): `number` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:90
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:104
 
 Publishes data to the channel.
 
@@ -273,9 +356,9 @@ Publishes data to the channel.
 
 ##### data?
 
-The data to send. Can be a string or a serializable object.
+`string` \| `Record`\<`string`, `any`\>
 
-`string` | `Record`\<`string`, `any`\>
+The data to send. Can be a string or a serializable object.
 
 ##### eventName?
 
@@ -307,7 +390,7 @@ An error if the channel is closed.
 
 > **subscribe**(`clientId`, `events`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:99
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:113
 
 Adds event subscriptions to an active client.
 
@@ -337,7 +420,7 @@ An array of event names or patterns to add.
 
 > **unsubscribe**(`clientId`, `events`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:106
+Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:120
 
 Removes event subscriptions from an active client.
 

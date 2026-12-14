@@ -6,8 +6,8 @@
 
 # Interface: TaskAbortControllers
 
-Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1022
+Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1495
 
 ## Indexable
 
-\[`k`: `string` \| `number`\]: [`TaskAbortController`](../classes/TaskAbortController.md) \| `undefined`
+> \[`k`: `string` \| `number`\]: [`TaskAbortController`](../classes/TaskAbortController.md) \| `undefined`

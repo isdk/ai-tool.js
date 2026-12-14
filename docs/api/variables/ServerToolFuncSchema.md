@@ -8,11 +8,7 @@
 
 > `const` **ServerToolFuncSchema**: `object`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index-359784IS.d.ts:373
-
-**`Internal`**
-
-The schema definition for `ServerTools` properties.
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:664
 
 ## Type Declaration
 
@@ -32,7 +28,7 @@ The schema definition for `ServerTools` properties.
 
 ###### value
 
-`"get"` | `"post"` | `"put"` | `"delete"` | `"patch"` | `"list"` | `"res"`
+`"get"` \| `"post"` \| `"put"` \| `"delete"` \| `"patch"` \| `"list"` \| `"res"`
 
 ###### dest
 

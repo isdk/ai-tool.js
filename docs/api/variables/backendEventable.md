@@ -4,17 +4,17 @@
 
 [@isdk/ai-tool](../globals.md) / backendEventable
 
-# Variable: backendEventable()
+# Variable: backendEventable
 
 > `const` **backendEventable**: \<`T`\>(`targetClass?`, `options?`) => `T` & *typeof* `getEventableClass` & `T` *extends* (...`args`) => `any` ? `InstanceType`\<`T`\> : `T`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/index.d.ts:31
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:28
 
 ## Type Parameters
 
 ### T
 
-`T` *extends* `Function` \| (...`args`) => `any`
+`T` *extends* `Function` \| ((...`args`) => `any`)
 
 ## Parameters
 

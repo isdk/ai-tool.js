@@ -6,9 +6,9 @@
 
 # Function: prependNewlineIfMultiline()
 
-> **prependNewlineIfMultiline**(`text`): `string`
+> **prependNewlineIfMultiline**(`text`, `indent?`): `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prependNewlineIfMultiline.ts:18](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/prependNewlineIfMultiline.ts#L18)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prependNewlineIfMultiline.ts:19](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/prependNewlineIfMultiline.ts#L19)
 
 Prepends a newline character to the beginning of the input text if it is multiline and does not already start with a newline.
 
@@ -23,6 +23,12 @@ a newline character will be added at the beginning of the text.
 `string`
 
 The input string to check and potentially modify.
+
+### indent?
+
+`string` \| `number`
+
+The number of spaces or a string to use as indentation for the each line.
 
 ## Returns
 

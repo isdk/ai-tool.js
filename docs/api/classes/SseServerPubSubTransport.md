@@ -6,7 +6,7 @@
 
 # Class: SseServerPubSubTransport
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:249
+Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:31
 
 Defines the interface for a server-side PubSub transport layer.
 
@@ -23,7 +23,15 @@ connections, subscriptions, and message passing.
 
 ### Constructor
 
-> **new SseServerPubSubTransport**(): `SseServerPubSubTransport`
+> **new SseServerPubSubTransport**(`options?`): `SseServerPubSubTransport`
+
+Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:39
+
+#### Parameters
+
+##### options?
+
+[`SseServerPubSubTransportOptions`](../interfaces/SseServerPubSubTransportOptions.md)
 
 #### Returns
 
@@ -35,7 +43,7 @@ connections, subscriptions, and message passing.
 
 > `readonly` **name**: `"sse"` = `"sse"`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:250
+Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:32
 
 A unique, human-readable name for the transport (e.g., 'sse', 'websocket').
 
@@ -49,7 +57,7 @@ A unique, human-readable name for the transport (e.g., 'sse', 'websocket').
 
 > `readonly` **protocol**: `"sse"`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:251
+Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:33
 
 The protocol identifier.
 
@@ -63,7 +71,7 @@ The protocol identifier.
 
 > **connect**(`options?`): [`PubSubServerSession`](../interfaces/PubSubServerSession.md)
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:256
+Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:40
 
 Connects a client, establishing a persistent communication channel.
 
@@ -76,14 +84,26 @@ For protocols like SSE, initial events can be passed to be subscribed to at conn
 ##### options?
 
 A container for transport-specific parameters, including optional initial events.
+  `identity` is the session this request belongs to, as decided by the RPC transport's
+  `RpcIdentityPolicy` (`ctx.identity` on the call that opened the stream). A
+  client-supplied `clientId` is not adopted — that is what keeps `$sub`/`$publish`
+  from being aimed at someone else's session.
 
 ###### clientId?
 
 `string`
 
+Deprecated: a client-supplied id is never adopted. See `identity`.
+
 ###### events?
 
 `string`[]
+
+###### identity?
+
+[`RpcIdentity`](../interfaces/RpcIdentity.md)
+
+The session this request belongs to, as decided by the RPC transport (`ctx.identity`).
 
 ###### req
 
@@ -105,15 +125,36 @@ A `PubSubServerSession` object representing the newly connected client session.
 
 ***
 
-### getSessionFromReq()
+### getSessionFromIdentity()
+
+> **getSessionFromIdentity**(`identityId?`): [`PubSubServerSession`](../interfaces/PubSubServerSession.md) \| `undefined`
+
+Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:53
+
+The session belonging to an identity the policy resolved — the lookup `$sub`,
+`$unsub` and `$publish` should use.
+
+#### Parameters
+
+##### identityId?
+
+`string`
+
+#### Returns
+
+[`PubSubServerSession`](../interfaces/PubSubServerSession.md) \| `undefined`
+
+#### Implementation of
+
+[`IPubSubServerTransport`](../interfaces/IPubSubServerTransport.md).[`getSessionFromIdentity`](../interfaces/IPubSubServerTransport.md#getsessionfromidentity)
+
+***
+
+### ~~getSessionFromReq()~~
 
 > **getSessionFromReq**(`req`): [`PubSubServerSession`](../interfaces/PubSubServerSession.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:262
-
-Optional. Finds and returns a session based on a request object.
-This is used by higher-level tools to find the correct session
-for operations like adding a subscription via a generic RPC call.
+Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:59
 
 #### Parameters
 
@@ -121,13 +162,15 @@ for operations like adding a subscription via a generic RPC call.
 
 `IncomingMessage`
 
-The request object (e.g., http.IncomingMessage or Electron.IpcMainEvent).
-
 #### Returns
 
 [`PubSubServerSession`](../interfaces/PubSubServerSession.md) \| `undefined`
 
-The corresponding session, or undefined if not found.
+#### Deprecated
+
+Reads the self-reported `rpc-client-id` header, which is the value an
+identity policy exists to stop trusting. Use `getSessionFromIdentity(ctx.identity.id)`;
+with no policy installed, `ctx.clientId` carries the same header value anyway.
 
 #### Implementation of
 
@@ -139,7 +182,7 @@ The corresponding session, or undefined if not found.
 
 > **onConnection**(`cb`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:268
+Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:65
 
 Registers a callback to be invoked when a new client connection is established
 and a session is created.
@@ -166,7 +209,7 @@ The callback function that receives the new `PubSubServerSession`.
 
 > **onDisconnect**(`cb`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:269
+Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:66
 
 Registers a callback to be invoked when a client disconnects.
 
@@ -193,7 +236,7 @@ The callback function that receives the `PubSubServerSession` of the
 
 > **publish**(`event`, `data`, `target?`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:265
+Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:62
 
 Publishes an event from the server to connected clients.
 
@@ -240,7 +283,7 @@ A single `PubSubClientId` or an array of IDs to
 
 > **subscribe**(`session`, `events`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:263
+Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:60
 
 Subscribes a client session to one or more events.
 
@@ -276,7 +319,7 @@ An array of event names to subscribe to.
 
 > **unsubscribe**(`session`, `events`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:264
+Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:61
 
 Unsubscribes a client session from one or more events.
 

@@ -8,7 +8,7 @@
 
 > **TemplateArgProcessor**(`ctx`): `Promise`\<\{ `[CMD_ARG_PROCESSOR_RESULT]`: `any`[]; \} \| `undefined`\>
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/processors.ts:63](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/command-parser/processors.ts#L63)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/processors.ts:63](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/processors.ts#L63)
 
 Template variable processor (TemplateArgProcessor).
 

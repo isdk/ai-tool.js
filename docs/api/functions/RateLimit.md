@@ -4,15 +4,16 @@
 
 [@isdk/ai-tool](../globals.md) / RateLimit
 
-# Function: RateLimit()
+# ~~Function: RateLimit()~~
 
 > **RateLimit**(`rps`, `options?`): () => `Promise`\<`void`\>
 
-Defined in: @isdk/util/dist/index.d.ts:976
+Defined in: @isdk/util/dist/index.d.ts:1298
 
-创建一个速率限制器函数（Rate Limiter）。
-当调用频率超过设定的 `rps`（每秒请求数）时，该函数会通过 Promise 阻塞调用方，
-并在调用率回到限制范围内时解析。
+Creates a rate limiter function.
+
+When the call frequency exceeds the configured `rps` (requests per second), the function
+blocks the caller via a Promise, resolving once the rate is back within the limit.
 
 ## Parameters
 
@@ -20,45 +21,42 @@ Defined in: @isdk/util/dist/index.d.ts:976
 
 `number`
 
-限制的速率。默认单位时间内允许的请求数。
+The rate limit. Number of requests allowed per time window.
 
 ### options?
 
-配置项。
+Configuration options.
 
 #### timeUnit?
 
 `number`
 
-时间窗口大小（毫秒）。默认为 1000ms。
+Time window in milliseconds. Defaults to 1000ms.
 
 #### uniformDistribution?
 
 `boolean`
 
-是否强制离散均匀分布。
-   - 若为 `false`（默认）：允许在时间窗口开始时立即耗尽所有配额，然后暂停直到窗口结束。
-   - 若为 `true`：将配额均匀分配到时间窗口内（例如 5 rps 会每 200ms 允许一次请求）。
-     在流量持续且快速的场景下（如读取文件）建议开启，以避免瞬时突发流量。
+Whether to enforce uniform distribution.
+  - `false` (default): Allows bursting all quota at the start of the time window, then pauses until the window ends.
+  - `true`: Spreads the quota evenly across the time window (e.g., 5 rps allows one request every 200ms).
+    Recommended for sustained high-throughput scenarios (like reading files) to avoid burst spikes.
 
 ## Returns
 
-返回一个异步限流函数，调用该函数即可实现限流。
+An async rate-limited function. Call it to respect the rate limit.
 
-示例：
+() => `Promise`\<`void`\>
+
+## Example
+
 ```ts
-const lim = RateLimit(5); // 限制为 5 次/秒
+const lim = RateLimit(5); // Limit to 5 requests/second
 
-async function processItems(items) {
+async function processItems(items: string[]) {
   for (const item of items) {
-    await lim(); // 可能会在这里阻塞
+    await lim(); // May block here
     await handle(item);
   }
 }
 ```
-
-> (): `Promise`\<`void`\>
-
-### Returns
-
-`Promise`\<`void`\>

@@ -4,7 +4,7 @@
 
 [@isdk/ai-tool](../globals.md) / xxhashAsStr
 
-# Function: xxhashAsStr()
+# ~~Function: xxhashAsStr()~~
 
 > **xxhashAsStr**(`value`, `hashAlgo?`, `seed?`): `string`
 
@@ -19,9 +19,9 @@ resulting byte array into a compact, URL-friendly string.
 
 ### value
 
-The value to hash (string or Uint8Array).
+`string` \| `Uint8Array`\<`ArrayBufferLike`\>
 
-`string` | `Uint8Array`\<`ArrayBufferLike`\>
+The value to hash (string or Uint8Array).
 
 ### hashAlgo?
 

@@ -6,22 +6,23 @@
 
 # Class: Semaphore
 
-Defined in: @isdk/util/dist/index.d.ts:903
+Defined in: @isdk/util/dist/index.d.ts:1222
 
-计数信号量（Semaphore）实现。
-扩展自二进制信号量，允许指定最大并发数（`maxConcurrency`）。
-支持可选的就绪检查（`isReadyFn`）。
+Counting Semaphore implementation.
 
-示例用法：
+Extends the binary semaphore to allow a configurable maximum concurrency (`maxConcurrency`).
+Supports an optional readiness check (`isReadyFn`).
 
-```typescript
-const semaphore = new Semaphore(5); // 允许 5 个并发操作
+## Example
 
-async function fetchData(id) {
+```ts
+const semaphore = new Semaphore(5); // Allow 5 concurrent operations
+
+async function fetchData(id: number) {
   const release = await semaphore.acquire();
   try {
-    console.log(`正在获取数据 ${id}, 等待中: ${semaphore.pendingCount}`);
-    // ... 异步操作
+    console.log(`Fetching data ${id}, pending: ${semaphore.pendingCount}`);
+    // ... async operation
   } finally {
     release();
   }
@@ -38,23 +39,23 @@ async function fetchData(id) {
 
 > **new Semaphore**(`maxConcurrency`, `options?`): `Semaphore`
 
-Defined in: @isdk/util/dist/index.d.ts:917
+Defined in: @isdk/util/dist/index.d.ts:1236
 
-创建一个计数信号量实例。
+Creates a new counting semaphore instance.
 
 #### Parameters
 
 ##### maxConcurrency
 
-最大并发数，或者包含并发设置的配置对象。
+`number` \| [`SemaphoreOptions`](../interfaces/SemaphoreOptions.md)
 
-`number` | [`SemaphoreOptions`](../interfaces/SemaphoreOptions.md)
+The maximum concurrency, or a configuration object containing concurrency settings.
 
 ##### options?
 
 [`SemaphoreOptions`](../interfaces/SemaphoreOptions.md)
 
-配置选项。
+Additional configuration options.
 
 #### Returns
 
@@ -62,7 +63,7 @@ Defined in: @isdk/util/dist/index.d.ts:917
 
 #### Throws
 
-如果未指定有效并发数则抛出错误。
+If no valid concurrency is specified.
 
 #### Overrides
 
@@ -74,9 +75,9 @@ Defined in: @isdk/util/dist/index.d.ts:917
 
 > `protected` **\_activeCount**: `number`
 
-Defined in: @isdk/util/dist/index.d.ts:764
+Defined in: @isdk/util/dist/index.d.ts:1076
 
-记录当前活跃的（已获取但未释放）操作总数。
+The total count of active (acquired but not released) operations.
 
 #### Inherited from
 
@@ -86,11 +87,11 @@ Defined in: @isdk/util/dist/index.d.ts:764
 
 ### emitter
 
-> `protected` **emitter**: [`EventEmitter`](EventEmitter.md)
+> `protected` **emitter**: `EventEmitter`
 
-Defined in: @isdk/util/dist/index.d.ts:752
+Defined in: @isdk/util/dist/index.d.ts:1064
 
-内部事件触发器，用于协调释放和分发逻辑。
+Internal event emitter for coordinating release and dispatch logic.
 
 #### Inherited from
 
@@ -102,9 +103,9 @@ Defined in: @isdk/util/dist/index.d.ts:752
 
 > `protected` **free**: `Deque`\<`any`\>
 
-Defined in: @isdk/util/dist/index.d.ts:907
+Defined in: @isdk/util/dist/index.d.ts:1226
 
-存储空闲令牌的队列。
+Queue of free tokens.
 
 #### Overrides
 
@@ -112,13 +113,13 @@ Defined in: @isdk/util/dist/index.d.ts:907
 
 ***
 
-### initTokenFn()
+### initTokenFn
 
 > `protected` **initTokenFn**: (`token?`) => `void`
 
-Defined in: @isdk/util/dist/index.d.ts:760
+Defined in: @isdk/util/dist/index.d.ts:1072
 
-令牌初始化函数。
+Token initialization function.
 
 #### Parameters
 
@@ -140,9 +141,9 @@ Defined in: @isdk/util/dist/index.d.ts:760
 
 > `readonly` **maxConcurrency**: `number`
 
-Defined in: @isdk/util/dist/index.d.ts:905
+Defined in: @isdk/util/dist/index.d.ts:1224
 
-最大并发限制。
+The maximum concurrency limit.
 
 ***
 
@@ -150,9 +151,9 @@ Defined in: @isdk/util/dist/index.d.ts:905
 
 > `protected` **paused**: `boolean`
 
-Defined in: @isdk/util/dist/index.d.ts:762
+Defined in: @isdk/util/dist/index.d.ts:1074
 
-记录当前是否处于暂停状态。
+Whether the semaphore is currently paused.
 
 #### Inherited from
 
@@ -160,13 +161,13 @@ Defined in: @isdk/util/dist/index.d.ts:762
 
 ***
 
-### pauseFn()?
+### pauseFn?
 
-> `protected` `optional` **pauseFn**: () => `void`
+> `protected` `optional` **pauseFn?**: () => `void`
 
-Defined in: @isdk/util/dist/index.d.ts:756
+Defined in: @isdk/util/dist/index.d.ts:1068
 
-获取积压时的暂停回调。
+Pause callback invoked when the backlog accumulates.
 
 #### Returns
 
@@ -178,13 +179,13 @@ Defined in: @isdk/util/dist/index.d.ts:756
 
 ***
 
-### resumeFn()?
+### resumeFn?
 
-> `protected` `optional` **resumeFn**: () => `void`
+> `protected` `optional` **resumeFn?**: () => `void`
 
-Defined in: @isdk/util/dist/index.d.ts:758
+Defined in: @isdk/util/dist/index.d.ts:1070
 
-恢复处理的回调。
+Resume callback invoked when capacity becomes available.
 
 #### Returns
 
@@ -200,9 +201,9 @@ Defined in: @isdk/util/dist/index.d.ts:758
 
 > `protected` **useDefaultTokens**: `boolean`
 
-Defined in: @isdk/util/dist/index.d.ts:754
+Defined in: @isdk/util/dist/index.d.ts:1066
 
-标记是否使用默认的令牌初始化函数。
+Whether the default token initialization function is being used.
 
 #### Inherited from
 
@@ -214,9 +215,9 @@ Defined in: @isdk/util/dist/index.d.ts:754
 
 > `readonly` **waiting**: `Deque`\<[`SemaphoreTaskItem`](../interfaces/SemaphoreTaskItem.md) \| `undefined`\>
 
-Defined in: @isdk/util/dist/index.d.ts:748
+Defined in: @isdk/util/dist/index.d.ts:1060
 
-存储等待获取令牌的任务队列。
+The queue of tasks waiting to acquire the semaphore.
 
 #### Inherited from
 
@@ -230,18 +231,19 @@ Defined in: @isdk/util/dist/index.d.ts:748
 
 > **get** **activeCount**(): `number`
 
-Defined in: @isdk/util/dist/index.d.ts:874
+Defined in: @isdk/util/dist/index.d.ts:1193
 
-获取所有活跃操作的总数。
-包含：
-- 正在队列中等待获取信号量的操作（`pendingCount`）。
-- 已经成功获取信号量但尚未释放的操作。
+Gets the total number of active operations.
+
+Includes:
+- Operations waiting in the queue to acquire the semaphore (`pendingCount`).
+- Operations that have successfully acquired but not yet released.
 
 ##### Returns
 
 `number`
 
-活跃操作的总数。
+The total number of active operations.
 
 #### Inherited from
 
@@ -255,15 +257,15 @@ Defined in: @isdk/util/dist/index.d.ts:874
 
 > **get** **pendingCount**(): `number`
 
-Defined in: @isdk/util/dist/index.d.ts:880
+Defined in: @isdk/util/dist/index.d.ts:1199
 
-获取当前在等待队列中的调用方数量。
+Gets the number of callers currently waiting in the queue.
 
 ##### Returns
 
 `number`
 
-等待中的 Promise 数量。
+The number of pending Promises.
 
 #### Inherited from
 
@@ -275,11 +277,11 @@ Defined in: @isdk/util/dist/index.d.ts:880
 
 > **\_dispatchTask**(`task`, `options?`): `void`
 
-Defined in: @isdk/util/dist/index.d.ts:805
+Defined in: @isdk/util/dist/index.d.ts:1118
 
 **`Internal`**
 
-将令牌分发给等待的任务。
+Dispatches a token to a waiting task.
 
 #### Parameters
 
@@ -287,13 +289,13 @@ Defined in: @isdk/util/dist/index.d.ts:805
 
 [`SemaphoreTaskItem`](../interfaces/SemaphoreTaskItem.md)
 
-等待中的任务项。
+The waiting task item.
 
 ##### options?
 
 [`BinarySemaphoreReleaseOptions`](../interfaces/BinarySemaphoreReleaseOptions.md)
 
-释放时传递的选项。
+Options passed during release.
 
 #### Returns
 
@@ -309,12 +311,12 @@ Defined in: @isdk/util/dist/index.d.ts:805
 
 > **\_newReleaser**(`options?`): `BinarySemaphoreReleaserFunc`
 
-Defined in: @isdk/util/dist/index.d.ts:797
+Defined in: @isdk/util/dist/index.d.ts:1110
 
 **`Internal`**
 
-创建一个新的释放函数。
-确保释放逻辑只被执行一次，并携带相关的释放选项。
+Creates a new release function.
+Ensures the release logic is only executed once and carries the relevant release options.
 
 #### Parameters
 
@@ -322,13 +324,13 @@ Defined in: @isdk/util/dist/index.d.ts:797
 
 [`BinarySemaphoreReleaseOptions`](../interfaces/BinarySemaphoreReleaseOptions.md)
 
-释放选项。
+Release options.
 
 #### Returns
 
 `BinarySemaphoreReleaserFunc`
 
-返回一个可调用的释放函数。
+A callable release function.
 
 #### Inherited from
 
@@ -340,10 +342,11 @@ Defined in: @isdk/util/dist/index.d.ts:797
 
 > **abort**(`reason?`): `void`
 
-Defined in: @isdk/util/dist/index.d.ts:865
+Defined in: @isdk/util/dist/index.d.ts:1183
 
-中止所有正在等待的任务。
-所有在等待队列中的 Promise 将被拒绝并抛出 `AbortError`。
+Aborts all waiting tasks.
+
+All Promises in the waiting queue will be rejected with an `AbortError`.
 
 #### Parameters
 
@@ -351,7 +354,7 @@ Defined in: @isdk/util/dist/index.d.ts:865
 
 `any`
 
-中止的原因。
+The reason for aborting.
 
 #### Returns
 
@@ -367,18 +370,19 @@ Defined in: @isdk/util/dist/index.d.ts:865
 
 > **acquire**(`options?`): `Promise`\<`BinarySemaphoreReleaserFunc`\>
 
-Defined in: @isdk/util/dist/index.d.ts:842
+Defined in: @isdk/util/dist/index.d.ts:1157
 
-获取信号量。
-如果信号量当前可用，将立即解析。否则，调用方将被加入等待队列，
-直到有令牌被释放。
+Acquires the semaphore.
 
-逻辑流程：
-1. 增加活跃计数。
-2. 尝试通过 `tryAcquire` 立即获取令牌。
-3. 如果 `tryAcquire` 返回的是异步结果（通过 `isAsync` 判断），则等待其解析。
-4. 如果最终未获得令牌，则将任务推入 `waiting` 队列，并处理可选的 `AbortSignal`。
-5. 如果此时是队列中的第一个任务且定义了 `pauseFn`，则触发暂停回调。
+If the semaphore is currently available, the promise resolves immediately.
+Otherwise, the caller is added to the waiting queue until a token is released.
+
+Flow:
+1. Increments the active count.
+2. Attempts immediate token acquisition via `tryAcquire`.
+3. If `tryAcquire` returns an async result (detected by `isAsync`), waits for it to resolve.
+4. If no token is obtained, pushes the task into the `waiting` queue and handles optional `AbortSignal`.
+5. If this is the first task in the queue and `pauseFn` is defined, triggers the pause callback.
 
 #### Parameters
 
@@ -386,13 +390,13 @@ Defined in: @isdk/util/dist/index.d.ts:842
 
 [`BinarySemaphoreAcquireOptions`](../interfaces/BinarySemaphoreAcquireOptions.md)
 
-获取选项，可包含 `signal` 用于取消。
+Acquire options, may include `signal` for cancellation.
 
 #### Returns
 
 `Promise`\<`BinarySemaphoreReleaserFunc`\>
 
-解析为释放函数（`BinarySemaphoreReleaserFunc`）的 Promise。
+A Promise that resolves to a release function (`BinarySemaphoreReleaserFunc`).
 
 #### Inherited from
 
@@ -404,16 +408,17 @@ Defined in: @isdk/util/dist/index.d.ts:842
 
 > **drain**(): `Promise`\<`any`[]\>
 
-Defined in: @isdk/util/dist/index.d.ts:948
+Defined in: @isdk/util/dist/index.d.ts:1269
 
-消耗掉所有并发槽位，确保当前没有其他操作正在运行。
-常用于在关键操作前清空并发环境。
+Drains all concurrent slots, ensuring no other operations are running.
+
+Useful for clearing the concurrency environment before a critical operation.
 
 #### Returns
 
 `Promise`\<`any`[]\>
 
-解析为包含所有令牌数组的 Promise。
+A Promise resolving to an array of all acquired tokens.
 
 #### Overrides
 
@@ -425,9 +430,9 @@ Defined in: @isdk/util/dist/index.d.ts:948
 
 > **init**(`options`): `void`
 
-Defined in: @isdk/util/dist/index.d.ts:788
+Defined in: @isdk/util/dist/index.d.ts:1101
 
-初始化事件监听。在构造函数中被调用。
+Initializes event listeners. Called in the constructor.
 
 #### Parameters
 
@@ -435,7 +440,7 @@ Defined in: @isdk/util/dist/index.d.ts:788
 
 [`BinarySemaphoreOptions`](../interfaces/BinarySemaphoreOptions.md)
 
-配置选项。
+Configuration options.
 
 #### Returns
 
@@ -451,9 +456,9 @@ Defined in: @isdk/util/dist/index.d.ts:788
 
 > **initFree**(`options`): `void`
 
-Defined in: @isdk/util/dist/index.d.ts:922
+Defined in: @isdk/util/dist/index.d.ts:1241
 
-初始化令牌池，填充至最大并发数。
+Initializes the token pool, filling it to the maximum concurrency.
 
 #### Parameters
 
@@ -461,7 +466,7 @@ Defined in: @isdk/util/dist/index.d.ts:922
 
 [`SemaphoreOptions`](../interfaces/SemaphoreOptions.md)
 
-配置选项。
+Configuration options.
 
 #### Returns
 
@@ -477,9 +482,9 @@ Defined in: @isdk/util/dist/index.d.ts:922
 
 > **lock**(`options?`): `any`
 
-Defined in: @isdk/util/dist/index.d.ts:941
+Defined in: @isdk/util/dist/index.d.ts:1261
 
-从空闲令牌池中取出一个令牌。
+Takes a token from the free token pool.
 
 #### Parameters
 
@@ -487,13 +492,13 @@ Defined in: @isdk/util/dist/index.d.ts:941
 
 [`BinarySemaphoreAcquireOptions`](../interfaces/BinarySemaphoreAcquireOptions.md)
 
-获取选项。
+Acquire options.
 
 #### Returns
 
 `any`
 
-如果池中不为空则返回一个令牌，否则返回 undefined。
+A token if the pool is not empty, otherwise `undefined`.
 
 #### Overrides
 
@@ -505,10 +510,11 @@ Defined in: @isdk/util/dist/index.d.ts:941
 
 > **onReleased**(`options?`): `void`
 
-Defined in: @isdk/util/dist/index.d.ts:783
+Defined in: @isdk/util/dist/index.d.ts:1096
 
-当信号量被释放时执行的内部处理逻辑。
-检查等待队列，如果有任务则分发令牌；否则将令牌归还至空闲池，并视情况调用 `resumeFn`。
+Internal handler executed when the semaphore is released.
+Checks the waiting queue: if there is a task, dispatches the token to it;
+otherwise, returns the token to the free pool and conditionally calls `resumeFn`.
 
 #### Parameters
 
@@ -516,7 +522,7 @@ Defined in: @isdk/util/dist/index.d.ts:783
 
 [`BinarySemaphoreReleaseOptions`](../interfaces/BinarySemaphoreReleaseOptions.md)
 
-释放选项，可能包含令牌。
+Release options, may include a token.
 
 #### Returns
 
@@ -532,11 +538,12 @@ Defined in: @isdk/util/dist/index.d.ts:783
 
 > **release**(`options?`): `void`
 
-Defined in: @isdk/util/dist/index.d.ts:850
+Defined in: @isdk/util/dist/index.d.ts:1166
 
-释放信号量，增加可用执行槽位。
-如果等待队列中有任务，将触发下一个任务的执行。
-此方法会减少 `activeCount` 并发出 'release' 事件。
+Releases the semaphore, incrementing available execution slots.
+
+If there are tasks in the waiting queue, the next task will be dispatched.
+This method decrements `activeCount` and emits a `'release'` event.
 
 #### Parameters
 
@@ -544,7 +551,7 @@ Defined in: @isdk/util/dist/index.d.ts:850
 
 [`BinarySemaphoreReleaseOptions`](../interfaces/BinarySemaphoreReleaseOptions.md)
 
-释放选项。
+Release options.
 
 #### Returns
 
@@ -560,10 +567,11 @@ Defined in: @isdk/util/dist/index.d.ts:850
 
 > **tryAcquire**(`options?`): `any`
 
-Defined in: @isdk/util/dist/index.d.ts:930
+Defined in: @isdk/util/dist/index.d.ts:1250
 
-尝试获取令牌，包含就绪状态检查。
-如果定义了 `isReadyFn`，将先调用它。
+Attempts to acquire a token, including the readiness check.
+
+If `isReadyFn` is defined, it will be called first. The acquisition only proceeds if it returns `true`.
 
 #### Parameters
 
@@ -571,13 +579,13 @@ Defined in: @isdk/util/dist/index.d.ts:930
 
 [`BinarySemaphoreAcquireOptions`](../interfaces/BinarySemaphoreAcquireOptions.md)
 
-获取选项。
+Acquire options.
 
 #### Returns
 
 `any`
 
-可能返回令牌、Promise（当就绪检查为异步时）或 undefined。
+A token, a Promise (when the readiness check is async), or `undefined`.
 
 #### Overrides
 
@@ -589,9 +597,9 @@ Defined in: @isdk/util/dist/index.d.ts:930
 
 > **unlock**(`token?`): `void`
 
-Defined in: @isdk/util/dist/index.d.ts:935
+Defined in: @isdk/util/dist/index.d.ts:1255
 
-将令牌归还至空闲令牌池。
+Returns a token to the free token pool.
 
 #### Parameters
 
@@ -599,7 +607,7 @@ Defined in: @isdk/util/dist/index.d.ts:935
 
 `any`
 
-要归还的令牌。
+The token to return.
 
 #### Returns
 

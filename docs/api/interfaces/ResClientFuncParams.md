@@ -6,7 +6,7 @@
 
 # Interface: ResClientFuncParams
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:51
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:226
 
 ## Extends
 
@@ -14,15 +14,15 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:51
 
 ## Indexable
 
-\[`name`: `string`\]: `any`
+> \[`name`: `string`\]: `any`
 
 ## Properties
 
 ### act?
 
-> `optional` **act**: `string`
+> `optional` **act?**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:9
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:210
 
 #### Inherited from
 
@@ -32,6 +32,6 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:9
 
 ### id?
 
-> `optional` **id**: `string` \| `number`
+> `optional` **id?**: `string` \| `number`
 
-Defined in: @isdk/ai-tools/packages/tool-rpc/dist/index.d.ts:52
+Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:227

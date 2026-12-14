@@ -6,7 +6,7 @@
 
 # Interface: IReadTextFileChunksOptions
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/read-text-file-chunks.ts:5](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/read-text-file-chunks.ts#L5)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/read-text-file-chunks.ts:5](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/read-text-file-chunks.ts#L5)
 
 ## Extends
 
@@ -16,9 +16,9 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/read-text-file-chunks.ts:
 
 ### best?
 
-> `optional` **best**: `boolean`
+> `optional` **best?**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:8](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/truncate-to-token-limit.ts#L8)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:9](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/truncate-to-token-limit.ts#L9)
 
 #### Inherited from
 
@@ -28,9 +28,9 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.t
 
 ### bySentence?
 
-> `optional` **bySentence**: `boolean`
+> `optional` **bySentence?**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:4](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/truncate-to-token-limit.ts#L4)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:5](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/truncate-to-token-limit.ts#L5)
 
 #### Inherited from
 
@@ -40,9 +40,9 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.t
 
 ### completeSentence?
 
-> `optional` **completeSentence**: `boolean`
+> `optional` **completeSentence?**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:9](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/truncate-to-token-limit.ts#L9)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:10](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/truncate-to-token-limit.ts#L10)
 
 #### Inherited from
 
@@ -52,9 +52,9 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.t
 
 ### corrected?
 
-> `optional` **corrected**: `boolean`
+> `optional` **corrected?**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:10](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/truncate-to-token-limit.ts#L10)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:11](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/truncate-to-token-limit.ts#L11)
 
 #### Inherited from
 
@@ -62,11 +62,11 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.t
 
 ***
 
-### countLLMTokens()?
+### countLLMTokens?
 
-> `optional` **countLLMTokens**: (`text`, `modelId?`) => `Promise`\<`number`\>
+> `optional` **countLLMTokens?**: (`text`, `modelId?`) => `Promise`\<`number`\>
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:12](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/truncate-to-token-limit.ts#L12)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:13](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/truncate-to-token-limit.ts#L13)
 
 #### Parameters
 
@@ -90,17 +90,17 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.t
 
 ### metaInfo?
 
-> `optional` **metaInfo**: `_RequireAtLeastOne`\<`Partial`\<[`IFileMetaInfo`](IFileMetaInfo.md)\>, `"size"`\>
+> `optional` **metaInfo?**: `_RequireAtLeastOne`\<`Partial`\<[`IFileMetaInfo`](IFileMetaInfo.md)\>, `"size"`\>
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/read-text-file-chunks.ts:8](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/read-text-file-chunks.ts#L8)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/read-text-file-chunks.ts:8](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/read-text-file-chunks.ts#L8)
 
 ***
 
 ### modelId?
 
-> `optional` **modelId**: `string`
+> `optional` **modelId?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/read-text-file-chunks.ts:7](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/read-text-file-chunks.ts#L7)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/read-text-file-chunks.ts:7](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/read-text-file-chunks.ts#L7)
 
 #### Overrides
 
@@ -110,9 +110,9 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/read-text-file-chunks.ts:
 
 ### sentences?
 
-> `optional` **sentences**: `string`[]
+> `optional` **sentences?**: `string`[]
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:7](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/truncate-to-token-limit.ts#L7)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:8](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/truncate-to-token-limit.ts#L8)
 
 #### Inherited from
 
@@ -122,9 +122,9 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.t
 
 ### size?
 
-> `optional` **size**: `number`
+> `optional` **size?**: `number`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/read-text-file-chunks.ts:6](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/read-text-file-chunks.ts#L6)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/read-text-file-chunks.ts:6](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/read-text-file-chunks.ts#L6)
 
 #### Overrides
 
@@ -134,9 +134,9 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/read-text-file-chunks.ts:
 
 ### truncLastSection?
 
-> `optional` **truncLastSection**: `boolean`
+> `optional` **truncLastSection?**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:11](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/truncate-to-token-limit.ts#L11)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/truncate-to-token-limit.ts:12](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/truncate-to-token-limit.ts#L12)
 
 #### Inherited from
 

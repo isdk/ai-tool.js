@@ -6,7 +6,7 @@
 
 # Class: SseClientPubSubTransport
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:272
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:463
 
 Defines the interface for a client-side PubSub transport.
 
@@ -21,7 +21,15 @@ stream (`PubSubClientStream`) to the server.
 
 ### Constructor
 
-> **new SseClientPubSubTransport**(): `SseClientPubSubTransport`
+> **new SseClientPubSubTransport**(`options?`): `SseClientPubSubTransport`
+
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:466
+
+#### Parameters
+
+##### options?
+
+[`SseClientPubSubTransportOptions`](../interfaces/SseClientPubSubTransportOptions.md)
 
 #### Returns
 
@@ -33,7 +41,7 @@ stream (`PubSubClientStream`) to the server.
 
 > **connect**(`url`, `params?`): `Promise`\<[`PubSubClientStream`](../interfaces/PubSubClientStream.md)\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:275
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:468
 
 Establishes a connection to a server endpoint.
 
@@ -68,7 +76,7 @@ A `PubSubClientStream` instance that represents the active connection.
 
 > **disconnect**(`stream`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:276
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:469
 
 Optional. Disconnects a given stream.
 While the `close` method exists on the stream itself, placing `disconnect`
@@ -97,11 +105,16 @@ The stream to disconnect.
 
 > **setApiRoot**(`apiRoot`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:274
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:467
 
 Optional. Configures the transport with a base URL.
 If implemented, this allows the transport to resolve relative paths
 passed to the `connect` method.
+
+It applies to the connections made after it: a stream keeps the endpoint it was
+created with, so switching mid-life leaves live streams on the old one (on
+Electron that also means their own channels, listeners and close notice — each
+namespace is a separate session there).
 
 #### Parameters
 

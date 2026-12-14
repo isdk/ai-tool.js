@@ -6,7 +6,7 @@
 
 # Interface: IPubSubServerTransport
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:155
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:318
 
 Defines the interface for a server-side PubSub transport layer.
 
@@ -17,11 +17,11 @@ connections, subscriptions, and message passing.
 
 ## Properties
 
-### connect()
+### connect
 
 > **connect**: (`options?`) => [`PubSubServerSession`](PubSubServerSession.md)
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:174
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:341
 
 Connects a client, establishing a persistent communication channel.
 
@@ -34,14 +34,26 @@ For protocols like SSE, initial events can be passed to be subscribed to at conn
 ##### options?
 
 A container for transport-specific parameters, including optional initial events.
+  `identity` is the session this request belongs to, as decided by the RPC transport's
+  `RpcIdentityPolicy` (`ctx.identity` on the call that opened the stream). A
+  client-supplied `clientId` is not adopted — that is what keeps `$sub`/`$publish`
+  from being aimed at someone else's session.
 
 ###### clientId?
 
 `string`
 
+**Deprecated**
+
+Self-reported id; never adopted. Use `identity`.
+
 ###### events?
 
 `string`[]
+
+###### identity?
+
+[`RpcIdentity`](RpcIdentity.md)
 
 ###### req
 
@@ -59,11 +71,34 @@ A `PubSubServerSession` object representing the newly connected client session.
 
 ***
 
-### getSessionFromReq()?
+### getSessionFromIdentity?
 
-> `optional` **getSessionFromReq**: (`req`) => [`PubSubServerSession`](PubSubServerSession.md) \| `undefined`
+> `optional` **getSessionFromIdentity?**: (`identityId`) => [`PubSubServerSession`](PubSubServerSession.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:246
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:414
+
+Optional. Finds the session belonging to an identity the policy resolved — the
+lookup `$sub`, `$unsub` and `$publish` should use (`ctx.identity.id`).
+
+Preferred over `getSessionFromReq`, which reads a header the client wrote.
+
+#### Parameters
+
+##### identityId
+
+`string`
+
+#### Returns
+
+[`PubSubServerSession`](PubSubServerSession.md) \| `undefined`
+
+***
+
+### ~~getSessionFromReq?~~
+
+> `optional` **getSessionFromReq?**: (`req`) => [`PubSubServerSession`](PubSubServerSession.md) \| `undefined`
+
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:425
 
 Optional. Finds and returns a session based on a request object.
 This is used by higher-level tools to find the correct session
@@ -83,23 +118,29 @@ The request object (e.g., http.IncomingMessage or Electron.IpcMainEvent).
 
 The corresponding session, or undefined if not found.
 
+#### Deprecated
+
+The request carries a self-reported `rpc-client-id`; an identity policy
+exists precisely so that value cannot select a session. Implement
+`getSessionFromIdentity` instead.
+
 ***
 
 ### name
 
 > `readonly` **name**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:159
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:322
 
 A unique, human-readable name for the transport (e.g., 'sse', 'websocket').
 
 ***
 
-### onConnection()
+### onConnection
 
 > **onConnection**: (`cb`) => `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:225
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:394
 
 Registers a callback to be invoked when a new client connection is established
 and a session is created.
@@ -118,11 +159,11 @@ The callback function that receives the new `PubSubServerSession`.
 
 ***
 
-### onDisconnect()
+### onDisconnect
 
 > **onDisconnect**: (`cb`) => `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:231
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:400
 
 Registers a callback to be invoked when a client disconnects.
 
@@ -141,11 +182,11 @@ The callback function that receives the `PubSubServerSession` of the
 
 ***
 
-### onMessage()?
+### onMessage?
 
-> `optional` **onMessage**: (`cb`) => `void`
+> `optional` **onMessage?**: (`cb`) => `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:238
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:407
 
 Optional. Registers a callback to handle incoming messages from clients.
 This is only necessary for bidirectional transport protocols like WebSockets or IPC.
@@ -168,17 +209,17 @@ The callback function that receives the session, event name, data, and context.
 
 > `readonly` **protocol**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:163
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:326
 
 The protocol identifier.
 
 ***
 
-### publish()
+### publish
 
 > **publish**: (`event`, `data`, `target?`, `ctx?`) => `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:217
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:386
 
 Publishes an event from the server to connected clients.
 
@@ -223,11 +264,11 @@ Optional context for the PubSub operation.
 
 ***
 
-### subscribe()
+### subscribe
 
 > **subscribe**: (`session`, `events`) => `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:191
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:360
 
 Subscribes a client session to one or more events.
 
@@ -255,11 +296,11 @@ An array of event names to subscribe to.
 
 ***
 
-### unsubscribe()
+### unsubscribe
 
 > **unsubscribe**: (`session`, `events`) => `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/transports/pubsub.d.ts:202
+Defined in: @isdk/ai-tools/packages/tool-event/dist/browser-AWq-\_i3R.d.ts:371
 
 Unsubscribes a client session from one or more events.
 

@@ -4,11 +4,11 @@
 
 [@isdk/ai-tool](../globals.md) / isValidFilepath
 
-# Function: isValidFilepath()
+# ~~Function: isValidFilepath()~~
 
 > **isValidFilepath**(`filepath`): `boolean`
 
-Defined in: @isdk/util/dist/index.d.ts:407
+Defined in: @isdk/util/dist/index.d.ts:508
 
 Validates whether the given filepath is valid.
 

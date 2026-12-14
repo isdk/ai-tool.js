@@ -6,7 +6,7 @@
 
 # Interface: AIChatContentPartBase
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:98](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L98)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:159](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L159)
 
 ## Extended by
 
@@ -15,7 +15,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:98](https://githu
 
 ## Indexable
 
-\[`name`: `string`\]: `any`
+> \[`name`: `string`\]: `any`
 
 ## Properties
 
@@ -23,4 +23,4 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:98](https://githu
 
 > **type**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:99](https://github.com/isdk/ai-tool.js/blob/d10fb4cda65fc1975152a2c3ab327ecab008dea1/src/utils/chat.ts#L99)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:160](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L160)

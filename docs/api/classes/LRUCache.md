@@ -6,7 +6,7 @@
 
 # Class: LRUCache
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:40
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:59
 
 Least Recently Used (LRU) Cache.
 
@@ -33,7 +33,7 @@ const cache = new LRUCache({
 
 > **new LRUCache**(`options?`): `LRUCache`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:69
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:99
 
 Represents a Least Recently Used (LRU) Cache.
 
@@ -41,9 +41,15 @@ Represents a Least Recently Used (LRU) Cache.
 
 ##### options?
 
+`number` \| `ILRUCacheOptions`
+
 Optional the configuration options object for the cache or the max capacity number.
 
-`number` | `ILRUCacheOptions`
+`number`
+
+***
+
+`ILRUCacheOptions`
 
 #### Returns
 
@@ -72,7 +78,9 @@ const cache = new LRUCache({
 
 > **\_cacheLRU**: `Object`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:45
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:66
+
+**`Internal`**
 
 ***
 
@@ -80,7 +88,19 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modul
 
 > **\_lruQueue**: `LRUQueue`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:46
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:68
+
+**`Internal`**
+
+***
+
+### \_totalWeight
+
+> **\_totalWeight**: `number`
+
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:70
+
+**`Internal`**
 
 ***
 
@@ -88,7 +108,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modul
 
 > **cleanInterval**: `number`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:43
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:63
 
 ***
 
@@ -96,7 +116,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modul
 
 > **maxAge**: `number`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:42
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:62
 
 ***
 
@@ -104,7 +124,26 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modul
 
 > **maxCapacity**: `number`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:41
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:60
+
+***
+
+### maxWeight
+
+> **maxWeight**: `number`
+
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:61
+
+***
+
+### totalWeight
+
+> `readonly` **totalWeight**: `number`
+
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:76
+
+The total weight of all items in the cache (read-only).
+Only meaningful when using weight-based capacity (maxWeight > 0).
 
 ## Methods
 
@@ -112,7 +151,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modul
 
 > **clear**(): `LRUCache`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:154
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:195
 
 Deletes all items from the cache.
 
@@ -132,15 +171,15 @@ cache.clear(); // removes all items from the cache
 
 ### clearExpires()
 
-> **clearExpires**(): `any`
+> **clearExpires**(): `void`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:180
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:221
 
 Deletes all expires items from the cache.
 
 #### Returns
 
-`any`
+`void`
 
 - Returns the cache instance.
 
@@ -156,7 +195,7 @@ cache.clearExpires(); // removes all expires items from the cache
 
 > **del**(`id`, `isInternal?`): `boolean`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:110
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:151
 
 Alias for `delete()`.
 
@@ -192,7 +231,7 @@ cache.del('key1'); // removes the item with key 'key1'
 
 > **delete**(`id`, `isInternal?`): `boolean`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:100
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:141
 
 Deletes an item from the cache.
 
@@ -228,7 +267,7 @@ cache.delete('key1'); // removes the item with key 'key1'
 
 > **delListener**(`type`, `listener`): `LRUCache`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:70
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:100
 
 #### Parameters
 
@@ -250,7 +289,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modul
 
 > **forEach**(`callback`, `thisArg?`): `void`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:172
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:213
 
 Iterates over each item in the cache and calls a function for each item.
 
@@ -282,17 +321,17 @@ cache.forEach((value, key, cache) => console.log(key, value));
 
 ### free()
 
-> **free**(): `any`
+> **free**(): `void`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:163
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:204
 
 Frees up the memory used by the cache.
 
 #### Returns
 
-`any`
+`void`
 
-- Returns the timestamp of the last cleanup operation.
+- Returns nothing.
 
 #### Example
 
@@ -306,7 +345,7 @@ cache.free(); // frees up the memory used by the cache
 
 > **get**(`id`): `any`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:134
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:175
 
 Returns the value of an item in the cache and updates its last-used time.
 
@@ -336,7 +375,7 @@ const value = cache.get('key1');
 
 > **has**(`id`): `boolean`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:80
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:110
 
 Checks whether an item exists in the cache.
 
@@ -366,7 +405,7 @@ const exists = cache.has("someItem");
 
 > **isExist**(`id`): `boolean`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:85
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:115
 
 Wether the id is in the cache
 
@@ -388,7 +427,7 @@ the id to check
 
 > **isExists**(`id`): `boolean`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:90
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:120
 
 Wether the id is in the cache
 
@@ -410,7 +449,7 @@ the id to check
 
 > **isExpired**(`item`): `boolean`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:116
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:157
 
 Check the item whether already expired, the item will be removed from the cache if expired
 
@@ -432,7 +471,7 @@ the item to check
 
 > **length**(): `number`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:192
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:233
 
 Get the number of items in the cache.
 
@@ -448,7 +487,7 @@ The number of items in the LRUCache.
 
 > **off**(`type`, `listener`): `LRUCache`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:72
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:102
 
 #### Parameters
 
@@ -470,7 +509,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modul
 
 > **on**(`type`, `listener`): `LRUCache`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:71
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:101
 
 #### Parameters
 
@@ -492,7 +531,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modul
 
 > **peek**(`id`): `any`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:125
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:166
 
 Returns the value of an item in the cache without updating its last-used time.
 
@@ -522,13 +561,13 @@ const value = cache.peek('key1');
 
 > **reset**(`options?`): `LRUCache`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:155
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:196
 
 #### Parameters
 
 ##### options?
 
-`number` | `ILRUCacheOptions`
+`number` \| `ILRUCacheOptions`
 
 #### Returns
 
@@ -540,7 +579,7 @@ Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modul
 
 > **set**(`id`, `value`, `expires?`): `any`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:146
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:187
 
 Adds or updates an item in the cache.
 
@@ -581,9 +620,9 @@ cache.set('key1', 'value1', 5000); // add an item with expiration time of 5 seco
 
 ### setDefaultOptions()
 
-> **setDefaultOptions**(`options?`): `any`
+> **setDefaultOptions**(`options?`): `void`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.0.1/node\_modules/secondary-cache/lib/lru-cache.d.ts:187
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:228
 
 Sets the default options for LRUCache.
 
@@ -591,11 +630,48 @@ Sets the default options for LRUCache.
 
 ##### options?
 
+`number` \| `ILRUCacheOptions`
+
 The options for LRUCache, which can be of type ILRUCacheOptions or number.
                  If the options is a number, it represents the maxCapacity of the cache
 
-`number` | `ILRUCacheOptions`
+#### Returns
+
+`void`
+
+***
+
+### weightOf()
+
+> **weightOf**(`value`, `id?`): `number`
+
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/secondary-cache@2.1.2/node\_modules/secondary-cache/lib/lru-cache.d.ts:131
+
+Calculate the weight of a value. Override this method to customize capacity calculation.
+
+#### Parameters
+
+##### value
+
+`any`
+
+The value to calculate weight for.
+
+##### id?
+
+`any`
+
+The id of the value.
 
 #### Returns
 
-`any`
+`number`
+
+The weight of the value. Default returns 1 (count-based).
+
+#### Example
+
+```ts
+// Size-based capacity (in bytes)
+cache.weightOf = (value) => JSON.stringify(value).length;
+```

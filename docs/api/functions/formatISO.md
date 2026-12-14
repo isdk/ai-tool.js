@@ -4,19 +4,19 @@
 
 [@isdk/ai-tool](../globals.md) / formatISO
 
-# Function: formatISO()
+# ~~Function: formatISO()~~
 
 > **formatISO**(`date`, `options?`): `string`
 
-Defined in: @isdk/ai-tools/node\_modules/.pnpm/date-fns@4.1.0/node\_modules/date-fns/formatISO.d.ts:43
+Defined in: @isdk/ai-tools/node\_modules/.pnpm/date-fns@4.4.0/node\_modules/date-fns/formatISO.d.ts:43
 
 ## Parameters
 
 ### date
 
-The original date
+`string` \| `number` \| `Date`
 
-`string` | `number` | `Date`
+The original date
 
 ### options?
 
