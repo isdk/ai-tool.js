@@ -2,6 +2,41 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.9.1](https://github.com/isdk/ai-tool.js/compare/v0.9.0...v0.9.1) (2026-12-17)
+
+### Features
+
+* add indent optional argument ([8fc816f](https://github.com/isdk/ai-tool.js/commit/8fc816fa2f0b778c5a2afc51537c33d5ac4b0c88))
+* add textifyNewLine helper func ([793d93e](https://github.com/isdk/ai-tool.js/commit/793d93e66f1735d4f93c78cfa3584408adcc1fa8))
+* **chat:** carry what a call cost on the result and the record it answers ([f775e89](https://github.com/isdk/ai-tool.js/commit/f775e892f66f86b5d196a0aba948f59a5d76eff8))
+* **chat:** declare mid as the identity of an interaction record ([a2be6b6](https://github.com/isdk/ai-tool.js/commit/a2be6b674b30f3ca51779751164cbe27f3525394))
+* **chat:** declare the projection metadata of an interaction record ([2e58d31](https://github.com/isdk/ai-tool.js/commit/2e58d31be7801624fe8f429f2d1a3c290ee28a6b))
+* export isStringTemplateFormatable, pickStringTemplateData from template-engines ([60e5f16](https://github.com/isdk/ai-tool.js/commit/60e5f16858e187eba6aa3874b0b9676af7d0f93d))
+* **load-config:** load the project level .ai.config.yaml/json of the current directory over the global config ([1516434](https://github.com/isdk/ai-tool.js/commit/1516434d39069d0fd8fc8c349c3f18ec2643914c))
+* **result:** AIResult.contextSize - the window a call ran in ([c994bb8](https://github.com/isdk/ai-tool.js/commit/c994bb8d80647564bbabefc15058e519eed87664))
+* **stream:** let the caller name the error an error body answers with ([ca73211](https://github.com/isdk/ai-tool.js/commit/ca73211201230631f9f30a038daf3765e4921163))
+* **stream:** make error-body limits and wait windows configurable ([e1b1bcd](https://github.com/isdk/ai-tool.js/commit/e1b1bcd258c864cb19d6184763d35bdad26d974e))
+* **textify:** add nestedArrayStyle and TextifyRawText ([85af7ba](https://github.com/isdk/ai-tool.js/commit/85af7bab78798222cc54b9fd562fd655335e7524))
+* **to-datetime:** make dateToText date param optional, add TSDoc and comprehensive tests ([55d93cf](https://github.com/isdk/ai-tool.js/commit/55d93cfc1d374a5495284e64933f52da2d296ca2))
+
+### Bug Fixes
+
+* do not add indent if no chars ([c0bfa18](https://github.com/isdk/ai-tool.js/commit/c0bfa18a466a94c81c75d2c52a6588948dde6d3d))
+* should extract item if array only one item ([bd34a99](https://github.com/isdk/ai-tool.js/commit/bd34a99a8139f2f1bbe1d2e8d494edec7bdc772c))
+* should not expandValue ([c9b4883](https://github.com/isdk/ai-tool.js/commit/c9b48831d0d61e3a01a3f4358b3cc743fd5561d8))
+* **stream:** decode SSE chunks with stream:true to preserve multi-byte text ([dc59c00](https://github.com/isdk/ai-tool.js/commit/dc59c00d7180c7639187a050b9c1ab38a1994422))
+* **stream:** only wait for an error body when its last character is unfinished ([36e78df](https://github.com/isdk/ai-tool.js/commit/36e78df290048597dbbd2cd1e0a0a5c06f4ba6a8))
+* **stream:** report correct error codes and never hang on error bodies ([0441463](https://github.com/isdk/ai-tool.js/commit/0441463edc1b1ac0c8aed18eb6ca0380492444ca))
+* **test:** keep file-meta assertions independent of checkout timestamps ([f2bc2f9](https://github.com/isdk/ai-tool.js/commit/f2bc2f99ffa0c5b8b660b278081c7b64898a8204))
+* textify should not add quoting for string type unless stringQuoting is always ([bc2cc5d](https://github.com/isdk/ai-tool.js/commit/bc2cc5d6238a153207ae3c6621b06194a47ab912))
+* **tsconfig:** resolve vitest globals in editors and split the release config ([74f658c](https://github.com/isdk/ai-tool.js/commit/74f658cd064f24c00dad14ab1fe82fdaf731be38))
+
+### Refactor
+
+* add StringTemplateFinalValue from template-engines ([d3333b0](https://github.com/isdk/ai-tool.js/commit/d3333b0770b82f2213c0bc1af5dfc94bb7305907))
+* **chat:** name the compaction product a summary, not a digest ([7754b30](https://github.com/isdk/ai-tool.js/commit/7754b309213a892d475e36fe0477381bb0eb13c1))
+* **stream:** pass through eventsource-parser/stream and guard the surface ([1c9de62](https://github.com/isdk/ai-tool.js/commit/1c9de620d2b1f9fdd10408ce8db8642aef1df2b7))
+
 ## [0.9.0](https://github.com/isdk/ai-tool.js/compare/v0.8.2...v0.9.0) (2026-03-26)
 
 
