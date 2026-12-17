@@ -8,7 +8,7 @@
 
 > **EventErrorListenerFn** = (`this`, `err`, `name`, ...`args`) => `any`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:10
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:10
 
 ## Parameters
 

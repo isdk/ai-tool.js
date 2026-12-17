@@ -6,7 +6,7 @@
 
 # Class: CmdArgParser
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/parser.ts:11](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/parser.ts#L11)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/parser.ts:11](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/parser.ts#L11)
 
 Structured command argument CmdArgParser.
 Supports positional arguments, named arguments (k=v), nested structures,
@@ -18,7 +18,7 @@ and Symbol-based extension protocols.
 
 > **new CmdArgParser**(`lexer`, `options?`): `CmdArgParser`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/parser.ts:15](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/parser.ts#L15)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/parser.ts:15](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/parser.ts#L15)
 
 #### Parameters
 
@@ -40,7 +40,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/parser.ts:
 
 > **parse**(): `Promise`\<[`CmdArgParseResult`](../interfaces/CmdArgParseResult.md)\>
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/parser.ts:35](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/parser.ts#L35)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/parser.ts:35](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/parser.ts#L35)
 
 Executes the parsing process.
 

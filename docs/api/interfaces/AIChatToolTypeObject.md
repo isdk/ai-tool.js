@@ -6,7 +6,7 @@
 
 # Interface: AIChatToolTypeObject
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:232](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L232)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:232](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L232)
 
 ## Properties
 
@@ -14,4 +14,4 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:232](https://gith
 
 > **name**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:233](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L233)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:233](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L233)

@@ -6,7 +6,7 @@
 
 # Interface: CmdArgContext
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:114](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L114)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:114](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L114)
 
 Symbol used to mark a result object returned by an ArgProcessor.
 ...
@@ -17,7 +17,7 @@ Symbol used to mark a result object returned by an ArgProcessor.
 
 > **CmdArgParser**: [`CmdArgParser`](../classes/CmdArgParser.md)
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:135](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L135)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:135](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L135)
 
 Reference to the CmdArgParser instance for recursive parsing
 
@@ -27,7 +27,7 @@ Reference to the CmdArgParser instance for recursive parsing
 
 > `optional` **identifierAsName?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:125](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L125)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:125](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L125)
 
 If the argument is positional and its raw text is a valid identifier,
 this holds that identifier name (used for auto-mapping).
@@ -38,7 +38,7 @@ this holds that identifier name (used for auto-mapping).
 
 > **index**: `number`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:129](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L129)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:129](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L129)
 
 The 0-based index of this argument in the positional sequence
 
@@ -48,7 +48,7 @@ The 0-based index of this argument in the positional sequence
 
 > **isNamed**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:116](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L116)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:116](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L116)
 
 True if the argument was explicitly assigned using an assigner (e.g., k=v)
 
@@ -58,7 +58,7 @@ True if the argument was explicitly assigned using an assigner (e.g., k=v)
 
 > `optional` **name?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:120](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L120)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:120](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L120)
 
 The explicitly specified name (k) in a `k=v` pair
 
@@ -68,7 +68,7 @@ The explicitly specified name (k) in a `k=v` pair
 
 > **options**: [`CmdArgParserOptions`](CmdArgParserOptions.md)
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:133](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L133)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:133](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L133)
 
 The configuration options used by the CmdArgParser
 
@@ -78,7 +78,7 @@ The configuration options used by the CmdArgParser
 
 > **rawValue**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:118](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L118)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:118](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L118)
 
 The raw input substring of this argument (after stripping the name and assigner if present)
 
@@ -88,7 +88,7 @@ The raw input substring of this argument (after stripping the name and assigner 
 
 > `optional` **scope?**: `Record`\<`string`, `any`\>
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:131](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L131)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:131](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L131)
 
 The evaluation scope containing variables and functions
 
@@ -98,6 +98,6 @@ The evaluation scope containing variables and functions
 
 > **tokens**: [`CmdArgToken`](CmdArgToken.md)[]
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:127](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L127)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:127](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L127)
 
 All lexical tokens belonging to this argument

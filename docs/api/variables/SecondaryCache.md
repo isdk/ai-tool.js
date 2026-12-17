@@ -8,7 +8,7 @@
 
 > `const` **SecondaryCache**: *typeof* `Cache` = `_Cache`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/funcs/lrucache.ts:26](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/funcs/lrucache.ts#L26)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/funcs/lrucache.ts:26](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/funcs/lrucache.ts#L26)
 
 `Cache` from `secondary-cache` — the class the LRU-cache tool actually instantiates: every tool
 made by [createLRUCache](../functions/createLRUCache.md) owns one at `tool.cache`. `Cache extends LRUCache`, adding the

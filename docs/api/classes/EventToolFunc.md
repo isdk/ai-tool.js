@@ -6,7 +6,7 @@
 
 # Class: EventToolFunc
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:85
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:85
 
 A manager for creating, registering, and executing reusable tool functions.
 
@@ -142,7 +142,7 @@ Optional config object, only used with the `(name, funcString, config)` form.
 
 > **\_emitter**: [`EventEmitter`](EventEmitter.md)
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:86
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:86
 
 ***
 
@@ -312,7 +312,7 @@ mainFunc.register();
 
 > **description**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:87
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:87
 
 A detailed description of what the function does.
 
@@ -382,7 +382,7 @@ Parameter definitions, which can be an object mapping names to definitions or an
 
 > **result**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:88
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:88
 
 The expected return type of the function, described as a string or a JSON schema object.
 
@@ -589,7 +589,7 @@ A static registry of all `ToolFunc` implementations, indexed by their primary na
 
 > **get** **emitter**(): [`EventEmitter`](EventEmitter.md)
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:89
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:89
 
 ##### Returns
 
@@ -1155,7 +1155,7 @@ the dest object.
 
 > **func**(): [`EventEmitter`](EventEmitter.md)
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:90
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:90
 
 The actual function implementation.
 

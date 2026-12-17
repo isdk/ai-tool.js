@@ -8,7 +8,7 @@
 
 > **isModelNameMatched**(`modelName`, `rule?`): `string` \| `RegExpExecArray` \| `undefined`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/is-model-name-matched.ts:21](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/is-model-name-matched.ts#L21)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/is-model-name-matched.ts:21](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/is-model-name-matched.ts#L21)
 
 Checks if the provided model name matches the given rule.
 

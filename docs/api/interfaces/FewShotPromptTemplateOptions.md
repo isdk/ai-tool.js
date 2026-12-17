@@ -6,7 +6,7 @@
 
 # ~~Interface: FewShotPromptTemplateOptions\<T\>~~
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prompt/few-shot-prompt-template.ts:10](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/prompt/few-shot-prompt-template.ts#L10)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prompt/few-shot-prompt-template.ts:10](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/prompt/few-shot-prompt-template.ts#L10)
 
 Pass-through re-export of `StringTemplateOptions` provided by `@isdk/template-engines`.
 
@@ -65,7 +65,7 @@ The data object used for template interpolation.
 
 > **examplePrompt**: [`PromptTemplateOptions`](PromptTemplateOptions.md) \| [`PromptTemplate`](../classes/PromptTemplate.md)
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prompt/few-shot-prompt-template.ts:19](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/prompt/few-shot-prompt-template.ts#L19)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prompt/few-shot-prompt-template.ts:19](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/prompt/few-shot-prompt-template.ts#L19)
 
 An [PromptTemplate](../classes/PromptTemplate.md) used to format a single example.
 
@@ -75,7 +75,7 @@ An [PromptTemplate](../classes/PromptTemplate.md) used to format a single exampl
 
 > **examples**: [`PromptExamples`](../type-aliases/PromptExamples.md)\<`T`\>
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prompt/few-shot-prompt-template.ts:14](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/prompt/few-shot-prompt-template.ts#L14)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prompt/few-shot-prompt-template.ts:14](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/prompt/few-shot-prompt-template.ts#L14)
 
 The few shot examples to use in the prompt.
 
@@ -85,7 +85,7 @@ The few shot examples to use in the prompt.
 
 > `optional` **exampleSeparator?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prompt/few-shot-prompt-template.ts:24](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/prompt/few-shot-prompt-template.ts#L24)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prompt/few-shot-prompt-template.ts:24](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/prompt/few-shot-prompt-template.ts#L24)
 
 String separator used to join the prefix, the examples, and suffix.
 
@@ -161,7 +161,7 @@ The list of input variables expected by the template.
 
 > `optional` **prefix?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prompt/few-shot-prompt-template.ts:31](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/prompt/few-shot-prompt-template.ts#L31)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prompt/few-shot-prompt-template.ts:31](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/prompt/few-shot-prompt-template.ts#L31)
 
 A prompt template string to put before the examples.
 
@@ -190,7 +190,7 @@ if the template is a pure placeholder (e.g., "{{user}}").
 
 > `optional` **suffix?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prompt/few-shot-prompt-template.ts:36](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/prompt/few-shot-prompt-template.ts#L36)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prompt/few-shot-prompt-template.ts:36](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/prompt/few-shot-prompt-template.ts#L36)
 
 A prompt template string to put after the examples.
 

@@ -6,7 +6,7 @@
 
 # Interface: CmdArgSimplifyOptions
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:148](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L148)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:148](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L148)
 
 Detailed configuration for result simplification (convergence).
 
@@ -16,7 +16,7 @@ Detailed configuration for result simplification (convergence).
 
 > `optional` **identicalPairSingular?**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:164](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L164)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:164](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L164)
 
 [Identical Pair Singularization]
 If there are exactly two entries (index 0 and a named key) and their values are identical,
@@ -40,7 +40,7 @@ true
 
 > `optional` **mode?**: `"object"` \| `"auto"` \| `"map"` \| `"array"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:182](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L182)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:182](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L182)
 
 [Output Mode]
 - 'auto': Apply the simplification flags above (default).
@@ -60,7 +60,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:1
 
 > `optional` **purePositionalAsArray?**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:172](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L172)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:172](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L172)
 
 [Pure Positional as Array]
 If there are multiple positional arguments and no named arguments, return a pure array.
@@ -83,7 +83,7 @@ true
 
 > `optional` **singleValue?**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:155](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/command-parser/types.ts#L155)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/command-parser/types.ts:155](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/command-parser/types.ts#L155)
 
 [Single Value Simplification]
 If there is exactly one positional argument and no named arguments, return the value directly.

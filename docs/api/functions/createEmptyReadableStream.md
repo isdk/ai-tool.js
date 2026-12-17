@@ -8,7 +8,7 @@
 
 > **createEmptyReadableStream**(): `ReadableStream`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/stream/create-empty-stream.ts:8](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/stream/create-empty-stream.ts#L8)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/stream/create-empty-stream.ts:8](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/stream/create-empty-stream.ts#L8)
 
 Creates an empty ReadableStream that immediately closes upon creation.
 This function is used as a fallback for creating a ReadableStream when the response body is null or undefined,

@@ -8,7 +8,7 @@
 
 > **AIChatTemplateCaps** = `object`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:263](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L263)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:263](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L263)
 
 Capabilities detected for a chat template (ChatML-like) with respect to
 OpenAI-compatible function/tool calling in llama.cpp-style pipelines.
@@ -25,7 +25,7 @@ the template and inspecting the resulting text.
 
 > **requiresNonNullContent**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:388](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L388)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:388](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L388)
 
 Whether the template forbids `assistant.content` being `null` (requires an empty string instead).
 
@@ -44,7 +44,7 @@ Whether the template forbids `assistant.content` being `null` (requires an empty
 
 > **requiresObjectArguments**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:337](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L337)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:337](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L337)
 
 Whether the template expects `function.arguments` to be a JSON object (not a JSON-string literal).
 
@@ -69,7 +69,7 @@ const args = caps.requiresObjectArguments ? { city: "SF" } : JSON.stringify({ ci
 
 > **requiresTypedContent**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:281](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L281)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:281](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L281)
 
 Whether the template requires OpenAI-style "typed content" parts instead of a plain string.
 
@@ -98,7 +98,7 @@ if (caps.requiresTypedContent && typeof msg.content === "string") {
 
 > **supportsParallelToolCalls**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:352](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L352)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:352](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L352)
 
 Whether a single assistant message can contain multiple tool calls and be rendered correctly.
 
@@ -120,7 +120,7 @@ Whether a single assistant message can contain multiple tool calls and be render
 
 > **supportsSystemRole**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:295](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L295)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:295](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L295)
 
 Whether the template actually includes role=system messages in the rendered prompt.
 
@@ -141,7 +141,7 @@ Whether the template actually includes role=system messages in the rendered prom
 
 > **supportsToolCallId**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:376](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L376)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:376](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L376)
 
 Whether the template surfaces `tool_call_id` when rendering role=tool results, enabling strict mapping back to the call.
 
@@ -160,7 +160,7 @@ Whether the template surfaces `tool_call_id` when rendering role=tool results, e
 
 > **supportsToolCalls**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:322](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L322)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:322](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L322)
 
 Whether the template properly renders an assistant message that contains `tool_calls` (OpenAI format).
 
@@ -181,7 +181,7 @@ Whether the template properly renders an assistant message that contains `tool_c
 
 > **supportsToolResponses**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:364](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L364)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:364](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L364)
 
 Whether the template renders role=tool messages (tool/function execution results) back into the prompt context.
 
@@ -200,7 +200,7 @@ Whether the template renders role=tool messages (tool/function execution results
 
 > **supportsTools**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:308](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L308)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:308](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L308)
 
 Whether the template consumes the top-level `tools` array (function catalog) and renders it into the prompt.
 
@@ -220,7 +220,7 @@ Whether the template consumes the top-level `tools` array (function catalog) and
 
 > `optional` **toolCallExample?**: `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:403](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L403)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:403](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L403)
 
 A generated “how to call a tool” example snippet, inferred only when the template doesn’t render the tools catalog.
 

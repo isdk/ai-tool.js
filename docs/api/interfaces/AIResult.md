@@ -6,7 +6,7 @@
 
 # Interface: AIResult\<TValue, TOptions\>
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:32](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L32)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:32](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L32)
 
 ## Type Parameters
 
@@ -28,7 +28,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:32](https://githu
 
 > `optional` **content?**: `TValue`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:36](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L36)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:36](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L36)
 
 The generated value.
 
@@ -38,7 +38,7 @@ The generated value.
 
 > `optional` **contextSize?**: `number`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:53](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L53)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:53](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L53)
 
 The size of the context window the model ran this call in, when the provider knows it: what the
 prompt had to fit into, not what it cost. An OpenAI-shaped answer carries no window, so a
@@ -51,7 +51,7 @@ the local engine's sequence was built with.
 
 > `optional` **finishReason?**: `"stop"` \| `"length"` \| `"content_filter"` \| `"tool_calls"` \| `"function_call"` \| `"abort"` \| `"error"` \| `"other"` \| `null`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:41](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L41)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:41](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L41)
 
 The reason why the generation stopped.
 
@@ -61,7 +61,7 @@ The reason why the generation stopped.
 
 > `optional` **options?**: `TOptions`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:54](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L54)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:54](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L54)
 
 ***
 
@@ -69,7 +69,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:54](https://githu
 
 > `optional` **stop?**: `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:58](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L58)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:58](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L58)
 
 for stream mode
 
@@ -79,7 +79,7 @@ for stream mode
 
 > `optional` **taskId?**: [`AsyncTaskId`](../type-aliases/AsyncTaskId.md)
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:59](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L59)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:59](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L59)
 
 ***
 
@@ -87,7 +87,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:59](https://githu
 
 > `optional` **usage?**: [`UsageInfo`](UsageInfo.md)
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:46](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L46)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:46](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L46)
 
 What the call cost, in the tokens of the model that answered it. A provider that can measure a call
 answers it here — never by writing it back into the options that asked for the call.

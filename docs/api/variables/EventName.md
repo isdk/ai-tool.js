@@ -8,4 +8,4 @@
 
 > `const` **EventName**: `"event"` = `"event"`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:7
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:7

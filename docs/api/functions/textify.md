@@ -8,7 +8,7 @@
 
 > **textify**(`data`, `options?`): `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:465](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/textify.ts#L465)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:465](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/textify.ts#L465)
 
 将任意数据转换为易读的类 YAML 文本
 

@@ -8,7 +8,7 @@
 
 > **isPunctuationChar**(`char`): `boolean`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/split-sentence.ts:245](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/split-sentence.ts#L245)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/split-sentence.ts:245](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/split-sentence.ts#L245)
 
 Checks if the given character is a punctuation mark.
 This function supports both Chinese and English punctuation marks.

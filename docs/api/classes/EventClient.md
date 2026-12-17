@@ -6,7 +6,7 @@
 
 # Class: EventClient
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:100
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:100
 
 Represents a client-side proxy for a remote tool function.
 
@@ -75,7 +75,7 @@ Optional config object, only used with the `(name, funcString, config)` form.
 
 > **\_activeExact**: `Set`\<`string`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:109
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:109
 
 ***
 
@@ -83,7 +83,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:1
 
 > **\_activeRegexes**: `Set`\<`string`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:110
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:110
 
 ***
 
@@ -91,7 +91,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:1
 
 > **\_desiredExact**: `Set`\<`string`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:107
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:107
 
 ***
 
@@ -99,7 +99,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:1
 
 > **\_desiredListeners**: `Record`\<`string`, (`data`, `ctx?`) => `void`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:106
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:106
 
 ***
 
@@ -107,7 +107,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:1
 
 > **\_desiredRegexes**: `Map`\<`string`, `RegExp`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:108
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:108
 
 ***
 
@@ -115,7 +115,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:1
 
 > **\_forwardEvents**: `Set`\<`string`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:111
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:111
 
 ***
 
@@ -139,7 +139,7 @@ The registry class where this tool was originally registered.
 
 > **\_stream**: [`PubSubClientStream`](../interfaces/PubSubClientStream.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:104
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:104
 
 ***
 
@@ -147,7 +147,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:1
 
 > **\_streamEvents**: `string`[] \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:105
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:105
 
 ***
 
@@ -316,7 +316,7 @@ mainFunc.register();
 
 > **description**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:117
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:117
 
 A detailed description of what the function does.
 
@@ -330,7 +330,7 @@ A detailed description of what the function does.
 
 > **ebListener**: (`this`, ...`args`) => `Promise`\<`void`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:126
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:126
 
 #### Parameters
 
@@ -602,7 +602,7 @@ A concise, human-readable title for the function, often used in UI or by AI.
 
 > `static` **\_pubSubTransport**: [`IPubSubClientTransport`](../interfaces/IPubSubClientTransport.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:101
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:101
 
 ***
 
@@ -736,7 +736,7 @@ A static registry of all `ToolFunc` implementations, indexed by their primary na
 
 > **get** **active**(): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:115
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:115
 
 ##### Returns
 
@@ -812,7 +812,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:101
 
 > **get** **clientId**(): `string` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:113
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:113
 
 ##### Returns
 
@@ -846,7 +846,7 @@ Gets the transport instance for this tool.
 
 > **get** `static` **pubSubTransport**(): [`IPubSubClientTransport`](../interfaces/IPubSubClientTransport.md)
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:103
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:103
 
 ##### Returns
 
@@ -1379,7 +1379,7 @@ the new dest object
 
 > **close**(): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:156
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:156
 
 #### Returns
 
@@ -1490,7 +1490,7 @@ myFunc.unregister(); // <- dispose runs here
 
 > **esListener**(`evtType`, `data`, `ctx?`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:125
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:125
 
 #### Parameters
 
@@ -1578,7 +1578,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:237
 
 > **forwardEvent**(`events`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:145
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:145
 
 forward local event(s) to server
 
@@ -1652,7 +1652,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/browser.d.ts:230
 
 > **getEvtSource**(): `Promise`\<[`PubSubClientStream`](../interfaces/PubSubClientStream.md)\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:114
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:114
 
 #### Returns
 
@@ -1798,13 +1798,13 @@ A property name.
 
 > **init**(`events`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:155
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:155
 
 #### Parameters
 
 ##### events
 
-`string` \| `RegExp` \| `string`[]
+`string` \| `RegExp` \| (`string` \| `RegExp`)[]
 
 #### Returns
 
@@ -1816,13 +1816,13 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:1
 
 > **initEventStream**(`events?`): `Promise`\<[`PubSubClientStream`](../interfaces/PubSubClientStream.md)\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:118
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:118
 
 #### Parameters
 
 ##### events?
 
-`string` \| `RegExp` \| `string`[]
+`string` \| `RegExp` \| (`string` \| `RegExp`)[]
 
 #### Returns
 
@@ -2429,7 +2429,7 @@ The result of the function execution.
 
 > **setActive**(`v`): `Promise`\<`void`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:116
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:116
 
 #### Parameters
 
@@ -2514,7 +2514,7 @@ console.log(myFunc.customState); // Outputs: 'configured'
 
 > **subscribe**(`events`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:131
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:131
 
 subscribe server event
 
@@ -2522,7 +2522,7 @@ subscribe server event
 
 ##### events
 
-`string` \| `RegExp` \| `string`[]
+`string` \| `RegExp` \| (`string` \| `RegExp`)[]
 
 #### Returns
 
@@ -2612,7 +2612,7 @@ Returns a string representation of an object.
 
 > **unforwardEvent**(`events`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:154
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:154
 
 unforward local event(s) to server
 
@@ -2664,7 +2664,7 @@ The instance that was unregistered.
 
 > **unsubscribe**(`events`): `Promise`\<`any`\>
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:136
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:136
 
 unsubscribe server event
 
@@ -2672,7 +2672,7 @@ unsubscribe server event
 
 ##### events
 
-`string` \| `RegExp` \| `string`[]
+`string` \| `RegExp` \| (`string` \| `RegExp`)[]
 
 #### Returns
 
@@ -4945,7 +4945,7 @@ The value of the new prototype or null.
 
 > `static` **setPubSubTransport**(`t?`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:102
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:102
 
 #### Parameters
 

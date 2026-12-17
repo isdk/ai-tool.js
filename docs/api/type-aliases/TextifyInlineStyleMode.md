@@ -8,7 +8,7 @@
 
 > **TextifyInlineStyleMode** = `"auto"` \| `"always"` \| `"never"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:7](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/textify.ts#L7)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:7](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/textify.ts#L7)
 
 行内化样式模式
 - 'auto': 根据阈值自动决定

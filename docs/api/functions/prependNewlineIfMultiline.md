@@ -8,7 +8,7 @@
 
 > **prependNewlineIfMultiline**(`text`, `indent?`): `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prependNewlineIfMultiline.ts:19](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/prependNewlineIfMultiline.ts#L19)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/prependNewlineIfMultiline.ts:19](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/prependNewlineIfMultiline.ts#L19)
 
 Prepends a newline character to the beginning of the input text if it is multiline and does not already start with a newline.
 

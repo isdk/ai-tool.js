@@ -6,7 +6,7 @@
 
 # Class: EventServer
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:175
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:175
 
 ResServerTools: 专门处理资源 ID 路由的类
 
@@ -219,7 +219,7 @@ The default options for export and assign
 
 > **depends**: `object`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:192
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:192
 
 A map of dependencies this function has on other tool functions.
 Declaring dependencies ensures that they are automatically registered when this function is registered.
@@ -258,7 +258,7 @@ mainFunc.register();
 
 > **description**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:190
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:190
 
 A detailed description of what the function does.
 
@@ -272,7 +272,7 @@ A detailed description of what the function does.
 
 > **enableLegacyCompat**: `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:176
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:176
 
 控制是否开启向下兼容注入。
 
@@ -382,7 +382,7 @@ Parameter definitions, which can be an object mapping names to definitions or an
 
 > **result**: `string`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:191
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:191
 
 The expected return type of the function, described as a string or a JSON schema object.
 
@@ -548,7 +548,7 @@ A concise, human-readable title for the function, often used in UI or by AI.
 
 > `static` **\_pubSubTransport**: [`IPubSubServerTransport`](../interfaces/IPubSubServerTransport.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:187
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:187
 
 ***
 
@@ -595,7 +595,7 @@ A static map of aliases to their corresponding primary function names.
 
 > `static` **autoInjectToLocalBus**: `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:181
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:181
 
 Controls whether the client-published events are auto-emitted on server's localBus.
 Defaults to false for security. Must be explicitly enabled for 'client:' prefixed events to be emitted.
@@ -664,7 +664,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:7
 
 > **get** **pubSubTransport**(): [`IPubSubServerTransport`](../interfaces/IPubSubServerTransport.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:195
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:195
 
 ##### Returns
 
@@ -696,7 +696,7 @@ Defined in: @isdk/ai-tools/packages/tool-rpc/dist/server-manager-DryfEPIN.d.ts:6
 
 > **get** `static` **\_boundEbListener**(): ((`this`, ...`data`) => `any`) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:186
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:186
 
 The event-bus listener this class forwards with. Kept as a name alias for
  the per-class forward state.
@@ -713,7 +713,7 @@ The event-bus listener this class forwards with. Kept as a name alias for
 
 > **get** `static` **pubSubTransport**(): [`IPubSubServerTransport`](../interfaces/IPubSubServerTransport.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:189
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:189
 
 ##### Returns
 
@@ -817,7 +817,7 @@ The resolved instance and context.
 
 > `protected` **\_sessionFor**(`ctx?`): [`PubSubServerSession`](../interfaces/PubSubServerSession.md) \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:216
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:216
 
 The session a control-plane call belongs to.
 
@@ -884,7 +884,7 @@ The optional execution context provided by the user for this specific call (e.g.
 
 > `protected` **\_warnNoSession**(`act`, `haveContext`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:218
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:218
 
 Why a `$sub`/`$unsub` could not be applied to a session: no lookup channel, or no match.
 
@@ -908,7 +908,7 @@ Why a `$sub`/`$unsub` could not be applied to a session: no lookup channel, or n
 
 > **$publish**(`params`, `context?`): `object`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:242
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:242
 
 #### Parameters
 
@@ -938,7 +938,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:2
 
 > **$sub**(`params`, `context?`): \{ `clientId`: `string` \| `undefined`; `event`: `string` \| `string`[]; `forward`: `boolean`; `subscribed`: `boolean`; \} \| \{ `clientId?`: `undefined`; `event`: `string` \| `string`[]; `forward`: `boolean`; `subscribed?`: `undefined`; \}
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:220
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:220
 
 #### Parameters
 
@@ -960,7 +960,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:2
 
 > **$unsub**(`params`, `context?`): \{ `clientId`: `string` \| `undefined`; `event`: `string` \| `string`[]; `forward`: `boolean`; `subscribed`: `boolean`; \} \| \{ `clientId?`: `undefined`; `event`: `string` \| `string`[]; `forward`: `boolean`; `subscribed?`: `undefined`; \}
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:231
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:231
 
 #### Parameters
 
@@ -1486,13 +1486,13 @@ the dest object.
 
 > **forward**(`events`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:206
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:206
 
 #### Parameters
 
 ##### events
 
-`string` \| `RegExp` \| `string`[]
+`string` \| `RegExp` \| (`string` \| `RegExp`)[]
 
 #### Returns
 
@@ -1880,7 +1880,7 @@ The source object
 
 > **isStream**(`params`, `context?`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:246
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:246
 
 Determines if a function call should produce a stream.
 
@@ -1918,7 +1918,7 @@ The runtime parameters passed to the function call.
 
 > **list**(`params`, `context?`): [`PubSubServerSession`](../interfaces/PubSubServerSession.md)
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:219
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:219
 
 #### Parameters
 
@@ -2057,7 +2057,7 @@ A property name.
 
 > **publishServerEvent**(`event`, `data`): `any`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:205
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:205
 
 #### Parameters
 
@@ -2567,13 +2567,13 @@ Returns a string representation of an object.
 
 > **unforward**(`events`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:207
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:207
 
 #### Parameters
 
 ##### events
 
-`string` \| `RegExp` \| `string`[]
+`string` \| `RegExp` \| (`string` \| `RegExp`)[]
 
 #### Returns
 
@@ -2833,7 +2833,7 @@ Defined in: @isdk/ai-tools/packages/tool-func/dist/index.d.ts:1077
 
 > `static` **\_isCoveredByDesiredRegex**(`eventName`, `state`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:202
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:202
 
 #### Parameters
 
@@ -2921,7 +2921,7 @@ Normalized options object.
 
 > `static` **\_normalizePattern**(`event`): `string` \| `RegExp`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:201
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:201
 
 #### Parameters
 
@@ -2975,7 +2975,7 @@ A normalized options object ready for registration.
 
 > `static` **\_patternKey**(`event`): `string`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:200
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:200
 
 #### Parameters
 
@@ -3093,7 +3093,7 @@ hook — and to wait for an asynchronous teardown — between the two steps.
 
 > `static` **\_syncForwards**(): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:203
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:203
 
 #### Returns
 
@@ -3105,7 +3105,7 @@ Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:2
 
 > `static` **alreadyForward**(`event`): `boolean`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:204
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:204
 
 #### Parameters
 
@@ -3475,7 +3475,7 @@ Descriptor for the property. It can be for a data property or an accessor proper
 
 > `static` **ebListener**(`eventType`, ...`data`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:199
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:199
 
 #### Parameters
 
@@ -4316,7 +4316,7 @@ Object to make non-extensible.
 
 > `static` **publish**(`event`, `data`, `target?`): `void` \| `undefined`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:196
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:196
 
 #### Parameters
 
@@ -4896,7 +4896,7 @@ The value of the new prototype or null.
 
 > `static` **setPubSubTransport**(`t?`): `void`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:188
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:188
 
 #### Parameters
 

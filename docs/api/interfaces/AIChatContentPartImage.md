@@ -6,7 +6,7 @@
 
 # Interface: AIChatContentPartImage
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:164](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L164)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:164](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L164)
 
 ## Extends
 
@@ -22,7 +22,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:164](https://gith
 
 > **image\_url**: `object`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:166](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L166)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:166](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L166)
 
 #### url
 
@@ -34,7 +34,7 @@ Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:166](https://gith
 
 > **type**: `"image_url"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:165](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/chat.ts#L165)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/chat.ts:165](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/chat.ts#L165)
 
 #### Overrides
 

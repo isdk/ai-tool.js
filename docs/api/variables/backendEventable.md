@@ -8,7 +8,7 @@
 
 > `const` **backendEventable**: \<`T`\>(`targetClass?`, `options?`) => `T` & *typeof* `getEventableClass` & `T` *extends* (...`args`) => `any` ? `InstanceType`\<`T`\> : `T`
 
-Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-Cavdbpdb.d.ts:28
+Defined in: @isdk/ai-tools/packages/tool-event/dist/event-server-f\_i13ElV.d.ts:28
 
 ## Type Parameters
 

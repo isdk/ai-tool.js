@@ -8,7 +8,7 @@
 
 > **readableFromAsyncIterable**\<`T`\>(`iterable`): `ReadableStream`\<`T`\>
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/stream/ai-stream.ts:157](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/stream/ai-stream.ts#L157)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/stream/ai-stream.ts:157](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/stream/ai-stream.ts#L157)
 
 Implements `ReadableStream.from(asyncIterable)`, for engines that don't have it.
 Cancelling the returned stream returns the underlying iterator, so an early

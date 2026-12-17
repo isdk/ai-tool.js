@@ -8,7 +8,7 @@
 
 > **TextifyStringQuoting** = `"auto"` \| `"always"` \| `"never"`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:15](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/textify.ts#L15)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/textify.ts:15](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/textify.ts#L15)
 
 字符串引用策略 (是否用引号包裹)
 - 'auto': 遇到特殊字符、保留字或数字外观时自动加引号

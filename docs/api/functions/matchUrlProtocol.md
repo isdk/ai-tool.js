@@ -8,7 +8,7 @@
 
 > **matchUrlProtocol**(`name`): `string` \| `undefined`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/match-url-protocol.ts:23](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/match-url-protocol.ts#L23)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/match-url-protocol.ts:23](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/match-url-protocol.ts#L23)
 
 Extracts the protocol part from a URL-like string.
 

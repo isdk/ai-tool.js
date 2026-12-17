@@ -8,7 +8,7 @@
 
 > **jsonFilterToWhere**(`filter`, `wrapKey?`): `string`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/json-filter.ts:123](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/json-filter.ts#L123)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/json-filter.ts:123](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/json-filter.ts#L123)
 
 Converts a filter object to a SQLite WHERE clause.
 

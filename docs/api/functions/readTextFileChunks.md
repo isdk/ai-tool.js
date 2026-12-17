@@ -8,7 +8,7 @@
 
 > **readTextFileChunks**(`filePath`, `options?`): `AsyncIterable`\<`string`\>
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/read-text-file-chunks.ts:41](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/read-text-file-chunks.ts#L41)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/read-text-file-chunks.ts:41](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/read-text-file-chunks.ts#L41)
 
 Reads a text file and yields chunks of text that are within a specified token limit.
 This function supports both small files that can be read entirely into memory,

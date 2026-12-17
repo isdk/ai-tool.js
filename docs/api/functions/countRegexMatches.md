@@ -8,7 +8,7 @@
 
 > **countRegexMatches**(`content`, `regex`): `number`
 
-Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/count-regex-matches.ts:10](https://github.com/isdk/ai-tool.js/blob/7754b309213a892d475e36fe0477381bb0eb13c1/src/utils/count-regex-matches.ts#L10)
+Defined in: [@isdk/ai-tools/packages/ai-tool/src/utils/count-regex-matches.ts:10](https://github.com/isdk/ai-tool.js/blob/99ea904bbfed48bf26e0e565fee3387302d048f4/src/utils/count-regex-matches.ts#L10)
 
 Counts the number of matches for a given regular expression in a specified string.
 This function ensures that the regular expression is used globally by adding the 'g' flag,
