@@ -126,6 +126,8 @@ export function decodeCharset(result: Buffer, encoding?: BufferEncoding) {
  * @param options.isFileMatched - An optional callback that determines whether a file should be included in the result.
  * @param options.signal - An optional signal to abort the operation.
  * @param options.resolveSymlinks - Whether to resolve symbolic links to their real paths. Defaults to true.
+ * @param options.sort - When true, the result is ordered deterministically by path segments
+ *   ({@link compareFilepathSegments}: parents before children, siblings by name).
  * @returns An array of file paths that match the criteria.
  *
  * @example
@@ -199,7 +201,11 @@ export function readFilenamesRecursiveSync(
   return result
 }
 
-// directory names compare per path segment, parents before their children
+/**
+ * Orders filepaths by their path segments: parents before their children, directory names and
+ * filenames compared segment by segment (`sub-dir` before `sub-dir2`). The comparator behind
+ * `readFilenamesRecursiveSync({sort: true})` — a deterministic scan order for every consumer.
+ */
 export function compareFilepathSegments(a: string, b: string) {
   const as = a.split(path.sep)
   const bs = b.split(path.sep)
