@@ -53,7 +53,7 @@ export interface ResponseErrorStreamOptions {
    * Builds the error that should fail the stream from the collected body text.
    * Returning nothing keeps the usual {@link ReadableStreamError}.
    */
-  buildError?: (text: string) => Error | undefined
+  buildError?: (text: string) => Error | void
 }
 
 /**
