@@ -102,4 +102,20 @@ describe('readFilenamesRecursiveSync', () => {
     expect(files).not.toContain(testFile1);
     expect(files).toContain(adSubFile);
   });
+
+  it('should return files in segment order when sort is asked, parents before their children', () => {
+    const files = readFilenamesRecursiveSync(testDir, {sort: true});
+
+    // directory names sort per segment: 'sub-dir' < 'sub-dir2', 'd' before 'sub-file1.txt'
+    expect(files).toEqual([
+      testFile1,
+      testFile2,
+      dFile,
+      dFile2,
+      subFile1,
+      sub2File1,
+    ]);
+    // the same call twice, the same order: the scan is deterministic
+    expect(readFilenamesRecursiveSync(testDir, {sort: true})).toEqual(files);
+  });
 });

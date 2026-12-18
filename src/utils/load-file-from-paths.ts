@@ -141,6 +141,7 @@ export function readFilenamesRecursiveSync(
     signal?: AbortSignal,
     level?: number,
     resolveSymlinks?: boolean;
+    sort?: boolean,
   }
 ) {
   const result = [] as string[];
@@ -192,9 +193,24 @@ export function readFilenamesRecursiveSync(
       }
     }
   }
+  if (options?.sort) {
+    result.sort(compareFilepathSegments)
+  }
   return result
 }
 
+// directory names compare per path segment, parents before their children
+export function compareFilepathSegments(a: string, b: string) {
+  const as = a.split(path.sep)
+  const bs = b.split(path.sep)
+  for (let i = 0; i < Math.max(as.length, bs.length); i++) {
+    const [x, y] = [as[i], bs[i]]
+    if (x === undefined) { return -1 }
+    if (y === undefined) { return 1 }
+    if (x !== y) { return x < y ? -1 : 1 }
+  }
+  return 0
+}
 /**
  * Resolves the real file path, handling symbolic links.
  *
